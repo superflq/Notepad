@@ -64,7 +64,7 @@ IF /I "%~1" == "Locale"   SET "WITH_LOCALE=1" & SHIFT & GOTO StartWork
 
 :StartWork
 IF NOT "%~1" == "" (IF NOT "%~1" == "1" (IF NOT "%~1" == "0" (SET "ZIP_SUFFIX=%1" & SHIFT)))
-IF "%ZIP_SUFFIX%" == "" (IF "%WITH_LOCALE%" == "1" (SET "ZIP_SUFFIX=HD_zh-Hans"))
+IF "%ZIP_SUFFIX%" == "" (IF "%WITH_LOCALE%" == "1" (SET "ZIP_SUFFIX=zh-Hans"))
 SET "EXIT_ON_ERROR=%~1"
 
 CALL :SubGetVersion
@@ -136,11 +136,7 @@ IF NOT EXIST "%1\Notepad.exe" CALL (:SUBMSG "ERROR" "%1\Notepad.exe NOT found" &
 IF NOT EXIST "%1\matepath.exe" CALL (:SUBMSG "ERROR" "%1\matepath.exe NOT found" & EXIT /B)
 
 IF "%ZIP_SUFFIX%" == "" (SET "ZIP_NAME=Notepad6") ELSE (SET "ZIP_NAME=Notepad6_%ZIP_SUFFIX%")
-IF /I "%COMPILER%" == "MSVC" (
-  SET "ZIP_NAME=%ZIP_NAME%_%2_%NP2_VER%"
-) ELSE (
-  SET "ZIP_NAME=%ZIP_NAME%_%COMPILER%_%2_%NP2_VER%"
-)
+SET "ZIP_NAME=%ZIP_NAME%_%2_%NP2_VER%"
 TITLE Creating %ZIP_NAME%.zip...
 CALL :SUBMSG "INFO" "Creating %ZIP_NAME%.zip..."
 

@@ -20,11 +20,24 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-    - name: Update Version Hash
+    - name: 注入版本信息（上游 commit hash + 本仓库自增版本号）
+      shell: bash
       run: |
-        "c:/Program Files/Git/usr/bin/sed" -i "s/^\(.\+\)[0-9a-f]\{8\}\(.\+\)$/\1%GITHUB_SHA:~0,8%\2/gm" ./src/VersionRev.h ./matepath/src/VersionRev.h
+        # 本仓库细版本号（rXXXX）不再跟随上游，改用根目录 FORK_VERSION 计数器：
+        # 每次 Release 发布 +1，且跳过所有含数字 4 的版本号
+        rev=$(cat FORK_VERSION)
+        while [[ "$rev" == *4* ]]; do rev=$((rev+1)); done
+        padded=$(printf "%04d" "$rev")
+        echo "本仓库构建版本号: r${padded}"
+        hash="${GITHUB_SHA:0:8}"
+        for f in ./src/VersionRev.h ./matepath/src/VersionRev.h; do
+          sed -i "s/^\(.\+\)[0-9a-f]\{8\}\(.\+\)$/\1${hash}\2/gm" "$f"
+          sed -i "s/^\(#define VERSION_REV \)[0-9]\+/\1${padded}/" "$f"
+          sed -i "s/TEXT(\"r[0-9]\+ /TEXT(\"r${padded} /" "$f"
+        done
+        sed -i -E "s/([0-9]{2}\.[0-9]{2}\.0\.)[0-9]+/\1${padded}/g" ./res/Notepad.exe.manifest ./matepath/res/matepath.exe.manifest 2>/dev/null || true
 
-    - name: MSVC ${{ matrix.platform }} Release (HD + zh-Hans)
+    - name: MSVC ${{ matrix.platform }} Release (zh-Hans)
       run: |
         CALL "build\VisualStudio\build.bat" Build ${{ matrix.platform }} Release 1
         CALL "locale\build.bat" Build ${{ matrix.platform }} Release 1
@@ -32,8 +45,8 @@ jobs:
 
     - uses: actions/upload-artifact@v7
       with:
-          name: Notepad6_MSVC${{ matrix.system.version }}_HD_zh-Hans_${{ matrix.platform }}
-          path: 'build\Notepad6_HD_zh-Hans_${{ matrix.platform }}_*.zip'
+          name: Notepad6_MSVC${{ matrix.system.version }}_zh-Hans_${{ matrix.platform }}
+          path: 'build\Notepad6_zh-Hans_${{ matrix.platform }}_*.zip'
 
   # 编译成功后自动发布到 Releases：
   # 触发条件为 push 到 main（含同步工作流触发的 workflow_dispatch），Pull Request 不发布
@@ -59,8 +72,8 @@ jobs:
       id: ver
       run: |
         f=$(ls artifacts/*.zip | head -1)
-        ver=$(basename "$f" .zip)     # 例如 Notepad6_HD_zh-Hans_MSVC_x64_v26.12r6491
-        ver=${ver##*_v}               # -> 26.12r6491
+        ver=$(basename "$f" .zip)     # 例如 Notepad6_zh-Hans_x64_v26.12r0001
+        ver=${ver##*_v}               # -> 26.12r0001
         echo "tag=v${ver}" >> "$GITHUB_OUTPUT"
         echo "版本标签: v${ver}"
 
@@ -70,13 +83,33 @@ jobs:
       run: |
         tag="${{ steps.ver.outputs.tag }}"
         # 顺便删掉早前误构建出的同名过期压缩包，避免噪音附件
-        find artifacts -name "*.zip" ! -name "Notepad6_HD_zh-Hans_*" -delete
+        find artifacts -name "*.zip" ! -name "Notepad6_zh-Hans_*" -delete
         if gh release view "$tag" >/dev/null 2>&1; then
           gh release upload "$tag" artifacts/*.zip --clobber
           echo "已更新 Release $tag 的附件"
         else
           gh release create "$tag" artifacts/*.zip \
             --title "Notepad6 $tag" \
-            --notes "自动构建：Notepad6 HD 简体中文版（MSVC，x64 / ARM64 / AVX2 / AVX512），继承上游 zufuliu/notepad4 版本号。"
+            --notes "自动构建：Notepad6 简体中文版（MSVC，x64 / ARM64 / AVX2 / AVX512）。细版本号为本仓库自增编号，自动跳过含 4 的数字。"
           echo "已创建 Release $tag"
         fi
+
+    - name: 版本计数器自增（跳过含 4 的数字）并提交
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        n=$(cat FORK_VERSION)
+        n=$((n+1))
+        while [[ "$n" == *4* ]]; do n=$((n+1)); done
+        echo "$n" > FORK_VERSION
+        echo "下一次构建版本号: r$(printf '%04d' "$n")"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add FORK_VERSION
+        if git diff --cached --quiet; then
+          echo "计数器无变化，跳过提交"
+          exit 0
+        fi
+        git commit -m "构建版本计数器自增至 $n（跳过含 4 的数字）"
+        # GITHUB_TOKEN 的 push 事件不会触发新的工作流，因此不会造成循环构建
+        git push
