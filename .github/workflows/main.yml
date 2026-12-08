@@ -124,6 +124,9 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
+        # 先同步到远端最新，避免与其他并发发布作业冲突
+        git fetch origin main
+        git reset --hard origin/main
         n=$(cat FORK_VERSION)
         n=$((n+1))
         while [[ "$n" == *4* ]]; do n=$((n+1)); done
@@ -132,10 +135,12 @@ jobs:
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git add FORK_VERSION
-        if git diff --cached --quiet; then
-          echo "计数器无变化，跳过提交"
-          exit 0
-        fi
         git commit -m "构建版本计数器自增至 $n（跳过含 4 的数字）"
         # GITHUB_TOKEN 的 push 事件不会触发新的工作流，因此不会造成循环构建
-        git push
+        ok=0
+        for i in 1 2 3; do
+          if git push origin main; then ok=1; break; fi
+          git fetch origin main && git reset --hard origin/main && n=$((n+1)) && while [[ "$n" == *4* ]]; do n=$((n+1)); done && echo "$n" > FORK_VERSION && git add FORK_VERSION && git commit -m "构建版本计数器自增至 $n（跳过含 4 的数字）"
+          sleep 10
+        done
+        [ "$ok" == "1" ] || echo "::warning::版本计数器推送失败，下次构建将沿用当前编号"
