@@ -4,7 +4,7 @@ Notepad6 是一款基于 Scintilla 的轻量级 Windows 文本编辑器，支持
 
 本项目是 [superflq/Notepad6](https://github.com/superflq/Notepad6) 的衍生版本（上游项目），做了如下定制：
 
-* 产品更名：Notepad6 → **Notepad6**，可执行文件为 `Notepad.exe`，配置文件为 `Notepad.ini`
+* 产品更名：Notepad6 → **Notepad6**，可执行文件为 `Notepad6.exe`，配置文件为 `Notepad.ini`
 * 构建产物只保留 **HD（高 DPI）+ 简体中文（zh-Hans）** 版本
 * 全部文档汉化
 * 上游更新时自动同步并重新编译（见 `.github/workflows/sync-upstream.yml`）

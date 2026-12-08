@@ -131,7 +131,7 @@ EXIT /B
 
 
 :SubZipFiles
-IF NOT EXIST "%1\Notepad.exe" CALL (:SUBMSG "ERROR" "%1\Notepad.exe NOT found" & EXIT /B)
+IF NOT EXIST "%1\Notepad6.exe" CALL (:SUBMSG "ERROR" "%1\Notepad6.exe NOT found" & EXIT /B)
 IF NOT EXIST "%1\matepath.exe" CALL (:SUBMSG "ERROR" "%1\matepath.exe NOT found" & EXIT /B)
 
 IF "%ZIP_SUFFIX%" == "" (SET "ZIP_NAME=Notepad6") ELSE (SET "ZIP_NAME=Notepad6_%ZIP_SUFFIX%")
@@ -143,7 +143,7 @@ SET "TEMP_ZIP_DIR=temp_zip_dir"
 IF EXIST "%TEMP_ZIP_DIR%"     RD /S /Q "%TEMP_ZIP_DIR%"
 IF NOT EXIST "%TEMP_ZIP_DIR%" MD "%TEMP_ZIP_DIR%"
 
-FOR %%A IN ( "..\License.txt"  "%1\Notepad.exe"  "%1\matepath.exe" "..\doc\Notepad.ini" "..\matepath\doc\matepath.ini"
+FOR %%A IN ( "..\License.txt"  "%1\Notepad6.exe"  "%1\matepath.exe" "..\doc\Notepad.ini" "..\matepath\doc\matepath.ini"
 ) DO COPY /Y /B /V "%%A" "%TEMP_ZIP_DIR%\"
 COPY /Y /B /V "..\doc\Notepad DarkTheme.ini" "%TEMP_ZIP_DIR%\"
 

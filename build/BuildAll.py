@@ -148,10 +148,10 @@ def make_release_artifact():
 	archList = ['ARM64', 'AVX2', 'x64', 'AVX512']
 	for arch in archList:
 		folder = os.path.join(outDir, arch)
-		notepad6_exe = os.path.join(folder, 'Notepad.exe')
+		notepad6_exe = os.path.join(folder, 'Notepad6.exe')
 		matepath_exe = os.path.join(folder, 'matepath.exe')
 		if os.path.isfile(notepad6_exe) and os.path.isfile(matepath_exe):
-			shutil.copyfile(notepad6_exe, os.path.join(zipDir, 'Notepad.exe'))
+			shutil.copyfile(notepad6_exe, os.path.join(zipDir, 'Notepad6.exe'))
 			shutil.copyfile(matepath_exe, os.path.join(zipDir, 'matepath.exe'))
 			name = f'Notepad6_zh-Hans_{arch}_{app_version}.zip'
 			print('make:', name)

@@ -2484,19 +2484,19 @@ INT_PTR InfoBox(UINT uType, LPCWSTR lpstrSetting, UINT uidMessage, ...) noexcept
 /*
 HKEY_CLASSES_ROOT\*\shell\Notepad6
 	(Default)				REG_SZ		Edit with Notepad6
-	icon					REG_SZ		Notepad.exe
+	icon					REG_SZ		Notepad6.exe
 	command
-		(Default)			REG_SZ		"Notepad.exe" "%1"
+		(Default)			REG_SZ		"Notepad6.exe" "%1"
 
-HKEY_CLASSES_ROOT\Applications\Notepad.exe
+HKEY_CLASSES_ROOT\Applications\Notepad6.exe
 	AppUserModelID			REG_SZ		Notepad6 Text Editor
 	FriendlyAppName			REG_SZ		Notepad6 Text Editor
 	shell\open\command
-		(Default)			REG_SZ		"Notepad.exe" "%1"
+		(Default)			REG_SZ		"Notepad6.exe" "%1"
 
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\notepad.exe
-	(Default)				REG_SZ			Notepad.exe
-	Debugger								REG_SZ		"Notepad.exe" /z
+	(Default)				REG_SZ			Notepad6.exe
+	Debugger								REG_SZ		"Notepad6.exe" /z
 	UseFilter								REG_DWORD	0
 */
 extern bool fIsElevated;
@@ -2581,7 +2581,7 @@ void UpdateSystemIntegrationStatus(DWORD mask, const SystemIntegrationInfo &info
 	wsprintf(command, L"\"%s\" \"%%1\"", tchModule);
 
 	// context menu
-	// delete the old one: HKEY_CLASSES_ROOT\*\shell\Notepad.exe
+	// delete the old one: HKEY_CLASSES_ROOT\*\shell\Notepad6.exe
 	//RegDeleteTree(HKEY_CLASSES_ROOT, NP2RegSubKey_ContextMenu L".exe");
 	if (mask & SystemIntegration_ContextMenu) {
 		HKEY hSubKey;

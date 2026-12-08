@@ -1,4 +1,4 @@
-⚠警告：修改系统集成需要管理员权限。以管理员身份运行 Notepad.exe 或 matepath.exe 后：
+⚠警告：修改系统集成需要管理员权限。以管理员身份运行 Notepad6.exe 或 matepath.exe 后：
 
 对于 Notepad6，点击菜单"设置" -> "高级设置" -> "系统集成..."。
 
@@ -13,9 +13,9 @@
 ```text
 HKEY_CLASSES_ROOT\*\shell\Notepad6
     (Default)               REG_SZ      Edit with Notepad6
-    icon                    REG_SZ      Notepad.exe
+    icon                    REG_SZ      Notepad6.exe
     command
-        (Default)           REG_SZ      "Notepad.exe" "%1"
+        (Default)           REG_SZ      "Notepad6.exe" "%1"
 ```
 
 对于 matepath，勾选后添加以下注册表项：
@@ -27,18 +27,18 @@ HKEY_CLASSES_ROOT\Folder\shell\matepath
         (Default)           REG_SZ      "matepath.exe" "%1"
 ```
 
-其中 `Edit with Notepad6` 或 `Open in matepath` 是系统集成对话框的"右键菜单文字"输入框内容；Notepad.exe 或 matepath.exe 是 Notepad.exe 或 matepath.exe 的完整路径。
+其中 `Edit with Notepad6` 或 `Open in matepath` 是系统集成对话框的"右键菜单文字"输入框内容；Notepad6.exe 或 matepath.exe 是 Notepad6.exe 或 matepath.exe 的完整路径。
 
 💡注意：在 Windows XP 上，取消勾选该选项时程序可能无法移除此集成，此时请手动运行 regedit.exe，删除 `HKEY_CLASSES_ROOT\*\shell\Notepad6` 或 `HKEY_CLASSES_ROOT\Folder\shell\matepath`。
 
 ## 启用任务栏跳转列表
 对于 Notepad6，勾选后添加以下注册表项：
 ```text
-HKEY_CLASSES_ROOT\Applications\Notepad.exe
+HKEY_CLASSES_ROOT\Applications\Notepad6.exe
     AppUserModelID          REG_SZ      Notepad6 Text Editor
     FriendlyAppName         REG_SZ      Notepad6 Text Editor
     shell\open\command
-        (Default)           REG_SZ      "Notepad.exe" "%1"
+        (Default)           REG_SZ      "Notepad6.exe" "%1"
 ```
 
 对于 matepath，勾选后添加以下注册表项：
@@ -56,13 +56,13 @@ HKEY_CLASSES_ROOT\Applications\matepath.exe
 
 💡注意 2：matepath 的任务栏跳转列表目前不生效，但该选项可用于更改 matepath 任务栏图标显示的应用名称。
 
-💡注意 3：在 Windows XP 上，取消勾选该选项时程序可能无法移除此集成，此时请手动运行 regedit.exe，删除 `HKEY_CLASSES_ROOT\Applications\Notepad.exe` 或 `HKEY_CLASSES_ROOT\Applications\matepath.exe`。
+💡注意 3：在 Windows XP 上，取消勾选该选项时程序可能无法移除此集成，此时请手动运行 regedit.exe，删除 `HKEY_CLASSES_ROOT\Applications\Notepad6.exe` 或 `HKEY_CLASSES_ROOT\Applications\matepath.exe`。
 
 ## 通过注册表替换 Windows 记事本
 仅 Notepad6 支持，勾选后添加以下注册表项：
 ```text
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\notepad.exe
-    (Default)                               REG_SZ      Notepad.exe
-    Debugger                                REG_SZ      "Notepad.exe" /z
+    (Default)                               REG_SZ      Notepad6.exe
+    Debugger                                REG_SZ      "Notepad6.exe" /z
     UseFilter                               REG_DWORD   0
 ```

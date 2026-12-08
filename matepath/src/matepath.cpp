@@ -3392,7 +3392,7 @@ void LoadLaunchSetings() noexcept {
 	} else if (iUseTargetApplication != UseTargetApplication_None && StrIsEmpty(szTargetApplication)) {
 		iUseTargetApplication = UseTargetApplication_Use;
 		iTargetApplicationMode = TargetApplicationMode_SendMsg;
-		lstrcpy(szTargetApplication, L"Notepad.exe");
+		lstrcpy(szTargetApplication, L"Notepad6.exe");
 		StrCpyEx(szTargetApplicationParams, L"");
 		lstrcpy(szTargetApplicationWndClass, WC_NOTEPAD6);
 		StrCpyEx(szDDEMsg, L"");

@@ -48,7 +48,7 @@ BEGIN
       VALUE "FileVersion",      VERSION_FILEVERSION
       VALUE "ProductVersion",   VERSION_FILEVERSION
       VALUE "LegalCopyright",   VERSION_LEGALCOPYRIGHT
-      VALUE "OriginalFilename", "Notepad.exe"
+      VALUE "OriginalFilename", "Notepad6.exe"
     END
   END
   BLOCK "VarFileInfo"

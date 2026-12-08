@@ -5,7 +5,6 @@
 *
 * Notepad6.cpp
 *   Main application window functionality
-*   [simulated upstream change 2026-12-08]
 *
 * See Readme.txt for more information about this source code.
 * Please send me your comments to this work.
@@ -1027,7 +1026,7 @@ static inline void NP2RestoreWind(HWND hwnd) noexcept {
 	ShowNotifyIcon(hwnd, false);
 	RestoreWndFromTray(hwnd);
 	if (flagJumpTo) {
-		// scroll caret to view for `Notepad.exe /i /g -1`
+		// scroll caret to view for `Notepad6.exe /i /g -1`
 		EditEnsureSelectionVisible();
 	}
 	ShowOwnedPopups(hwnd, TRUE);
@@ -1451,7 +1450,7 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT umsg, WPARAM wParam, LPARAM lParam)
 		case SC_RESTORE: {
 			const LRESULT lrv = DefWindowProc(hwnd, umsg, wParam, lParam);
 			if (flagJumpTo) {
-				// scroll caret to view for `start /min Notepad.exe /g -1`
+				// scroll caret to view for `start /min Notepad6.exe /g -1`
 				EditEnsureSelectionVisible();
 			}
 			ShowOwnedPopups(hwnd, TRUE);
@@ -5830,7 +5829,7 @@ CommandParseState ParseCommandLineOption(LPWSTR lp1, LPWSTR lp2) noexcept {
 			break;
 
 		case L'Z':
-			// skip path for Notepad.exe
+			// skip path for Notepad6.exe
 			ExtractFirstArgument(lp2, lp1, lp2);
 			flagMultiFileArg = TripleBoolean_False;
 			notepadAction = NotepadReplacementAction_Default;

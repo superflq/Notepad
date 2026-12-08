@@ -4,7 +4,8 @@
 """Rebrand Notepad4 -> Notepad6 (fork of zufuliu/notepad4).
 
 Applies (idempotently) all fork-specific transformations:
-  1. Rename product Notepad4 -> Notepad6, executable -> Notepad.exe,
+  1. Rename product Notepad4 -> Notepad6, executable -> Notepad6.exe
+     (must differ from Windows notepad.exe to avoid IFEO self-recursion),
      config files -> Notepad.ini / "Notepad DarkTheme.ini".
   2. Bake the zh-Hans translations into the main executables, so no
      locale DLLs / locale directory are needed (UI is Chinese everywhere).
@@ -33,7 +34,7 @@ GLOBAL_RULES = [
 	('Notepad4.ini', 'Notepad.ini'),
 	('Notepad4_min.ico', 'Notepad_min.ico'),
 	('Notepad4.ico', 'Notepad.ico'),
-	('Notepad4.exe', 'Notepad.exe'),
+	('Notepad4.exe', 'Notepad6.exe'),
 	('Notepad4.dll', 'Notepad6.dll'),
 	('notepad4.mk', 'notepad6.mk'),
 	# window class macro
@@ -46,12 +47,15 @@ GLOBAL_RULES = [
 	('Notepad4', 'Notepad6'),
 	('notepad4', 'notepad6'),
 	('NOTEPAD4', 'NOTEPAD6'),
+	# mnemonic in "Edit with Notepad6" strings follows the product number
+	('Edit with Notepad&4', 'Edit with Notepad&6'),
+	('使用 Notepad6 编辑(&4)', '使用 Notepad6 编辑(&6)'),
 ]
 
 # per-file rules applied before the global ones (path relative to repo root)
 PATH_RULES = {
 	# the "Run" dialog: typing the program name must quick-exit this app,
-	# keep both checks on the new product name (binary file name is Notepad.exe)
+	# keep both checks on the product name (binary file name is Notepad6.exe)
 	'src/Dialogs.cpp': [
 		('L"Notepad4") || StrCaseEqual(arg1, L"Notepad4.exe"',
 		 'L"Notepad6") || StrCaseEqual(arg1, L"Notepad6.exe"'),
@@ -59,25 +63,12 @@ PATH_RULES = {
 	# matepath default target application is the companion editor binary
 	'matepath/src/matepath.cpp': [
 		('lstrcpy(szTargetApplication, L"Notepad4.exe");',
-		 'lstrcpy(szTargetApplication, L"Notepad.exe");'),
+		 'lstrcpy(szTargetApplication, L"Notepad6.exe");'),
 	],
-	# mingw makefile: output binary is Notepad.exe
-	'build/mingw/notepad6.mk': [
-		('PROJ = Notepad6', 'PROJ = Notepad'),
-	],
-	# Visual Studio project: output binary is Notepad.exe
+	# Visual Studio project: explicit TargetName Notepad6
 	'build/VisualStudio/Notepad6.vcxproj': [
 		('<PropertyGroup>\n    <LinkIncremental',
-		 '<PropertyGroup>\n    <TargetName>Notepad</TargetName>\n    <LinkIncremental'),
-	],
-	# CodeLite project: output binary is Notepad.exe
-	'build/CodeLite/Notepad6.project': [
-		('bin/$(ConfigurationName)/$(ProjectName).exe', 'bin/$(ConfigurationName)/Notepad.exe'),
-		('Command="./$(ProjectName)"', 'Command="./Notepad"'),
-	],
-	# linker map file follows the target name
-	'build/DumpTool.py': [
-		('Notepad6.map', 'Notepad.map'),
+		 '<PropertyGroup>\n    <TargetName>Notepad6</TargetName>\n    <LinkIncremental'),
 	],
 }
 
