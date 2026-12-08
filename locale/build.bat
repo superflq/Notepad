@@ -44,6 +44,7 @@ IF /I "%~1" == "all"       SET "CONFIG=all"     & SHIFT & GOTO StartWork
 
 :StartWork
 SET "EXIT_ON_ERROR=%~1"
+ECHO [locale-build] start ARCH=%ARCH% CONFIG=%CONFIG% BUILDTYPE=%BUILDTYPE%
 
 SET NEED_ARM64=0
 IF /I "%ARCH%" == "all" SET NEED_ARM64=1
@@ -131,11 +132,14 @@ EXIT /B
 
 
 :SUBMSVC
-ECHO.
-TITLE Building Notepad6 DLL with MSVC - %~1 "%~2|%~3"...
+ECHO [locale-build] VS_PATH=%VS_PATH%
+ECHO [locale-build] MSBuild Locale.sln %~1 %~2^|%~3
 CD /D %~dp0
-"MSBuild.exe" /nologo Locale.sln /target:Notepad6_zh-Hans_;%~1 /property:Configuration=%~2;Platform=%~3^ /consoleloggerparameters:Verbosity=minimal /maxcpucount /nodeReuse:true
+@rem 构建整个解决方案（Notepad6(zh-Hans) + matepath(zh-Hans) 两个语言资源 DLL）
+"MSBuild.exe" /nologo Locale.sln /target:Build /property:Configuration=%~2;Platform=%~3 /consoleloggerparameters:Verbosity=minimal /maxcpucount /nodeReuse:true
 IF %ERRORLEVEL% NEQ 0 CALL :SUBMSG "ERROR" "Compilation failed!"
+IF NOT EXIST "..\build\bin\%~2\%~3\locale\zh-Hans\Notepad6.dll" CALL :SUBMSG "ERROR" "Notepad6.dll (zh-Hans) NOT FOUND after build!"
+IF NOT EXIST "..\build\bin\%~2\%~3\locale\zh-Hans\matepath.dll" CALL :SUBMSG "ERROR" "matepath.dll (zh-Hans) NOT FOUND after build!"
 EXIT /B
 
 

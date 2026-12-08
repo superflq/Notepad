@@ -148,6 +148,10 @@ FOR %%A IN ( "..\License.txt"  "%1\Notepad.exe"  "%1\matepath.exe" "..\doc\Notep
 ) DO COPY /Y /B /V "%%A" "%TEMP_ZIP_DIR%\"
 COPY /Y /B /V "..\doc\Notepad DarkTheme.ini" "%TEMP_ZIP_DIR%\"
 IF "%WITH_LOCALE%" == "1" (
+  IF NOT EXIST "%1\locale\zh-Hans\Notepad6.dll" (
+    CALL :SUBMSG "ERROR" "zh-Hans locale DLLs missing - zip would be English only, aborting!"
+    EXIT /B 99
+  )
   XCOPY /Q /S /Y "%1\locale" "%TEMP_ZIP_DIR%\locale\"
 )
 
