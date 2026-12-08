@@ -5,6 +5,7 @@
 *
 * Notepad4.cpp
 *   Main application window functionality
+*   [simulated upstream change 2026-12-08]
 *
 * See Readme.txt for more information about this source code.
 * Please send me your comments to this work.
