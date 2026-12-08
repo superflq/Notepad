@@ -14,7 +14,8 @@ localeDir = os.path.abspath('../locale')
 notepad6_rc = os.path.abspath('../src/Notepad6.rc')
 matepath_rc = os.path.abspath('../matepath/src/matepath.rc')
 
-activeLocaleList = ['i18n', 'en', 'de', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'zh-Hans', 'zh-Hant']
+# 本仓库只构建 zh-Hans 版本
+activeLocaleList = ['zh-Hans']
 defaultConfig = {
 	'NP2_ENABLE_CUSTOMIZE_TOOLBAR_LABELS': 0,
 	'NP2_ENABLE_HIDPI_IMAGE_RESOURCE': 1,
@@ -249,8 +250,8 @@ def build_all_release_artifact():
 	print('locale folder:', localeDir)
 	startTime = time.perf_counter()
 	prepare_build_environment()
+	# 本仓库只保留 HD (High-DPI) 版本的产物
 	build_release_artifact(True, 'HD_')
-	build_release_artifact(False)
 	clean_build_temporary()
 	endTime = time.perf_counter()
 	print('total build time:', format_duration(endTime - startTime))

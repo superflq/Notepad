@@ -2,7 +2,7 @@
 =======================================================================
 =                                                                     =
 =                                                                     =
-=   Notepad2 - light-weight Scintilla-based text editor for Windows   =
+=   Notepad6 - 基于 Scintilla 的 Windows 轻量级文本编辑器             =
 =                                                                     =
 =                                                                     =
 =                                                   Notepad2 4.2.25   =
@@ -13,60 +13,53 @@
 =======================================================================
 
 
-The Notepad2 Source Code
+Notepad2 源代码
 
-  This package contains the full source code of Notepad2 4.2.25 for
-  Windows. Project files for Visual C++ 7.0 are included. Chances are
-  that Notepad2 can be rebuilt with other development tools, including
-  the free Visual C++ Express Edition, but I haven't tested this.
+  本压缩包包含 Notepad2 4.2.25 for Windows 的完整源代码，内含
+  Visual C++ 7.0 工程文件。Notepad2 应该也能用其他开发工具重新
+  构建，包括免费的 Visual C++ Express 版，但未经测试。
 
 
-Rebuilding from the Source Code
+从源代码重新构建
 
-  Notepad2 4.2.25 is based on Scintilla 2.24 [1].
+  Notepad2 4.2.25 基于 Scintilla 2.24 [1]。
 
   [1] https://www.scintilla.org
 
-  To be able to rebuild Notepad2, the source code of the Scintilla
-  editing component has to be unzipped to the "scintilla" subdirectory
-  of the Notepad2 source code directory.
+  要重新构建 Notepad2，需要将 Scintilla 编辑组件的源代码解压到
+  Notepad2 源代码目录下的 "scintilla" 子目录中。
 
-  Many of the Scintilla lexing modules are not used by Notepad2. Run
-  LexGen.py to adapt the list (in "scintilla/lexlib/LexerModule.cxx") and
-  make linking work properly.
-
-
-Creating a Compact Executable Program File
-
-  Linking to the system CRT slightly improves disk footprint, memory
-  usage and startup because the pages for the system CRT are already
-  loaded and shared in memory. To achieve this, the release version of
-  Notepad2.exe is built using the Windows Driver Kit (WDK) 7.1.0 tools,
-  available as a free download from Microsoft. The appropriate build
-  scripts can be found in the "wdkbuild" subdirectory. Set %WDKBASEDIR%
-  to the directory of the WDK tools on your system.
+  Scintilla 的许多词法分析模块并未被 Notepad2 使用。请运行
+  LexGen.py 来调整列表（位于 "scintilla/lexlib/LexerModule.cxx"），
+  以便链接正常工作。
 
 
-How to add or modify Syntax Schemes
+生成体积紧凑的可执行程序
 
-  The Scintilla documentation has an overview of syntax highlighting,
-  and how to write your own lexing module, in case the language you
-  would like to add is not currently supported by Scintilla.
-
-  Add your own lexer data structs to the global pLexArray (Styles.c),
-  then adjust NUMLEXERS (Styles.h) to the new total number of syntax
-  schemes. Include the "scintilla/lexers/Lex*.cxx" file required for
-  your language into your project. Ensure the new module is initialized
-  (in "scintilla/lexlib/LexerModule.cxx"), either by manually uncommenting
-  the corresponding LINK_LEXER() macro call, or by updating and
-  re-running LexGen.py.
+  链接到系统 CRT 可以略微改善磁盘占用、内存使用和启动速度，因为
+  系统 CRT 的页面已经加载并在内存中共享。为此，Notepad2.exe 的
+  发行版本使用 Windows Driver Kit (WDK) 7.1.0 工具构建，该工具可
+  从 Microsoft 免费下载。相应的构建脚本位于 "wdkbuild" 子目录。
+  请将 %WDKBASEDIR% 设置为你系统中 WDK 工具所在的目录。
 
 
-Copyright
+如何添加或修改语法方案
 
-  See License.txt for details about distribution and modification.
+  Scintilla 文档对语法高亮以及如何编写自己的词法分析模块有总体
+  介绍，适用于 Scintilla 暂不支持你想添加的语言的情况。
 
-  If you have any comments or questions, please drop me a note:
+  将你自己的词法分析器数据结构添加到全局 pLexArray（Styles.c），
+  然后调整 NUMLEXERS（Styles.h）为新的语法方案总数。将你的语言
+  所需的 "scintilla/lexers/Lex*.cxx" 文件加入工程。确保新模块被
+  初始化（位于 "scintilla/lexlib/LexerModule.cxx"）：可以手动取消
+  对应 LINK_LEXER() 宏调用的注释，或者更新并重新运行 LexGen.py。
+
+
+版权
+
+  分发与修改的详细信息参见 License.txt。
+
+  如有任何意见或问题，欢迎来信：
   florian.balmer@gmail.com
 
   (c) Florian Balmer 2004-2011

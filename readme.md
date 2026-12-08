@@ -1,220 +1,217 @@
-# Notepad6 and matepath
+# Notepad6 与 matepath
 
-Notepad6 (Notepad2⨯2, Notepad2++) is a light-weight Scintilla based text editor for Windows with syntax highlighting, code folding, auto-completion and API list for many programming languages and documents, it's based on (rewritten in modern C++) Florian's [Notepad2](https://www.flos-freeware.ch/notepad2.html) and XhmikosR's [Notepad2-mod](https://xhmikosr.github.io/notepad2-mod/). matepath is a file browser plugin and based on (rewritten in modern C++) Florian's [metapath](https://www.flos-freeware.ch/archive.html).
+Notepad6 是一款基于 Scintilla 的轻量级 Windows 文本编辑器，支持语法高亮、代码折叠、自动补全，内置多种编程语言和文档类型的 API 列表。它基于 Florian 的 [Notepad2](https://www.flos-freeware.ch/notepad2.html) 和 XhmikosR 的 [Notepad2-mod](https://xhmikosr.github.io/notepad2-mod/)（以现代 C++ 重写）。matepath 是文件浏览器插件，基于 Florian 的 [metapath](https://www.flos-freeware.ch/archive.html)（以现代 C++ 重写）。
+
+本项目是 [zufuliu/notepad4](https://github.com/zufuliu/notepad4) 的衍生版本（上游项目），做了如下定制：
+
+* 产品更名：Notepad4 → **Notepad6**，可执行文件为 `Notepad.exe`，配置文件为 `Notepad.ini`
+* 构建产物只保留 **HD（高 DPI）+ 简体中文（zh-Hans）** 版本
+* 全部文档汉化
+* 上游更新时自动同步并重新编译（见 `.github/workflows/sync-upstream.yml`）
 
 [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](License.txt) [![Latest release](https://img.shields.io/github/release/superflq/Notepad6.svg)](https://github.com/superflq/Notepad6/releases) [![Downloads](https://img.shields.io/github/downloads/superflq/Notepad6/total.svg)](https://github.com/superflq/Notepad6/releases)
 
-## Binaries
-Latest development builds (artifacts in Release configuration for each compiler and platform) are available on [GitHub Actions](https://github.com/superflq/Notepad6/actions) and [AppVeyor](https://ci.appveyor.com/project/superflq/Notepad6). Or you can build from source, see [Wiki](https://github.com/superflq/Notepad6/wiki/Build-Notepad6).
+## 二进制程序
 
-| GitHub Actions (MSVC, Clang, GCC) | AppVeyor (MSVC, Clang) |
-| --------------- | -------- |
-| [![Build status](https://github.com/superflq/Notepad6/workflows/CI/badge.svg)](https://github.com/superflq/Notepad6/actions) | [![Build status](https://ci.appveyor.com/api/projects/status/github/superflq/Notepad6?branch=main&svg=true)](https://ci.appveyor.com/project/superflq/Notepad6) |
+最新的开发版构建（每种编译器和平台的 Release 配置产物）可在 [GitHub Actions](https://github.com/superflq/Notepad6/actions) 获取，也可以从源码自行构建，参见 [Wiki](https://github.com/superflq/Notepad6/wiki/Build-Notepad6)。
 
-## [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots)
-![v24.07 HD](https://raw.githubusercontent.com/wiki/superflq/Notepad6/screenshots/v24.07HD.png)
+| GitHub Actions (MSVC) |
+| --------------- |
+| [![Build status](https://github.com/superflq/Notepad6/workflows/CI/badge.svg)](https://github.com/superflq/Notepad6/actions) |
 
-## Changes compared to [Notepad2](https://www.flos-freeware.ch/notepad2.html) or [Notepad2-mod](https://xhmikosr.github.io/notepad2-mod/):
+## [截图](https://github.com/superflq/Notepad6/wiki/Screenshots)
+![v24.07 HD](https://raw.githubusercontent.com/wiki/zufuliu/notepad4/screenshots/v24.07HD.png)
 
-* Support for bookmarks
-* Option to mark all occurrences of a word or selection, and show matched count
-* [Enhanced auto-completion for words and functions](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6)
-* [Context-based auto-completion for some words](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6#context-based-auto-completion)
-* [Enhanced auto indentation](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6#auto-indent-text)
-* [Auto completion for braces, brackets and quotes](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6#auto-insert-text)
-* [Color preview via CallTip and click CallTip to open color dialog](https://github.com/superflq/Notepad6/wiki/CallTip)
-* Support Base64 encoding and decoding
-* Syntax highlighting, code folding and API list for (see built-in [file extension list](doc/FileExt.txt)):
-	* Plain Text
+## 相比 [Notepad2](https://www.flos-freeware.ch/notepad2.html) 或 [Notepad2-mod](https://xhmikosr.github.io/notepad2-mod/) 的改动：
+
+* 支持书签
+* 可标记单词或选区的所有出现位置，并显示匹配计数
+* [增强的单词与函数自动补全](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6)
+* [基于上下文的单词自动补全](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6#基于上下文的自动补全)
+* [增强的自动缩进](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6#自动缩进文本)
+* [括号、方括号与引号自动补全](https://github.com/superflq/Notepad6/wiki/Auto-Completion-in-Notepad6#自动插入文本)
+* [通过 CallTip 预览颜色，点击 CallTip 打开颜色对话框](https://github.com/superflq/Notepad6/wiki/CallTip)
+* 支持 Base64 编码与解码
+* 语法高亮、代码折叠与 API 列表（见内置[文件扩展名列表](doc/FileExt.txt)）：
+	* 纯文本
 	* [ABAQUS](tools/lang/ABAQUS.inp)
-	* [ActionScript](tools/lang/ActionScript.as) for ActionScript 3 and 4.
-	* Android Smali, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#android-smali)
+	* [ActionScript](tools/lang/ActionScript.as)，支持 ActionScript 3 与 4
+	* Android Smali，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#android-smali)
 		* [javap](https://docs.oracle.com/en/java/javase/17/docs/specs/man/javap.html)
 		* [Jasmin](https://jasmin.sourceforge.net/)
-	* ANSI Art
-	* [ANSYS](tools/lang/APDL.cdb) Parametric Design Language
-	* Assembler, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#assembler)
+	* ANSI 字符画
+	* [ANSYS](tools/lang/APDL.cdb) 参数化设计语言
+	* 汇编语言，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#assembler)
 		* MASM
 		* GNU Assembler
 		* [NASM](https://nasm.us/)
-	* [Asymptote Vector Graphics Language](tools/lang/Asymptote.asy), up to Asymptote 2.70.
-	* [AutoHotkey_L](tools/lang/AutoHotkey_L.ahk) and [AutoHotkey_H](tools/lang/AutoHotkey_H.ahk) Script, up to v2.
-	* [AutoIt3](tools/lang/AutoIt3.au3) Script, up to 3.3.16.
-	* [AviSynth Script](tools/lang/AviSynth.avs), up to AviSynth 2.6, AviSynth+ 3.6, GScript 1.1.
-	* [AWK](tools/lang/Awk.awk), up to GNU AWK 5.3.
-	* [Batch Script](tools/lang/Batch.bat), [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#batch)
-	* [blockdiag](tools/lang/blockdiag.diag), seqdiag, actdiag and nwdiag
-	* [C#](tools/lang/CSharp.cs), up to C# 14.0. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#c)
+	* [Asymptote 矢量图形语言](tools/lang/Asymptote.asy)，支持至 Asymptote 2.70
+	* [AutoHotkey_L](tools/lang/AutoHotkey_L.ahk) 与 [AutoHotkey_H](tools/lang/AutoHotkey_H.ahk) 脚本，支持至 v2
+	* [AutoIt3](tools/lang/AutoIt3.au3) 脚本，支持至 3.3.16
+	* [AviSynth 脚本](tools/lang/AviSynth.avs)，支持至 AviSynth 2.6、AviSynth+ 3.6、GScript 1.1
+	* [AWK](tools/lang/Awk.awk)，支持至 GNU AWK 5.3
+	* [批处理脚本](tools/lang/Batch.bat)，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#batch)
+	* [blockdiag](tools/lang/blockdiag.diag)、seqdiag、actdiag 与 nwdiag
+	* [C#](tools/lang/CSharp.cs)，支持至 C# 14.0，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#c)
 		* [Vala](https://wiki.gnome.org/Projects/Vala) 0.54
-	* C/C++, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#cc)
-		* Objective-C/C++, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#objective-cc)
-		* [C Standard Library](tools/lang/C.c), up to C23.
-		* [C++ STL](tools/lang/CPP.cpp), up to C++23.
-	* [Cangjie (仓颉)](tools/lang/Cangjie.cj), up to Cangjie 2025.
-	* [CSS Style Sheet](tools/lang/CSS.css), up to October 2026.
-		* [SCSS Style Sheet](tools/lang/SCSS.scss), up to Dart Sass 1.50.
-		* [Less Style Sheet](tools/lang/Less.less), up to Less 4.1.
-		* [HSS Style Sheet](tools/lang/HSS.hss)
-	* [CMake](tools/lang/CMake.cmake), up to CMake 3.29. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#cmake)
-	* [CoffeeScript](tools/lang/CoffeeScript.coffee), CoffeeScript 2.7.
-	* Common Intermediate Language
-	* Configuration / Properties File
-		* Apache Configuration File
-	* [CSV File](https://www.rfc-editor.org/rfc/rfc4180)
-	* [D](tools/lang/D.d), up to D language 2.0.
-	* [Dart](tools/lang/Dart.dart), up to Dart 3.11.
-	* Diff/Patch File
-	* [Elixir](tools/lang/Elixir.ex), up to Elixir 1.19.
-	* [Erlang](tools/lang/Erlang.erl), up to Erlang/OTP 28.4.
-	* [F#](tools/lang/FSharp.fs), up to F# 10.0.
-	* [Fortran](tools/lang/Fortran.f), up to Fortran 2023.
-	* [GN Build](tools/lang/GN.gn), up to GN 2019-03-13.
-	* [Go](tools/lang/Go.go), up to Go 1.26.
-		* [Go+ (GoPlus)](https://goplus.org/) and the Q language
-	* [Gradle](tools/lang/Gradle.gradle), up to Gradle 8.3, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#gradle)
-	* [GraphViz Dot](tools/lang/GraphViz.dot), up to GraphViz 2.49, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#graphviz)
-	* [Groovy](tools/lang/Groovy.groovy), up to Groovy 5.0.
-	* [Haskell](tools/lang/Haskell.hs), up to GHC 9.6.
-	* [Haxe](tools/lang/Haxe.hx), up to Haxe 4.3.
-	* [HTML](tools/lang/html.html), up to [WHATWG](https://html.spec.whatwg.org/multipage/) October 2026. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#html)
+	* C/C++，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#cc)
+		* Objective-C/C++，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#objective-cc)
+		* [C 标准库](tools/lang/C.c)，支持至 C23
+		* [C++ STL](tools/lang/CPP.cpp)，支持至 C++23
+	* [仓颉 (Cangjie)](tools/lang/Cangjie.cj)，支持至 Cangjie 2025
+	* [CSS 样式表](tools/lang/CSS.css)，支持至 2026 年 10 月
+		* [SCSS 样式表](tools/lang/SCSS.scss)，支持至 Dart Sass 1.50
+		* [Less 样式表](tools/lang/Less.less)，支持至 Less 4.1
+		* [HSS 样式表](tools/lang/HSS.hss)
+	* [CMake](tools/lang/CMake.cmake)，支持至 CMake 3.29，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#cmake)
+	* [CoffeeScript](tools/lang/CoffeeScript.coffee)，CoffeeScript 2.7
+	* 通用中间语言（CIL）
+	* 配置 / 属性文件
+		* Apache 配置文件
+	* [CSV 文件](https://www.rfc-editor.org/rfc/rfc4180)
+	* [D 语言](tools/lang/D.d)，支持至 D 语言 2.0
+	* [Dart](tools/lang/Dart.dart)，支持至 Dart 3.11
+	* Diff/Patch 文件
+	* [Elixir](tools/lang/Elixir.ex)，支持至 Elixir 1.19
+	* [Erlang](tools/lang/Erlang.erl)，支持至 Erlang/OTP 28.4
+	* [F#](tools/lang/FSharp.fs)，支持至 F# 10.0
+	* [Fortran](tools/lang/Fortran.f)，支持至 Fortran 2023
+	* [GN Build](tools/lang/GN.gn)，支持至 GN 2019-03-13
+	* [Go](tools/lang/Go.go)，支持至 Go 1.26
+		* [Go+ (GoPlus)](https://goplus.org/) 与 Q 语言
+	* [Gradle](tools/lang/Gradle.gradle)，支持至 Gradle 8.3，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#gradle)
+	* [GraphViz Dot](tools/lang/GraphViz.dot)，支持至 GraphViz 2.49，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#graphviz)
+	* [Groovy](tools/lang/Groovy.groovy)，支持至 Groovy 5.0
+	* [Haskell](tools/lang/Haskell.hs)，支持至 GHC 9.6
+	* [Haxe](tools/lang/Haxe.hx)，支持至 Haxe 4.3
+	* [HTML](tools/lang/html.html)，支持至 [WHATWG](https://html.spec.whatwg.org/multipage/) 2026 年 10 月，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#html)
 		* ASP
 		* ASP.NET
-		* JSP and JSP XML Syntax
+		* JSP 与 JSP XML 语法
 		* PHP
-	* INI Configuration File
-	* [Inno Setup](tools/lang/InnoSetup.iss), up to Inno Setup 6.2.
-	* [Boost Jam](tools/lang/Jamfile.jam), up to Jam 4.4.
-	* [Java](tools/lang/Java.java), up to Java 25. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#java)
+	* INI 配置文件
+	* [Inno Setup](tools/lang/InnoSetup.iss)，支持至 Inno Setup 6.2
+	* [Boost Jam](tools/lang/Jamfile.jam)，支持至 Jam 4.4
+	* [Java](tools/lang/Java.java)，支持至 Java 25，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#java)
 		* [BeanShell](https://github.com/beanshell/beanshell)
-	* [JavaScript](tools/lang/JavaScript.js), up to ECMAScript 2026 with [JSX](https://facebook.github.io/jsx/) and [Web APIs](https://developer.mozilla.org/en-US/docs/Web/API).
-	* [JSON](https://www.json.org) and [JSON5](https://json5.org/) Document
-	* [Julia Script](tools/lang/Julia.jl), up to Julia 1.9. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#julia)
-	* [Kotlin](tools/lang/Kotlin.kt), up to Kotlin 2.3.
+	* [JavaScript](tools/lang/JavaScript.js)，支持至 ECMAScript 2026，含 [JSX](https://facebook.github.io/jsx/) 与 [Web APIs](https://developer.mozilla.org/en-US/docs/Web/API)
+	* [JSON](https://www.json.org) 与 [JSON5](https://json5.org/) 文档
+	* [Julia 脚本](tools/lang/Julia.jl)，支持至 Julia 1.9，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#julia)
+	* [Kotlin](tools/lang/Kotlin.kt)，支持至 Kotlin 2.3
 	* [LaTeX](tools/lang/LaTeX.tex)
-	* Lisp Script (Common Lisp, Clojure, Scheme, etc.)
-	* [LLVM IR](tools/lang/LLVM.ll), up to LLVM 21.
+	* Lisp 脚本（Common Lisp、Clojure、Scheme 等）
+	* [LLVM IR](tools/lang/LLVM.ll)，支持至 LLVM 21
 		* [MLIR](tools/lang/MLIR.mlir)
-	* [Lua Script](tools/lang/Lua.lua), up to Lua 5.5.
-	* Makefile, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#makefile)
+	* [Lua 脚本](tools/lang/Lua.lua)，支持至 Lua 5.5
+	* Makefile，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#makefile)
 		* nmake
 		* gmake
 		* Borland bmake
 		* qmake
 		* ninja
-	* Markdown, up to [CommonMark](https://spec.commonmark.org/) 0.31, with following extensions:
+	* Markdown，支持至 [CommonMark](https://spec.commonmark.org/) 0.31，并包含以下扩展：
 		* [GitHub Flavored Markdown](https://github.github.com/gfm/)
 		* [GitLab Flavored Markdown](https://docs.gitlab.com/ee/user/markdown.html)
-		* [Pandoc’s Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)
-	* [Mathematica](tools/lang/Mathematica.nb) and [WolframScript](https://www.wolfram.com/wolframscript/)
-	* MATLAB, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#matlab-octave)
+		* [Pandoc's Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)
+	* [Mathematica](tools/lang/Mathematica.nb) 与 [WolframScript](https://www.wolfram.com/wolframscript/)
+	* MATLAB，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#matlab-octave)
 		* Octave
 		* Scilab
 		* Gnuplot
-	* [Nim Script](tools/lang/Nim.nim), up to Nim 2.2.
-	* [Nullsoft Scriptable Install System](tools/lang/NSIS.nsi), up to NSIS 3.09.
-	* [OCaml](tools/lang/OCaml.ml), up to OCaml 5.0.
-	* Pascal, Delphi
-	* [Perl](tools/lang/Perl.pl), up to Perl 5.42. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#perl)
-	* [PowerBuilder](tools/lang/PowerBuilder.srf), up to PowerBuilder 2025.
-	* [PowerShell](tools/lang/PowerShell.ps1), up to PowerShell 7.2.
-	* [Python](tools/lang/Python.py), up to Python 3.15. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#python)
-	* [PHP Script](tools/lang/PHP.php), up to PHP 8.5. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#php)
-	* Windows Rescouce Script
-	* [R](tools/lang/R.r), up to R 4.2.
-	* [REBOL](tools/lang/Rebol.r) 3 and [Red](tools/lang/Red.red)
-	* [Ruby](tools/lang/Ruby.rb), up to Ruby 4.1 [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#ruby)
-	* [Rust](tools/lang/Rust.rs), up to Rust 1.91. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#rust)
-	* [SAS](tools/lang/SAS.sas), up to SAS Viya 2024.06.
-	* [Scala](tools/lang/Scala.scala), up to Scala 3.2.
-	* Shell Script
-		* [Bash](tools/lang/Bash.sh) likes (sh, bash, dash, ash, zsh, ksh), up to Bash 5.3. [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#shell-script)
-		* [C Shell](tools/lang/CShell.csh) (csh, tcsh), up to tcsh 6.24.
-		* [M4 Macro](https://www.gnu.org/software/m4/) and [Autoconf](https://www.gnu.org/software/autoconf/)
-	* SQL Query
-		* [SQL Standard](tools/lang/SQL.sql), up to SQL:2016.
-		* [MySQL](tools/lang/MySQL.sql), up to MySQL 8.0, MariaDB 10.9.
-		* [SQLite3](tools/lang/SQLite3.sql), up to 3.44.
-		* [PostgreSQL](tools/lang/PostgreSQL.sql), PostgreSQL 14.
-		* [Transact-SQL](tools/lang/Transact-SQL.sql), SQL Server 2019.
-		* [Oracle](tools/lang/Oracle.sql), Oracle 20, incomplete.
-	* [Swift](tools/lang/Swift.swift), up to Swift 6.2.
-	* TCL, [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#tcl)
-	* [Texinfo](tools/lang/Texinfo.texi), up to Texinfo 7.3.
-	* [TOML File](https://toml.io/)
-	* [TypeScript](tools/lang/TypeScript.ts), up to TypeScript 7.0.
-	* [Typst](tools/lang/Typst.typ), up to Typst 0.14.
-	* Visual Basic, [VB.NET](tools/lang/VB.NET.vb), [VB 6.0 and VBA](tools/lang/VBA.bas)
+	* [Nim 脚本](tools/lang/Nim.nim)，支持至 Nim 2.2
+	* [NSIS（Nullsoft 可脚本化安装系统）](tools/lang/NSIS.nsi)，支持至 NSIS 3.09
+	* [OCaml](tools/lang/OCaml.ml)，支持至 OCaml 5.0
+	* Pascal、Delphi
+	* [Perl](tools/lang/Perl.pl)，支持至 Perl 5.42，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#perl)
+	* [PowerBuilder](tools/lang/PowerBuilder.srf)，支持至 PowerBuilder 2025
+	* [PowerShell](tools/lang/PowerShell.ps1)，支持至 PowerShell 7.2
+	* [Python](tools/lang/Python.py)，支持至 Python 3.15，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#python)
+	* [PHP 脚本](tools/lang/PHP.php)，支持至 PHP 8.5，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#php)
+	* Windows 资源脚本
+	* [R 语言](tools/lang/R.r)，支持至 R 4.2
+	* [REBOL](tools/lang/Rebol.r) 3 与 [Red](tools/lang/Red.red)
+	* [Ruby](tools/lang/Ruby.rb)，支持至 Ruby 4.1，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#ruby)
+	* [Rust](tools/lang/Rust.rs)，支持至 Rust 1.91，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#rust)
+	* [SAS](tools/lang/SAS.sas)，支持至 SAS Viya 2024.06
+	* [Scala](tools/lang/Scala.scala)，支持至 Scala 3.2
+	* Shell 脚本
+		* [Bash](tools/lang/Bash.sh) 系（sh、bash、dash、ash、zsh、ksh），支持至 Bash 5.3，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#shell-script)
+		* [C Shell](tools/lang/CShell.csh)（csh、tcsh），支持至 tcsh 6.24
+		* [M4 宏](https://www.gnu.org/software/m4/) 与 [Autoconf](https://www.gnu.org/software/autoconf/)
+	* SQL 查询
+		* [SQL 标准](tools/lang/SQL.sql)，支持至 SQL:2016
+		* [MySQL](tools/lang/MySQL.sql)，支持至 MySQL 8.0、MariaDB 10.9
+		* [SQLite3](tools/lang/SQLite3.sql)，支持至 3.44
+		* [PostgreSQL](tools/lang/PostgreSQL.sql)，PostgreSQL 14
+		* [Transact-SQL](tools/lang/Transact-SQL.sql)，SQL Server 2019
+		* [Oracle](tools/lang/Oracle.sql)，Oracle 20，不完整
+	* [Swift](tools/lang/Swift.swift)，支持至 Swift 6.2
+	* TCL，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#tcl)
+	* [Texinfo](tools/lang/Texinfo.texi)，支持至 Texinfo 7.3
+	* [TOML 文件](https://toml.io/)
+	* [TypeScript](tools/lang/TypeScript.ts)，支持至 TypeScript 7.0
+	* [Typst](tools/lang/Typst.typ)，支持至 Typst 0.14
+	* Visual Basic、[VB.NET](tools/lang/VB.NET.vb)、[VB 6.0 与 VBA](tools/lang/VBA.bas)
 	* [VBScript](tools/lang/VBScript.vbs)
-	* [VHDL](tools/lang/VHDL.vhdl), up to VHDL 2019.
-	* Verilog HDL, up to [Verilog](tools/lang/Verilog.v) 2005 and [SystemVerilog](tools/lang/SystemVerilog.sv) 2017.
-	* [Vim Script](tools/lang/Vim.vim)
-	* [WebAssembly](https://github.com/WebAssembly/wabt/blob/main/src/lexer-keywords.txt), up to wabt 1.0.
-	* [WinHex Script](tools/lang/WinHex.whs) and template, up to WinHex 20.9.
-	* [XML Document](tools/lang/XML.xml), [Screenshots](https://github.com/superflq/Notepad6/wiki/Screenshots#xml)
+	* [VHDL](tools/lang/VHDL.vhdl)，支持至 VHDL 2019
+	* Verilog HDL，支持至 [Verilog](tools/lang/Verilog.v) 2005 与 [SystemVerilog](tools/lang/SystemVerilog.sv) 2017
+	* [Vim 脚本](tools/lang/Vim.vim)
+	* [WebAssembly](https://github.com/WebAssembly/wabt/blob/main/src/lexer-keywords.txt)，支持至 wabt 1.0
+	* [WinHex 脚本](tools/lang/WinHex.whs) 与模板，支持至 WinHex 20.9
+	* [XML 文档](tools/lang/XML.xml)，[截图](https://github.com/superflq/Notepad6/wiki/Screenshots#xml)
 		* [XML Schema](https://www.w3.org/XML/Schema)
-		* [XML Stylesheet](https://www.w3.org/Style/XSL/)
-		* SGML and DTD
-		* Apple Property List
+		* [XML 样式表](https://www.w3.org/Style/XSL/)
+		* SGML 与 DTD
+		* Apple 属性列表（Property List）
 		* [SVG](https://www.w3.org/TR/SVG2/)
-	* [YAML Document](https://yaml.org/)
-	* [Zig](tools/lang/Zig.zig), up to Zig 0.13.
-	* Many Others
-* Toggle fold for specific level, shortcuts: <kbd>Alt</kbd>+<kbd>Number</kbd>
-* Toggle fold for current block without scrolling back to the block start line, shortcut: <kbd>Alt</kbd>+<kbd>C</kbd>, or context menu "Toggle Fold"
-* Improved support for Chinese, Japanese and Korean: inline mode IME, word wrapping, word selection, case conversions, etc.
-* Insert new GUID and current timestamps
-* Number conversion between decimal, hexadecimal, octal and binary
-* Display caret location and length of selected text in count of characters
-* Improved regex support with [Boost regex library](https://www.boost.org/doc/libs/release/libs/regex/doc/html/boost_regex/syntax/perl_syntax.html)
-* Improved support for NFO ANSI art
-* Support various [Windows system integration](https://github.com/superflq/Notepad6/wiki/System-Integration)
-* Support high DPI display with HD version
-* Support [dark mode UI](https://github.com/ozone10/win32-darkmodelib) on Windows 10 and later system
-* Support rendering using Direct2D DirectWrite, and switch between GDI and Direct2D
-* Support font ligature with font like [FiraCode](https://github.com/tonsky/FiraCode) in Direct2D mode
-* Support color font (Windows 8.1 and above) in Direct2D mode, useful to display color [Emoji](https://unicode.org/emoji/charts/full-emoji-list.html) 😊 and others
-* Experimental support for RTL layout (GDI) and bidirectional (Direct2D), useful for Arabic and Hebrew
-* Support using fractional font size
-* Support full screen mode
-* Support compress & pretty for CSS, JavaScript, JSON and JSON5
-* Support copy as RTF
-* Support evaluate expression
-* Support text transliteration
-* Support URL highlighting
-* Support drag and drop file from Visual Studio, Android Studio, IntelliJ IDEA, etc.
-* Other various major or minor changes and tweaks
+	* [YAML 文档](https://yaml.org/)
+	* [Zig](tools/lang/Zig.zig)，支持至 Zig 0.13
+	* 其他许多语言
+* 按指定层级切换折叠，快捷键：<kbd>Alt</kbd>+<kbd>数字</kbd>
+* 无需滚动到块起始行即可折叠当前块，快捷键：<kbd>Alt</kbd>+<kbd>C</kbd>，或右键菜单"切换折叠"
+* 改进对中文、日文、韩文的支持：行内输入法（IME）、自动换行、词语选择、大小写转换等
+* 插入新的 GUID 与当前时间戳
+* 十进制、十六进制、八进制与二进制之间的数字转换
+* 在状态栏显示光标位置与选中文本的字符数
+* 基于 [Boost 正则表达式库](https://www.boost.org/doc/libs/release/libs/regex/doc/html/boost_regex/syntax/perl_syntax.html)的增强正则支持
+* 改进对 NFO ANSI 字符画的支持
+* 支持多种 [Windows 系统集成](https://github.com/superflq/Notepad6/wiki/System-Integration)
+* HD 版本支持高 DPI 显示器
+* 在 Windows 10 及以上系统支持[深色模式界面](https://github.com/ozone10/win32-darkmodelib)
+* 支持使用 Direct2D DirectWrite 渲染，并可在 GDI 与 Direct2D 之间切换
+* Direct2D 模式下支持 [FiraCode](https://github.com/tonsky/FiraCode) 等字体的连字（ligature）
+* Direct2D 模式下支持彩色字体（Windows 8.1 及以上），可用于显示彩色 [Emoji](https://unicode.org/emoji/charts/full-emoji-list.html) 😊 等
+* 实验性支持 RTL 布局（GDI）与双向文本（Direct2D），适用于阿拉伯语和希伯来语
+* 支持小数点字体字号
+* 支持全屏模式
+* 支持 CSS、JavaScript、JSON 与 JSON5 的压缩与格式化
+* 支持复制为 RTF
+* 支持表达式求值
+* 支持文本音译
+* 支持 URL 高亮
+* 支持从 Visual Studio、Android Studio、IntelliJ IDEA 等拖放文件
+* 其他各种大小改动与调整
 
-## Supported Operating Systems:
-* Windows Vista, 7, 8, 8.1, 10 and 11, both 32-bit and 64-bit
-* Windows Server 2008, 2012, 2016, 2019, 2022 and 2025, both 32-bit and 64-bit
-* Windows 10 and 11 on ARM64
-* Windows XP, Windows Server 2003 and Windows 8/8.1 on ARM32 (Windows RT) using [v25.06r5696](https://github.com/superflq/Notepad6/releases/tag/v25.06r5696)
-* Other systems using [Wine](https://www.winehq.org/)
+## 支持的操作系统：
+* Windows Vista、7、8、8.1、10 与 11，32 位和 64 位
+* Windows Server 2008、2012、2016、2019、2022 与 2025，32 位和 64 位
+* ARM64 版 Windows 10 与 11
+* 基于 [Wine](https://www.winehq.org/) 的其他系统
 
-## Contributors:
+## 贡献者：
 * [XhmikosR](https://xhmikosr.github.io/notepad2-mod/)
 * [Kai Liu](https://code.kliu.org/misc/notepad2/)
 * [RL Vision](https://www.rlvision.com/notepad2/about.asp)
 * Aleksandar Lekov
 * Bruno Barbieri
 * Homam
-* Everyone else on [GitHub](https://github.com/superflq/Notepad6/graphs/contributors) and on Notepad2-mod's [Contributor List](https://github.com/XhmikosR/notepad2-mod/graphs/contributors)
+* [GitHub](https://github.com/zufuliu/notepad4/graphs/contributors) 上的所有贡献者，以及 Notepad2-mod 的[贡献者列表](https://github.com/XhmikosR/notepad2-mod/graphs/contributors)
 
-## More information:
-* [Florian's Notepad2 website](https://www.flos-freeware.ch/notepad2.html)
-* [XhmikosR's Notepad2-mod website](https://xhmikosr.github.io/notepad2-mod/)
-* [Scintilla's website](https://www.scintilla.org/)
-* [Build Notepad6 and matepath](https://github.com/superflq/Notepad6/wiki/Build-Notepad6)
-* [Localization](https://github.com/superflq/Notepad6/wiki/Localization)
-	* [Deutsch](https://github.com/superflq/Notepad6/tree/main/locale/de) by [@xelsios](https://github.com/xelsios)
-	* [French](https://github.com/superflq/Notepad6/tree/main/locale/fr) by [@VoilierBleu](https://github.com/VoilierBleu)
-	* [Italiano](https://github.com/superflq/Notepad6/tree/main/locale/it) by [@Matteo-Nigro](https://github.com/Matteo-Nigro)
-	* [Polish](https://github.com/superflq/Notepad6/tree/main/locale/pl) by [@kbabol](https://github.com/kbabol) and [@miroslaw-zylewicz](https://github.com/miroslaw-zylewicz)
-	* [Português (Brasil)](https://github.com/superflq/Notepad6/tree/main/locale/pt-BR) by [@MrDaveun](https://github.com/MrDaveun)
-	* [Русский](https://github.com/superflq/Notepad6/tree/main/locale/ru) by [@tretdm](https://github.com/tretdm) and [@Dimmitrius](https://github.com/Dimmitrius)
-	* [日本語](https://github.com/superflq/Notepad6/tree/main/locale/ja) by [@maboroshin](https://github.com/maboroshin)
-	* [中文 (繁體)](https://github.com/superflq/Notepad6/tree/main/locale/zh-Hant)
-	* [中文 (简体)](https://github.com/superflq/Notepad6/tree/main/locale/zh-Hans)
-	* [한국어](https://github.com/superflq/Notepad6/tree/main/locale/ko) by [@VenusGirl](https://github.com/VenusGirl)
-	* [한국어](https://teus.me/Notepad6) by [@bluenlive](https://github.com/bluenlive)
+## 更多信息：
+* [Florian 的 Notepad2 网站](https://www.flos-freeware.ch/notepad2.html)
+* [XhmikosR 的 Notepad2-mod 网站](https://xhmikosr.github.io/notepad2-mod/)
+* [Scintilla 网站](https://www.scintilla.org/)
+* [构建 Notepad6 与 matepath](https://github.com/superflq/Notepad6/wiki/Build-Notepad6)
+* [本地化](https://github.com/superflq/Notepad6/wiki/Localization)
+	* [中文（简体）](https://github.com/superflq/Notepad6/tree/main/locale/zh-Hans)
 * [Notepad6 Wiki](https://github.com/superflq/Notepad6/wiki)

@@ -1,189 +1,189 @@
-Text File
+文本文件
 	txt
 	text
-	wtx				Text Document
+	wtx				文本文档
 	doc
 
 	Readme[.*]
 
-2nd Text File
+第二文本文件
 	log
-	asc				PGP ASCII Armored File
-	map				Linker map file
-	bnf				BNF grammar
+	asc				PGP ASCII 装甲文件
+	map				链接器映射文件
+	bnf				BNF 文法
 
-C/C++ Source
+C/C++ 源代码
 	c
 	cpp
-	cxx				C++ Source File
-	cc				C++ Source File
-	h				C/C++ Header File
-	hpp				C++ Header File
-	cppm			Clang C++ Module
-	hxx				C++ Header File
-	hh				C++ Header File
-	inl				C++ Inline File
-	ixx				Visual C++ Module interface
-	pch				Precompiled Header File
-		idl			Interface Definition Language
-		odl			Object Definition Language
-		midl		Microsoft Interface Definition Language
-	m				Objective C Source File
-	mm				Objective C++ Source File
-	xpm				X11 Pixmap Graphic
-	cl				OpenCL Source File
-	cu				CUDA Source File
-	cuh				CUDA Header File
+	cxx				C++ 源文件
+	cc				C++ 源文件
+	h				C/C++ 头文件
+	hpp				C++ 头文件
+	cppm			Clang C++ 模块
+	hxx				C++ 头文件
+	hh				C++ 头文件
+	inl				C++ 内联文件
+	ixx				Visual C++ 模块接口
+	pch				预编译头文件
+		idl			接口定义语言
+		odl			对象定义语言
+		midl		Microsoft 接口定义语言
+	m				Objective C 源文件
+	mm				Objective C++ 源文件
+	xpm				X11 位图图形
+	cl				OpenCL 源文件
+	cu				CUDA 源文件
+	cuh				CUDA 头文件
 
 	*.h.in
 
 	[x] rs			Android RenderScript
 
-C# Source
+C# 源代码
 	cs
-	csx				C# Script
+	csx				C# 脚本
 	vala			GNOME Vala
-	vapi			Vala API File
-	cake			Cake (C# Make), https://cakebuild.net/
+	vapi			Vala API 文件
+	cake			Cake (C# Make)，https://cakebuild.net/
 
-CSS Style Sheet
+CSS 样式表
 	css
-	scss			Sassy CSS, https://sass-lang.com/
-	less			Less CSS, https://lesscss.org/
-	hss				HSS, https://github.com/ncannasse/hss
-	wxss			WeChat Mini Program, https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxss.html
+	scss			Sassy CSS，https://sass-lang.com/
+	less			Less CSS，https://lesscss.org/
+	hss				HSS，https://github.com/ncannasse/hss
+	wxss			微信小程序，https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxss.html
 
-Java Source
+Java 源代码
 	java
-	jad				Jad Decompiler
+	jad				Jad 反编译器
 	aidl			Android IDL
 	bsh				BeanShell
 
 JavaScript
 	js
-	jse				JScript Encoded File
-	jsm				JavaScript Module
-	jsx				JavaScript with JSX
-	cjs				CommonJS Module
-	mjs				ECMAScript Module
-	qs				Qt Installer Framework Script
+	jse				JScript 编码文件
+	jsm				JavaScript 模块
+	jsx				带 JSX 的 JavaScript
+	cjs				CommonJS 模块
+	mjs				ECMAScript 模块
+	qs				Qt 安装程序框架脚本
 
-JSON Document
+JSON 文档
 	json
-	har				Firefox -> Web Developer -> Network
+	har				Firefox -> Web 开发者 -> 网络
 	ipynb			Jupyter Notebook
-	wxcp			CodeLite wxCrafter Resource
-	jshintrc		JSHint Configuration File
-	eslintrc		ESLint Configuration File, https://eslint.org/
-	babelrc			Babel Configuration File, https://babeljs.io/
-	prettierrc		Prettier Configuration File, https://prettier.io/
-	stylelintrc		Stylelint Configuration File, https://stylelint.io/
-	jsonld			JSON for Linked Data, https://json-ld.org/
-	jsonc			JSON with Comments, https://code.visualstudio.com/docs/languages/json#_json-with-comments
-	json5			JSON5, https://json5.org/
-	jsonl			JSON Lines, https://jsonlines.org/
+	wxcp			CodeLite wxCrafter 资源
+	jshintrc		JSHint 配置文件
+	eslintrc		ESLint 配置文件，https://eslint.org/
+	babelrc			Babel 配置文件，https://babeljs.io/
+	prettierrc		Prettier 配置文件，https://prettier.io/
+	stylelintrc		Stylelint 配置文件，https://stylelint.io/
+	jsonld			面向链接数据的 JSON，https://json-ld.org/
+	jsonc			带注释的 JSON，https://code.visualstudio.com/docs/languages/json#_json-with-comments
+	json5			JSON5，https://json5.org/
+	jsonl			JSON Lines，https://jsonlines.org/
 	arcconfig		Phabricator Arcanist
 	arclint			Phabricator Arcanist
-	jscop			JSCoP File, https://polly.llvm.org/documentation/passes.html
+	jscop			JSCoP 文件，https://polly.llvm.org/documentation/passes.html
 
-PHP Script
+PHP 脚本
 	php
-	phps			PHP Source
-	phpt			PHP Test Script
-	phtml			PHP Web Page
+	phps			PHP 源代码
+	phpt			PHP 测试脚本
+	phtml			PHP 网页
 	php_cs			PHP-CS-Fixer
 	eyecode			eyeOS
 
-Python Script
+Python 脚本
 	py
 	pyw
-	pyx				Cython Implementation File
-	pxd				Cython Definition File
-	pxi				Cython Include File
-	pyi				Stub File (PEP 484), https://www.python.org/dev/peps/pep-0484/#stub-files
-	py3				used by some people for Python 3 code
-	pth				Path Configuration File, https://docs.python.org/3.9/library/site.html
+	pyx				Cython 实现文件
+	pxd				Cython 定义文件
+	pxi				Cython 包含文件
+	pyi				存根文件 (PEP 484)，https://www.python.org/dev/peps/pep-0484/#stub-files
+	py3				部分人用于 Python 3 代码
+	pth				路径配置文件，https://docs.python.org/3.9/library/site.html
 	boo				Boo
 	empy			EmPy
 	cobra			Cobra
 	gs				GNOME Genie
 
-	bzl				Bazel BUILD file, https://docs.bazel.build/versions/main/build-ref.html
+	bzl				Bazel BUILD 文件，https://docs.bazel.build/versions/main/build-ref.html
 	bazel
 	BUILD
 	mojo			https://docs.modular.com/mojo/programming-manual.html
 
-Ruby Script
+Ruby 脚本
 	rb
 	ruby
 	rbw
 	rake			Ruby Makefile
 	rjs				Ruby JavaScript
-	gemspec 		RubyGems Specification
+	gemspec 		RubyGems 规格说明
 	podspec			CocoaPods
 
 	Rakefile		Ruby Makefile
 	Podfile			CocoaPods
 
-	rbs				Ruby type signature, https://github.com/ruby/rbs
-	Steepfile		Ruby Static type checker, https://github.com/soutaro/steep
+	rbs				Ruby 类型签名，https://github.com/ruby/rbs
+	Steepfile		Ruby 静态类型检查器，https://github.com/soutaro/steep
 
 	cr				Crystal		https://crystal-lang.org/
 
-SQL Query
+SQL 查询
 	sql
 	mysql
 	hsql			Apache Hive
 
-Web Source Code
+Web 源代码
 	html
 	htm
-	shtml			Server Side Include HTML File
-	xhtml			Extensible Hypertext Markup Language File
+	shtml			服务器端包含 HTML 文件
+	xhtml			可扩展超文本标记语言文件
 	asp				Active Server Page
-	aspx			Active Server Page Extended File
-	asax			Global.asax, ASP.NET application file
-	ascx			ASP.NET User Control
+	aspx			Active Server Page 扩展文件
+	asax			Global.asax，ASP.NET 应用程序文件
+	ascx			ASP.NET 用户控件
 	cshtml			Razor C#
 	vbhtml			Razor VB.NET
 	razor			Razor
 	jsp				Java Server Page
-	jspf			JSP Fragment, segment
-	jspx			JSP XML Syntax
-	rhtml			ERB, HTML with embedded Ruby
-	vue				Vue Single-File Components, https://vuejs.org/guide/scaling-up/sfc.html
-	hbs				Ember Template, https://guides.emberjs.com/release/components/
-	svelte			Svelte Template, https://svelte.dev/docs/introduction
-	mht				MHTML Web Archive
-	htd				Adobe ExtendScript HTML file
-	htt				Hypertext Template File
-	hta				HTML Application
-	htc				HTML Component File
-	cfm				ColdFusion Markup File
-	tpl				Document Template
+	jspf			JSP 片段
+	jspx			JSP XML 语法
+	rhtml			ERB，嵌入 Ruby 的 HTML
+	vue				Vue 单文件组件，https://vuejs.org/guide/scaling-up/sfc.html
+	hbs				Ember 模板，https://guides.emberjs.com/release/components/
+	svelte			Svelte 模板，https://svelte.dev/docs/introduction
+	mht				MHTML 网页归档
+	htd				Adobe ExtendScript HTML 文件
+	htt				超文本模板文件
+	hta				HTML 应用程序
+	htc				HTML 组件文件
+	cfm				ColdFusion 标记文件
+	tpl				文档模板
 	jd
 
-XML Document
+XML 文档
 	xml
-	xsl				XML Style Sheet
-	xslt			XSL Transformation File
-	xsd				XML Schema Definition
-	dtd				Document Type Definition File
+	xsl				XML 样式表
+	xslt			XSL 转换文件
+	xsd				XML Schema 定义
+	dtd				文档类型定义文件
 	rss				Rich Site Summary
-	svg				Scalable Vector Graphics File
-	xul				XML User Interface Language File
+	svg				可缩放矢量图形文件
+	xul				XML 用户界面语言文件
 	axl
-	rdf				Resource Description Framework File
-	xaml			WPF Extensible Application Markup Language
-	resx			ResX Schema
-	plist			Property List
+	rdf				资源描述框架文件
+	xaml			WPF 可扩展应用程序标记语言
+	resx			ResX 架构
+	plist			属性列表
 	pom				Maven POM
-	mm				FreeMind Mind Map
-	xrc				wxWidgets XML Resource
-	fbp				wxFormBuilder Project
-	wxml			WeChat Mini Program
+	mm				FreeMind 思维导图
+	xrc				wxWidgets XML 资源
+	fbp				wxFormBuilder 工程
+	wxml			微信小程序
 
-	web.config		ASP.NET Web Configuration
+	web.config		ASP.NET Web 配置
 
 
 ABAQUS
@@ -192,42 +192,42 @@ ABAQUS
 ActionScript
 	as
 
-ANSI Art
-	nfo				System Information File
-	diz				Description in Zip File
+ANSI 字符画
+	nfo				系统信息文件
+	diz				Zip 文件描述
 
 ANSYS APDL
 	cdb
 
-Assembler Source
+汇编源代码
 	asm
 	s
 	sx
 	inc
-	cod				Visual C++ assembler output machine code
+	cod				Visual C++ 汇编输出的机器码
 	a51				Keil A51
 
-Asymptote Code
+Asymptote 代码
 	asy
 
-AutoHotkey Script
+AutoHotkey 脚本
 	ahk
 
 	ia
 	scriptlet
 
-AutoIt3 Script
+AutoIt3 脚本
 	au3
 
-AviSynth Script
+AviSynth 脚本
 	avs
 	avsi
 
-Awk Script
+Awk 脚本
 	awk
 
 
-Batch File
+批处理文件
 	bat
 	cmd
 
@@ -235,13 +235,13 @@ blockdiag
 	diag
 
 
-Cangjie Source
+仓颉源代码
 	cj
 
-CIL Assembly
+CIL 程序集
 	il
 
-CMake Script
+CMake 脚本
 	cmake
 	ctest
 
@@ -252,12 +252,12 @@ CMake Script
 
 CoffeeScript
 	coffee
-	cjsx			CoffeeScript with JSX
+	cjsx			带 JSX 的 CoffeeScript
 	cson			https://github.com/bevry/cson
 
 	Cakefile
 
-Config File
+配置文件
 	conf
 	cfg
 	cnf
@@ -267,45 +267,45 @@ Config File
 	iface			Scintilla
 	prop
 	po				gettext po
-	te				SELinux Policy
+	te				SELinux 策略
 
-	my*.ini			MySQL Configuration
-	my*.cnf			MySQL Configuration
-	Kconfig			Linux Kernel Build Configuration
-	Doxyfile		Doxygen Configuration
-	.*				dot-file
+	my*.ini			MySQL 配置
+	my*.cnf			MySQL 配置
+	Kconfig			Linux 内核构建配置
+	Doxyfile		Doxygen 配置
+	.*				点文件
 
-CSV File
+CSV 文件
 	csv
 	tsv
 
 
-D Source
+D 源代码
 	d
-	di				D Interface File
-	dd				Ddoc Source File
+	di				D 接口文件
+	dd				Ddoc 源文件
 
-Dart Source
+Dart 源代码
 	dart
 
-Diff File
+Diff 文件
 	diff
 	patch
-	rej				Rejected Patch
+	rej				被拒绝的补丁
 
 
-Erlang Source
+Erlang 源代码
 		erl
-		hrl			Header File, https://www.erlang.org/doc/system/records_macros.html#header-files
-		yrl			YECC parser grammar, https://www.erlang.org/docs/21/man/yecc
+		hrl			头文件，https://www.erlang.org/doc/system/records_macros.html#header-files
+		yrl			YECC 解析器文法，https://www.erlang.org/docs/21/man/yecc
 		Emakefile	https://www.erlang.org/doc/apps/tools/make.html
 
-Elixir Source
+Elixir 源代码
 		ex
-		exs			Elixir script
+		exs			Elixir 脚本
 
 
-Fortran Source
+Fortran 源代码
 	f
 	for				https://gcc.gnu.org/onlinedocs/gfortran/GNU-Fortran-and-GCC.html
 	ftn
@@ -318,51 +318,51 @@ Fortran Source
 	f77
 	f2k
 	hf
-	cuf				CUDA Fortran, https://github.com/llvm/llvm-project/blob/main/flang/lib/Frontend/FrontendOptions.cpp
+	cuf				CUDA Fortran，https://github.com/llvm/llvm-project/blob/main/flang/lib/Frontend/FrontendOptions.cpp
 
-F# Source
+F# 源代码
 	fs
-	fsi				F# Signature File
-	fsx				F# Script File
-	fsscript		F# Script
+	fsi				F# 签名文件
+	fsx				F# 脚本文件
+	fsscript		F# 脚本
 	fsl
 	fsy
 
 
-GN Build Script
+GN 构建脚本
 	gn
 	gni
 
-Go Source
+Go 源代码
 	go
-	gop				Go+, https://github.com/goplus/gop
-	ql				Q Language, https://github.com/c4pt0r/qlang
+	gop				Go+，https://github.com/goplus/gop
+	ql				Q 语言，https://github.com/c4pt0r/qlang
 
-Gradle Build Script
+Gradle 构建脚本
 	gradle
 
 GraphViz Dot
 	dot
 	gv
 
-Groovy Script
+Groovy 脚本
 	groovy
 	gvy
 	gy
 	gsh				Groovy Shell
-	gpp				Groovy Parallel Pattern
+	gpp				Groovy 并行模式
 	grunit			GrUnit
 
 
-Haskell Source
+Haskell 源代码
 	hs
-	lhs				Literate Haskell
+	lhs				文学式 Haskell
 
-Haxe Script
+Haxe 脚本
 	hx
 
 
-Ini Config File
+INI 配置文件
 	ini
 	inf
 	reg
@@ -372,11 +372,11 @@ Ini Config File
 	sed
 	theme
 	clw
-	abnf			ABNF, https://www.ietf.org/rfc/rfc5234.txt
+	abnf			ABNF，https://www.ietf.org/rfc/rfc5234.txt
 
 	[x] LLVMBuild.txt
 
-Inno Setup Script
+Inno Setup 脚本
 	iss
 	isl
 	islu
@@ -388,51 +388,51 @@ Jamfile
 	Jamroot
 	Jamfile
 
-Julia Script
+Julia 脚本
 	jl
 
 
 Kotlin
 	kt
-	kts				Kotlin Script
+	kts				Kotlin 脚本
 
-LaTeX File
+LaTeX 文件
 	tex
 	latex
-	sty				LaTeX Macro package
-	cls				LaTeX Document Class File
-	tpx				drawing tool for TeX，https://github.com/krystophny/tpx
-	bbl				Bibliography
-	bib				Bibliography
-	bst				Bibliography Style
+	sty				LaTeX 宏包
+	cls				LaTeX 文档类文件
+	tpx				TeX 绘图工具，https://github.com/krystophny/tpx
+	bbl				参考文献
+	bib				参考文献
+	bst				参考文献样式
 	ltx
-	dtx				Documented TeX
-	ins				Installer file for dtx
+	dtx				文档化 TeX
+	ins				dtx 的安装文件
 	info
-	isty				makeindex
-	fd				Font description file
-	rd				R documentation, https://cran.r-project.org/doc/manuals/R-exts.html#Writing-R-documentation-files
+	isty			makeindex
+	fd				字体描述文件
+	rd				R 文档，https://cran.r-project.org/doc/manuals/R-exts.html#Writing-R-documentation-files
 
-	Output files:
-	aux				Auxiliary information
-	toc				Table of Contents
-	lof				list of figures
-	lot				list of tables
+	输出文件：
+	aux				辅助信息
+	toc				目录
+	lof				插图列表
+	lot				表格列表
 	idx				makeindex
-	ind				processed .idx file
+	ind				处理后的 .idx 文件
 
-Lisp Script
+Lisp 脚本
 	lisp
 	el				Emacs Lisp
 	lsp
-	clj				Common Lisp, ClojureScript
+	clj				Common Lisp、ClojureScript
 	cljs			Common Lisp
 	scm				Scheme
 
 LLVM IR
 	ll
 
-Lua Script
+Lua 脚本
 	lua
 	wlua
 	nse				https://nmap.org
@@ -453,7 +453,7 @@ Makefile
 	ninja			Ninja
 
 	Makefile*
-	Kbuild*			Linux Kernel Build
+	Kbuild*			Linux 内核构建
 
 Markdown
 	md
@@ -462,17 +462,17 @@ Markdown
 	mkdn
 	mkd
 
-	litcoffee		Literate CoffeeScript
-	Rmd				R Markdown, https://rmarkdown.rstudio.com/
-	jmd				Julia Markdown, https://docs.julialang.org/en/v1/stdlib/Markdown/
+	litcoffee		文学式 CoffeeScript
+	Rmd				R Markdown，https://rmarkdown.rstudio.com/
+	jmd				Julia Markdown，https://docs.julialang.org/en/v1/stdlib/Markdown/
 
 Mathematica
-	m				Module
-	nb				Notebook
+	m				模块
+	nb				笔记本
 	wl				WolframScript
 	wls				WolframScript
 
-MATLAB Code
+MATLAB 代码
 	m				MATLAB / Octave
 	sce				Scilab
 	sci				Scilab
@@ -484,19 +484,19 @@ MLIR
 	sil				Swift SIL
 
 
-Nim Script
+Nim 脚本
 	nim
 	nimble
 	nims
 	nimrod
 
-Nsis Setup Script
-	nsi				NSIS Script
-	nsh				NSIS Header File
-	nlf				NSIS Language File
+NSIS 安装脚本
+	nsi				NSIS 脚本
+	nsh				NSIS 头文件
+	nlf				NSIS 语言文件
 
 
-OCaml Source
+OCaml 源代码
 	ml
 	mli
 	mll
@@ -504,7 +504,7 @@ OCaml Source
 	sml				Standard ML
 
 
-Pascal Source
+Pascal 源代码
 	pas
 	inc
 	dpr
@@ -515,35 +515,35 @@ Pascal Source
 	lpr
 	fpd
 
-Perl Script
+Perl 脚本
 	pl
-	pm				Perl Module
+	pm				Perl 模块
 	cgi
-	pod				Perl POD File
-	plx				Perl Executable File
+	pod				Perl POD 文件
+	plx				Perl 可执行文件
 	stp
 
-PowerBuilder Source
-	.pbl library exported source files
-	sra				Application
-	srd				DataWindow
-	srf				Function
-	srj				Project
-	srm				Menu
-	srp				Data Pipeline
-	srq				Query
-	srs				Structure
-	sru				User Object
-	srw				Window
+PowerBuilder 源代码
+	.pbl 库导出的源文件
+	sra				应用程序
+	srd				数据窗口
+	srf				函数
+	srj				工程
+	srm				菜单
+	srp				数据管道
+	srq				查询
+	srs				结构
+	sru				用户对象
+	srw				窗口
 
-PowerShell Script
+PowerShell 脚本
 	ps1
-	psc1			PowerShell Console File
-	psd1			PowerShell Data File
-	psm1			PowerShell Script Module File
+	psc1			PowerShell 控制台文件
+	psd1			PowerShell 数据文件
+	psm1			PowerShell 脚本模块文件
 
 
-R Code
+R 代码
 	R
 	rsource
 
@@ -552,135 +552,135 @@ R Code
 	Rprofile.site
 	Renviron.site
 
-Rebol Script
+Rebol 脚本
 	r
 	reb
 
 	red			Red
 	reds		Red/System
 
-Resource Script
+资源脚本
 	rc
 	rc2
 	rct
 	rh
 	dlg
 
-Rust Source
+Rust 源代码
 	rs
 
 
-SAS File
+SAS 文件
 	sas
 	sps				https://libguides.library.kent.edu/SAS/syntax
 
-Scala Script
+Scala 脚本
 	scala
-	sbt				Scala Build Tool
+	sbt				Scala 构建工具
 
-Shell Script
+Shell 脚本
 	sh
 	csh				C Shell
 	zsh				Z Shell
 	bash
 	tcsh			C Shell
 
-	m4				M4 Macro
+	m4				M4 宏
 	in				automake / autoconf
 	ac				Autoconf
 
 	.bash*
 	.profile
-	mozconfig		Firefox Build Configuration
+	mozconfig		Firefox 构建配置
 
-	APKBUILD		Alpine Linux packaging script
-	PKGBUILD		Arch Linux packaging script
+	APKBUILD		Alpine Linux 打包脚本
+	PKGBUILD		Arch Linux 打包脚本
 
-Swift Source
+Swift 源代码
 	swift
 
 
-Tcl Script
+Tcl 脚本
 	tcl
-	itcl			iWidgets Script
-	tm				Tcl Module
+	itcl			iWidgets 脚本
+	tm				Tcl 模块
 
-Texinfo File
+Texinfo 文件
 	texi
 	texinfo
 	txi
 
-TOML File
+TOML 文件
 	toml			https://github.com/toml-lang/toml
 
 	Cargo.lock		Rust Cargo
-	.pylintrc		Pylint Configuration File
+	.pylintrc		Pylint 配置文件
 
 TypeScript
 	ts
-	tsx		TypeScript with JSX
+	tsx		带 JSX 的 TypeScript
 	cts		cjs
 	mts		mjs
-	ets		HarmonyOS ArkTS, https://developer.huawei.com/consumer/cn/arkts/
-	osts	Office Scripts, https://learn.microsoft.com/en-us/office/dev/scripts/
+	ets		鸿蒙 ArkTS，https://developer.huawei.com/consumer/cn/arkts/
+	osts	Office 脚本，https://learn.microsoft.com/en-us/office/dev/scripts/
 
-Typst File
+Typst 文件
 	typ
 
 
 VBScript
 	vbs
-	dsm				Visual Studio Macro
+	dsm				Visual Studio 宏
 
-Verilog HDL Source
+Verilog HDL 源代码
 	v
 	vh
 	sv				SystemVerilog
-	svh				SystemVerilog Header File
+	svh				SystemVerilog 头文件
 
-VHDL Source
+VHDL 源代码
 	vhd
 	vhdl
 
-Vim Script
+Vim 脚本
 	vim
 
 Visual Basic
 	vb
 
 	https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-basic-6/aa241721(v=vs.60)
-	bas				Visual Basic Module
-	frm				Visual Basic Text Form
-	cls				Program Class File
-	ctl				Visual Basic User Control Object File
-	pag				Visual Basic Property Page File
-	dsr				Visual Basic Active Designer File
-	dob				ActiveX Document Form File
+	bas				Visual Basic 模块
+	frm				Visual Basic 文本窗体
+	cls				程序类文件
+	ctl				Visual Basic 用户控件对象文件
+	pag				Visual Basic 属性页文件
+	dsr				Visual Basic Active Designer 文件
+	dob				ActiveX 文档窗体文件
 
 
 WebAssembly
 	wat
 	wast
 
-WinHex Script
+WinHex 脚本
 	whs
-	tpl				Template Definition
+	tpl				模板定义
 
-YAML Document
+YAML 文档
 	yml
 	yaml
-	clang-format	clang-format Configuration File
-	clang-tidy		clang-tidy Configuration File
-	clangd			clangd Configuration File
-	mir				LLVM Machine IR, https://llvm.org/docs/MIRLangRef.html
+	clang-format	clang-format 配置文件
+	clang-tidy		clang-tidy 配置文件
+	clangd			clangd 配置文件
+	mir				LLVM Machine IR，https://llvm.org/docs/MIRLangRef.html
 	apinotes		Swift API Notes
-	ifs				LLVM IFS (Interface Stubs)
+	ifs				LLVM IFS（接口存根）
 	gyp				GYP
 	gypi			GYP
-	cff				Citation File Format, https://citation-file-format.github.io/
-	winget			WinGet Configuration file, https://learn.microsoft.com/en-us/windows/package-manager/configuration/create
+	cff				引用文件格式，https://citation-file-format.github.io/
+	winget			WinGet 配置文件，https://learn.microsoft.com/en-us/windows/package-manager/configuration/create
 
-Zig Source
+Zig 源代码
 	zig
 
 https://en.wikipedia.org/wiki/List_of_filename_extensions

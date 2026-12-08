@@ -2,7 +2,7 @@
 =======================================================================
 =                                                                     =
 =                                                                     =
-=   Notepad2 - light-weight Scintilla-based text editor for Windows   =
+=   Notepad2 - 基于 Scintilla 的 Windows 轻量级文本编辑器             =
 =                                                                     =
 =                                                                     =
 =                                                   Notepad2 4.2.25   =
@@ -13,789 +13,783 @@
 =======================================================================
 
 
-Description
-
-  Notepad2 is a light-weight, free and open source Notepad-like text
-  editor with syntax highlighting for a few commonly used languages.
-  It's based on the Scintilla source code editing component and works
-  on NT-based versions of Windows.
-
-
-Features
-
-  - Syntax highlighting: HTML, XML, PHP, ASP (JS, VBS), CSS,
-    JavaScript, VBScript, C/C++, C#, Resource Script, Makefiles, Java,
-    Visual Basic, Pascal, Assembly, SQL, Perl, Python, Configuration
-    Files, Apache Config Files, PowerShell, Batch Files, Diff Files
-  - Drag & drop text editing inside and outside Notepad2
-  - Basic regular expression search and replace
-  - Useful word, line and block editing shortcuts
-  - Rectangular selection (Alt+Mouse)
-  - Brace matching, auto indent, long line marker, zoom functions
-  - Support for Unicode, UTF-8, Unix and Mac text files
-  - Open shell links
-  - Mostly adjustable
-
-
-New in Version 4.2.25 (released May 06, 2011)
-
-  - "Align Lines" with several options (Alt+J)
-  - "Modify Lines" supports several variables to insert numbers (Alt+M)
-  - "Sort Lines" (Alt+O) handles column sort (rectangular selection)
-  - "Sort Lines" also handles shuffle, remove duplicates and uniques
-  - "Merge Blank Lines" block command (Alt+Y)
-  - Use built-in Windows functionality for "Title Case" on Windows 7
-  - Convert between characters and hex codes (Ctrl+Alt+X, Ctrl+Alt+C)
-  - "Recode file as default encoding" (Ctrl+Shift+F)
-  - UTF-16 and UTF-16 BE formats are valid recoding options
-  - Enable case-insensitive searching for non-ASCII text
-  - Regex quantifier ? to match 0 or 1 times
-  - Regex quantifiers * and + available as non-greedy forms *? and +?
-  - Regex syntax for tagged regions simplified from \(...\) to (...)
-  - Updated HTML5 and CSS3 schemes according to current working drafts
-  - Updated Assembly scheme with x64 and SSE4 instructions
-  - Several minor updates to syntax schemes and keywords
-  - Merged caret styles into a single item and added "noblink" option
-  - /l and /l- cmd switches to control auto-reloading of modified files
-  - Ini-option to specify auto-reload timeout (see FAQ on my website)
-  - Support combination of /g and /m command line switches
-  - /o and /o- cmd switches to control "Always on top" option
-  - Copy window position to clipboard as cmd line switch (Ctrl+Shift+K)
-  - Move window to default position on current screen (Ctrl+Shift+P)
-  - Fixed Notepad .LOG feature (broken since 4.1.24)
-  - Launch command uses current file directory as working directory
-  - Don't lock any directories except the one containing Notepad2.exe
-  - Forward system MRU, taskbar and jump list behaviour to new windows
-  - Always show file name extensions (ignore Windows Explorer setting)
-  - Check availability of "Consolas" when set as default font
-  - Support a few more file variables (see FAQ on my website)
-  - Configure whether backspace should reformat indenting whitespace
-  - Transform backslashes function understands \u#### hex codes
-  - Several F2, F3 and F4 hotkeys work in find and replace dialogs
-  - Removed "Select Up" and "Select Down" buttons from find dialog
-  - Ini-options to block suppression of notification messages
-  - Simplified appearance of word wrap settings dialog
-  - Remapped "Unescape C Special Chars" to Ctrl+Alt+R (fix duplicate)
-  - Reloading keeps scrolling position more unerringly with word wrap
-  - Jumps with /g switch locate position more accurately with word wrap
-  - Various internal optimizations and fixes
-  - Improved look of disabled toolbar buttons on Windows XP and above
-  - Improved overall look of toolbar buttons on Windows 2k
-  - Lower frequency of NFS access delays by caching file display names
-  - Improved compatibility with Windows 7
-  - Released x64 build of Notepad2.exe
-  - Updated Scintilla library to 2.24
-
-
-New in Version 4.1.24 (released March 02, 2010)
-
-  - /z command line switch (support registry-based Notepad replacement)
-  - /u command line switch (launch Notepad2 with elevated privileges)
-  - Fixed some /p command line switch options not working properly
-  - Display more informative error messages for file operation failures
-  - Hotkey to copy pathname of current file to clipboard (Shift+F9)
-  - Window title indicator when running with elevated privileges
-  - Ini-options to control system MRU, taskbar and jump list behaviour
-  - Enhanced portability for directory settings inside My Documents
-  - Configure whether tab key should reformat indenting whitespace
-  - Revised word wrap settings dialog and added more detailed options
-  - New style setting to control font smoothing (see FAQ on my website)
-  - New style setting to control size of visible white space dots
-  - Improved cursor visibility on any background color
-  - Added new "HTML Element Text" and "XML Element Text" styles
-  - Improved default style utilization for HTML-embedded schemes
-  - Updated PowerShell keywords to version 2.0
-  - Added missing keywords to VBScript scheme
-  - Fixed deleted files reappearing in MRU lists
-  - Updated Scintilla library to 2.03
-
-
-New in Version 4.0.23 (released October 06, 2009)
-
-  - Added PowerShell Script syntax highlighting
-  - Added missing keywords to JavaScript schemes
-  - Further simplified syntax schemes by consolidating certain styles
-  - More accurate "mode" file variable matching with tightened rules
-  - Avoid repetitive zone checks when running Notepad2.exe internally
-  - Fixed choice of encoding conversion prompt being ignored
-  - Fixed recent file dialog hang with inaccessible UNC paths
-  - Internal changes to allow complete internationalization (future)
-
-
-New in Version 4.0.22 (released July 28, 2009)
-
-  - Support for numerous Windows, DOS, ISO, Mac and EBCDIC encodings
-  - Enhanced encoding selection dialog (F9)
-  - "Recode" (F8) to reload file with different source encoding
-  - "Recode file as system default ANSI" (Ctrl+Shift+A)
-  - "Recode file as system default OEM" (Ctrl+Shift+O)
-  - "Recode 7-bit ASCII file as UTF-8" (Shift+F8)
-  - Option to load 7-bit ASCII files as UTF-8 (File, Encoding, Default)
-  - Option to disable encoding tag parsing (File, Encoding, Default)
-  - Issue warning if data can't be converted to selected file encoding
-  - Fix loading of (invalid) Unicode files with embedded null bytes
-  - /e command line switch to specify file source encoding
-  - "Insert Encoding Identifier" (Ctrl+F8)
-  - "Tabify Indent" (Ctrl+Alt+T) and "Untabify Indent" (Ctrl+Alt+S)
-  - "Increase Number" (Ctrl+Alt++) and "Decrease Number" (Ctrl+Alt+-)
-  - Option to auto-reload unmodified files changed by external programs
-  - Hotkey (Alt+F5) and auto-reset option for file change notification
-  - Manual and automatic reloading of files keeps current encoding
-  - Scroll find matches and jump positions away from bottom border
-  - Enabled new Scintilla indent modes for wrapped lines
-  - Option to set any characters as boundaries for word wrap
-  - Allow bigger tab-/indent-widths (256) and long line limit (4096)
-  - Allow setting extra line spacing (through "Default Text" scheme)
-  - Dropping directories displays file open dialog
-  - Consolidated styles to simplify configuration (patch by Kai Liu)
-  - Ensure cursor visibility on any background color (patch by Kai Liu)
-  - Enabled improved Scintilla Pascal lexing module (patch by Kai Liu)
-  - Updated HTML keywords to version 5.0
-  - Remapped "Manage Favorites" hotkey to Alt+F9
-  - Remapped "Invert Case" hotkey to Ctrl+Alt+U
-  - Remapped "Title Case" hotkey to Ctrl+Alt+I
-  - Remapped "Sentence Case" hotkey to Ctrl+Alt+O
-  - Fixed various minor bugs
-  - Notepad2.exe program file no longer compressed with UPX
-  - Updated Scintilla library to 1.79
-
-
-New in Version 3.1.21 (released June 21, 2009)
-
-  - No ini-file is created by default (save settings with F7, once)
-  - "Move Up" and "Move Down" keep selection and work with blocks
-  - Set cursor to start (Ctrl+,) or end of text selection (Ctrl+.)
-  - "URL Encode" (Ctrl+Shift+E) and "URL Decode" (Ctrl+Shift+R)
-  - "Escape" (Ctrl+Alt+E) and "Unescape C Special Chars" (Ctrl+Alt+U)
-  - "Sort Lines" with several options (Alt+O)
-  - "Pad With Spaces" block command (Alt+B)
-  - "Replace Next" assigned to hotkey (F4)
-  - Auto strip trailing blanks option (File, Line Endings, Default)
-  - Remapped "Transparent Mode" hotkey to Ctrl+0
-  - Simple XML detection for files without extensions
-  - Simple language detection for cgi and fcgi files
-  - Reload file without file variable parsing (Alt+F8)
-  - Enabled better styling of C/C++ preprocessor elements
-  - Recent files and search strings merged with existing items on save
-  - Paste board mode ignores immediately repeated copy actions
-  - Command line switch + to accept multiple files (quoted spaces)
-  - Command line switch - to accept single file argument (no quotes)
-  - Option to set default command line mode (single or multiple files)
-  - Command line switches to set file encoding and line ending mode
-  - More /p command line switches (see "Command Line Switches" below)
-  - /r command line switch to reuse existing window
-  - /ns and /rs command line switches to enable single file instance
-  - Renamed /t command line switch to /d (select default text scheme)
-  - /t command line switch to set window title
-  - Set window title to excerpt of current text selection (Ctrl+9)
-  - Save relative pathnames for recent files (ini-option to disable)
-  - Save relative directories for "Open with..." and "Favorites"
-  - "Open with..." no longer sends short pathnames to external programs
-  - External commands use current file directory as working directory
-  - Remember "Save Copy" location until exit
-  - Require only single click to restore window from tray icon
-  - "Reuse Window" option timeout improves opening multiple files
-  - Replaced "Find Up" option with "Find Previous" button in dialogs
-  - "Find Wrap" notification dialogs provide "Cancel" button
-  - Option to suppress replace count notifications
-  - Find and replace dialogs provide new system menu commands
-  - Dialog boxes use correct theme fonts on Vista
-  - Patches to default styles, file types and auto-detection by Kai Liu
-  - Incorporated base x64 source code compatibility patch
-  - Fixed some problems with relative ini-file locations
-  - Fixed some minor file variable problems
-  - Fixed some encoding detection issues
-  - Fixed some find and replace problems
-  - Fixed several memory leaks when saving files
-  - Fixed several memory leaks for editing operations
-  - Reduced size of Notepad2.exe program file
-
-
-New in Version 3.0.20 (released October 31, 2008)
-
-  - Notepad2 converted to a native Win32 Unicode application
-  - "Copy Add" (Ctrl+E) to append selected text to clipboard
-  - "Unwrap Paragraphs" (Ctrl+Shift+J)
-  - "Strip Last Character" (Alt+U)
-  - "Select Line", can be used repeatedly (Ctrl+Shift+Space)
-  - Remapped "Delete Line" hotkey to Ctrl+Shift+D
-  - Remapped "Transparent Mode" hotkey to Alt+O
-  - Allow easy toggling of find and replace dialogs (Ctrl+F, Ctrl+H)
-  - Save and restore find and replace dialog positions (Ctrl+O, Ctrl+P)
-  - Files with UTF-8 Signature always loaded in UTF-8 mode
-  - Simple HTML detection for files without extensions
-  - Support basic Emacs file variables (see FAQ on my website)
-  - Update timestamps (Shift+F5) (see FAQ on my website)
-  - %APPDATA% searched for existing ini-file
-  - Modest enhancements to scheme customization dialog
-  - Improved performance for saving settings to ini-file
-  - Less restrictive handling of quoted filenames on command line
-  - Keep scrolling positions when reloading changed files
-  - Modified /s command line switch to work with extensions, not ids
-  - /m command line switch to match specified text
-  - /q command line switch to force creation of new files
-  - Pass command line switches to existing windows: /s /t /h /x /g /q
-  - Proceed to next match after choosing "replace" in replace dialog
-  - Fixed some more find and replace problems
-  - Improved visual appearance on Windows Vista
-  - Updated Scintilla library to 1.77
-
-
-New in Version 2.1.19 (released April 10, 2008)
-
-  - "Line Comment" (Ctrl+Q) and "Stream Comment" (Ctrl+Shift+Q)
-  - "Title Case" (Ctrl+Alt+T) and "Sentence Case" (Ctrl+Alt+S)
-  - "Compress Whitespace" (Alt+P) command reduces spaces and tabs
-  - Original Notepad .LOG feature
-  - /f command line switch to set ini-file (/f0 to omit ini-file)
-  - /p command line switch trumps sticky window position
-  - /p0 uses system default settings for new window position
-  - Move new off-screen windows prior to resizing
-  - Option to skip Unicode text detection (File, Encoding, Default)
-  - Reload file with different default encoding (Ctrl+F8, Shift+F8)
-  - Unsaved documents with just whitespace considered empty
-  - Improved handling of relative path names
-  - File dialog filters can be specified in the Notepad2 ini-file
-  - Type of indent guides can be specified in the Notepad2 ini-file
-  - Track width of displayed text to adjust horizontal scroll range
-  - Selected find results are better scrolled into view
-  - Restore scrolling positions on revert
-  - Ctrl+Back and Ctrl+Del stop at newlines, as usual on Windows
-  - Ctrl+Space doesn't select initial line indentation whitespace
-  - Ctrl+Tab hotkey modified to always insert a tabulator
-  - Increase (Alt++) and decrease (Alt+-) long lines limit
-  - Display long lines limit in statusbar if visual marker enabled
-  - Import and export settings from customization dialog (Alt+I, Alt+X)
-  - Added "Regular Expression" style to JavaScript and Java schemes
-  - Updated filename extension lists with more default types
-  - Updated Python keywords to version 3.0
-  - Simplified SQL keywords (merged from MySQL and SQLite)
-  - Improved compatibility with Windows Vista
-  - Improved visual appearance of toolbar button images
-  - Print margins can be set to "0"
-  - Fixed several bugs with regular expression find and replace
-  - Fixed bug with hanging of recent files dialog
-  - Fixed bug with charset not being saved properly
-  - Fixed bug with display of text selection at the beginning of lines
-  - Fixed bug with cursor movement at start and end of wrapped lines
-  - Updated Scintilla library to 1.76
-
-
-New in Version 2.0.18 (released July 26, 2007)
-
-  - "Select To" command in find dialog allows expanding the selection
-  - "Select To Next" (F2) and "Select To Previous" (Shift+F2)
-  - "Save Find Text" (Alt+F3) for later use with F2, F3, etc.
-  - "Swap" (Ctrl+K) to exchange selected text with clipboard contents
-  - Notepad2.exe program file is compressed with UPX by default
-
-
-New in Version 2.0.17 (released July 24, 2007)
-
-  - Option to allow only one Notepad2 window for each file
-  - Option to display filename in window title in various forms
-  - Hotkey Shift+Esc to save file and exit Notepad2
-  - Indent size can be specified separately from tab width
-  - Indent guides are highlighted along with matching braces
-  - Caret can be displayed as a block (specify "block" for caret width)
-  - Find and replace dialogs can be toggled from the toolbar
-  - Tray icon is restored when Explorer is restarted
-  - Fixed bug with brace matching
-  - Fixed bug with replacement of ^c cutting the last character
-  - Fixed bug with regular expression search causing infinite loop
-  - Updated Scintilla library to 1.74
-
-
-New in Version 2.0.16 (released May 14, 2007)
-
-  - The msvcr70.dll runtime library is no longer required
-  - "Enclose Selection" helper tool (Alt+Q)
-  - Single line files are opened with default line ending mode
-  - Remapped hotkey Ctrl+Shift+Z from "Undo" to "Redo"
-  - Remapped hotkey Ctrl+Shift+Y from "Redo" to "Undo"
-  - Fixed bug: problem with MRU lists causing random crashes
-  - Fixed bug: moving lines up/down not working properly
-  - Fixed bug: window settings overwritten on new screen resolution
-
-
-New in Version 2.0.15 (released April 07, 2007)
-
-  - BSD License for Notepad2 and source code (see License.txt)
-  - "Insert HTML/XML Tag" helper tool (Alt+X)
-  - Regex support for \d, \D, \s, \S, \w, \W, \xHH
-  - Text selection can have "eolfilled" style (on by default)
-  - Caret blink rate is set to system default on startup
-  - Support for opening makefiles without filename extension
-  - Dropped Windows 9x support
-  - Requires msvcr70.dll runtime library
-  - Updated Scintilla library to 1.73
-
-
-New in Version 2.0.14 (not released to the public)
-
-  - Find and replace dialogs: Don't wrap around on find option
-  - Use the clipboard contents as the replacement text (enter ^c)
-  - Date and time formats can be changed using template strings
-  - "FileCheckInterval" ini-setting (see FAQ on my website)
-
-
-New in Version 2.0.13 (not released to the public)
-
-  - Settings are stored in ini-file
-  - File change notification (optional)
-  - Find and replace dialogs are now modeless
-  - Multiline find and replace through transform backslashes function
-  - Find next / previous word / selected text (Ctrl+F3, Ctrl+Shift+F3)
-  - Find and replace dialogs: exclusive options deactivate each other
-  - Find wrap notification message can be deactivated
-  - Preview function in scheme customization dialog
-  - Quickly change the default font (F2)
-  - Script information is saved along with font settings
-  - Selection and current line background support transparency
-  - Open ASCII files as UTF-8 if the default setting is UTF-8
-  - Open empty files with default encoding and line ending settings
-  - Don't prompt to save modified empty untitled documents
-  - Line endings are always converted to current setting on paste
-  - Ensure consistent line endings option (File, Line Endings, Default)
-  - NTFS streams are preserved when saving files
-  - Switching encoding performs proper text conversion to new encoding
-  - Encoding conversion notification message can be deactivated
-  - Encoding selection dialog displays info about system ANSI code page
-  - Downgraded ANSI code page support to system default only
-  - Big file warning message can be deactivated
-  - "Wrap Text To Column" command (Ctrl+Shift+W)
-  - "Modify Lines" command to prefix and append text to lines (Alt+M)
-  - "Duplicate Selection" command (Alt+D)
-  - "Invert Case" command (Ctrl+Shift+E)
-  - "Clear clipboard" command (in the "Edit" menu)
-  - Force indent and unindent (Ctrl+Tab, Ctrl+Shift+Tab)
-  - Highlight current line (Ctrl+Shift+I)
-  - Additional hotkey for "New File": Ctrl+F4
-  - Mapped Ctrl+Shift+Y/Z to Ctrl+Y/Z
-  - New hotkey for "Tab Settings" (Ctrl+T)
-  - Changed hotkey for "Join Lines" (Ctrl+J)
-  - Rearranged some items in the "View" and "Settings" menus
-  - "Copy" tool button works as "Copy All" when no text selected
-  - "Clear" tool button works as "Clear All" when no text selected
-  - Ctrl+Space: select line if word is already selected
-  - <br>, <hr> and other tags are no longer closed automatically
-  - File, revert now asks if you really want to revert the file
-  - "Open with..." and "Favorites" directories can be relative
-  - Directories can be used as favorites (triggers open dialog)
-  - Filter for open and save dialogs is always set to *.*
-  - Location of metapath.exe can be specified in ini-file
-  - "DefaultDirectory" ini-setting (see FAQ on my website)
-  - "DefaultExtension" ini-setting (see FAQ on my website)
-  - Select print color mode (defaults to color on white)
-  - Don't print separator line if header or footer omitted
-  - Added proper support for multiple monitor systems
-  - Allow multiple window position settings for different screen sizes
-  - Option to use a sticky window position
-  - New command line switches to select syntax schemes: /s, /t, /h, /x
-  - Added Apache Config Files syntax highlighting
-  - Added Perl POD verbatim style
-  - Updated PHP keywords to PHP5
-  - Updated SQL keywords
-  - Updated CSS syntax highlighting to CSS2
-  - Removed NSIS syntax highlighting
-  - Removed ActionScript syntax highlighting
-  - Removed "Bookmarks" feature
-  - Removed "Delete Line Left/Right" and "Transpose Line" commands
-  - Removed code page trace message
-  - Fixed several bugs that caused Notepad2 to crash when saving files
-  - Fixed crash when printing to offline printer
-  - Fixed bug with transparency level setting
-
-
-New in Version 1.0.12 (released June 25, 2004)
-
-  - Notepad2 source code now released under the GNU GPL
-  - "Read Only" option handles file attributes
-  - Enhanced find and replace dialogs with new options
-  - Optionally auto close HTML/XML tags (Ctrl+Shift+H)
-  - Improved tabify/untabify selection functions
-  - New hotkey to select XML scheme (Shift+F11)
-
-
-New in Version 1.0.11 (released May 30, 2004)
-
-  - Simple favorites management based on file shortcuts (Alt+I)
-  - Optional toolbar buttons for favorites management
-  - Improved undo / redo handling of auto indent text
-  - Better cursor behaviour for line editing commands
-  - Clipboard text is converted according to font character set
-  - Auto-select ANSI code page option (File, Encoding, Default...)
-  - Windows system text and background colors used by default
-  - Enabled some new comment styles for C/C++ related languages
-
-
-New in Version 1.0.10 (released May 21, 2004)
-
-  - Option to select a default syntax scheme (F12)
-  - Find, replace, upper- and lowercase handle umlauts and accents
-  - Paste board feature (cmd switch /b) to collect clipboard entries
-  - Text is copied to clipboard in Unicode format (Windows NT/2k/XP)
-  - Reload current file without encoding detection (F8)
-  - Updated CSS properties to version 2.1
-  - "Reuse Window" disabled by default to allow multiple windows
-
-
-New in Version 1.0.09 (released May 13, 2004)
-
-  - Convert tabs to spaces and vice versa (Ctrl+Shift+S/T)
-  - Insert time/date (short form/long form) (Ctrl+F5, Ctrl+Shift+F5)
-  - Insert filename/path and filename (Ctrl+F9, Ctrl+Shift+F9)
-  - Added missing copy line command (Ctrl+Shift+C)
-  - Enabled script selection in font dialogs
-
-
-New in Version 1.0.08 (released May 08, 2004)
-
-  - Find and replace dialogs accept Unicode input (Windows NT/2k/XP)
-  - Warning message for large files (customizable using Notepad2.reg)
-  - Default file extension is "txt" (customizable using Notepad2.reg)
-  - New command line parameters: /c, /g, /?
-  - Fixed writing of hidden and system files (Windows XP/2k)
-  - Fixed some handling problems with relative pathnames
-  - Notepad2.txt outlines how to import and export Notepad2 settings
-
-
-New in Version 1.0.07 (released May 03, 2004)
-
-  - Select default encoding for new files
-  - Select default line endings for new files
-  - Right clicking moves cursor if no selection
-  - Zooming with Ctrl+Mousewheel recalculates line number width
-
-
-New in Version 1.0.06 (released April 30, 2004)
-
-  - Word wrap settings, show word wrap symbols (Ctrl+Shift+0)
-  - Move line up/down (Ctrl+Shift+Up/Down)
-  - Remove blank lines (Alt+R)
-  - Bookmarks for file navigation (Ctrl+F2)
-  - Minimal print header and footer customization
-  - Remapped some keyboard shortcuts (see Notepad2.txt)
-  - Added a few comments to Notepad2.txt
-
-
-New in Version 1.0.05 (released April 26, 2004)
-
-  - Support for XML, ActionScript 2.0, Python, NSIS Script
-  - Fully customizable second default style (Shift+F12)
-  - Find matching brace (Ctrl+B)
-  - Select to matching brace (Ctrl+Shift+B)
-  - Goto column (Ctrl+J)
-  - Optionally change background color of long lines
-  - Transparent mode on Windows 2k and above (Alt+U)
-  - Fixed line endings detection for Unicode files
-
-
-New in Version 1.0.04 (released April 20, 2004)
-
-  - Fixed loading of UTF-8 files with signature
-
-
-New in Version 1.0.03 (released April 19,2004)
-
-  - Toggle word wrap toolbar button
-  - New block command: strip first character (Alt+Z)
-  - Strip trailing blanks uses selection, if any
-
-
-New in Version 1.0.02 (released April 17, 2004)
-
-  - Reload current file (F5)
-  - Revised printing functionality
-  - Zooming recalculates line number width
-
-
-New in Version 1.0.01 (released April 15, 2004)
-
-  - Initial public release
-
-
-Installation and Uninstallation
-
-  Just put a copy of Notepad2.exe and Notepad2.ini to any directory on
-  your computer. To uninstall Notepad2, simply delete these two files.
-  Notepad2 does not create any registry entries on your computer.
-
-
-Keyboard Shortcuts for Notepad2
-
-  File
-
-    Ctrl+N                New file.
-    Ctrl+F4               Close file, identical with Ctrl+N.
-    Ctrl+O                Open file.
-    F5                    Reload file.
-    F8                    Recode file.
-    Ctrl+Shift+F          Recode file as default encoding.
-    Ctrl+Shift+A          Recode file as system default ANSI.
-    Ctrl+Shift+O          Recode file as system default OEM.
-    Shift+F8              Recode 7-bit ASCII file as UTF-8.
-    Alt+F8                Reload file without file variable parsing.
-    Ctrl+S                Save file.
-    F6                    Save file as.
-    Ctrl+F6               Save file copy.
-    Ctrl+P                Print file.
-    Alt+H                 Open recent file.
-
-  Tools
-
-    Alt+N                 Open document in new window.
-    Alt+0                 Open new empty window.
-    Ctrl+M                Run metapath file browser plugin.
-    Ctrl+L                Launch document.
-    Alt+L                 Open with.
-    Ctrl+R                Run command.
-
-  Favorites
-
-    Alt+I                 Open favorites.
-    Alt+K                 Add to favorites.
-    Alt+F9                Manage favorites.
-
-  Edit
-
-    Ctrl+Z                Undo.
-    Ctrl+Shift+Z          Redo.
-    Alt+Backspace         Undo.
-    Ctrl+Y                Redo.
-    Ctrl+Shift+Y          Undo.
-    Ctrl+X                Cut.
-    Shift+Del             Cut.
-    Ctrl+C                Copy.
-    Alt+C                 Copy all.
-    Ctrl+E                Copy add.
-    Ctrl+V                Paste.
-    Shift+Ins             Paste.
-    Ctrl+K                Swap.
-    Del                   Clear.
-    Ctrl+A                Select all.
-    Alt+Shift+Arrows      Rectangular selection.
-    Ctrl+Enter            New line with toggled auto indent option.
-    Ctrl+PgUp/PgDn        Goto previous/next block.
-    Ctrl+Shift+PgUp/PgDn  Select to previous/next block.
-
-  Char, Word
-
-    Ctrl+Space            Select word (or line).
-    Ctrl+Backspace        Delete word before/left.
-    Ctrl+Del              Delete word after/right.
-    Ctrl+Tab              Insert tabulator.
-
-  Lines
-
-    Ctrl+Shift+Space      Select line.
-    Ctrl+Shift+Up         Move line (block) up.
-    Ctrl+Shift+Down       Move line (block) down.
-    Ctrl+D                Duplicate line.
-    Ctrl+Shift+X          Cut line.
-    Ctrl+Shift+C          Copy line.
-    Ctrl+Shift+D          Delete line.
-    Ctrl+Shift+Backspace  Delete line left.
-    Ctrl+Shift+Del        Delete line right.
-    Ctrl+Shift+W          Column wrap.
-    Ctrl+I                Split lines.
-    Ctrl+J                Join lines.
-    Ctrl+Shift+J          Join paragraphs.
-
-  Block
-
-    Tab                   Indent selected block.
-    Shift+Tab             Unindent selected block.
-    Alt+Q                 Enclose selection.
-    Alt+D                 Duplicate selection.
-    Alt+B                 Pad with spaces.
-    Alt+Z                 Strip first character.
-    Alt+U                 Strip last character.
-    Alt+W                 Strip trailing blanks.
-    Alt+P                 Compress whitespace.
-    Alt+Y                 Merge blank lines.
-    Alt+R                 Remove blank lines.
-    Alt+M                 Modify lines.
-    Alt+J                 Align lines.
-    Alt+O                 Sort lines.
-
-  Convert
-
-    Ctrl+Shift+U          Make uppercase.
-    Ctrl+U                Make lowercase.
-    Ctrl+Alt+U            Invert case.
-    Ctrl+Alt+I            Title case.
-    Ctrl+Alt+O            Sentence case.
-    Ctrl+Shift+S          Convert tabs to spaces.
-    Ctrl+Shift+T          Convert spaces to tabs.
-    Ctrl+Alt+S            Convert indenting tabs to spaces.
-    Ctrl+Alt+T            Convert indenting spaces to tabs.
-
-  Insert
-
-    Alt+X                 HTML/XML tag.
-    Ctrl+F8               Encoding identifier.
-    Ctrl+F5               Time/date (short form).
-    Ctrl+Shift+F5         Time/date (long form).
-    Ctrl+F9               Filename.
-    Ctrl+Shift+F9         Path and filename.
-
-  Special
-
-    Ctrl+Q                Block comment (toggle).
-    Ctrl+Shift+Q          Stream comment.
-    Ctrl+Shift+E          URL Encode.
-    Ctrl+Shift+R          URL Decode.
-    Ctrl+Alt+E            Escape C Special Chars.
-    Ctrl+Alt+R            Unescape C Special Chars.
-    Ctrl+Alt+X            Convert character to hex code.
-    Ctrl+Alt+C            Convert hex code to character.
-    Ctrl+B                Find matching brace.
-    Ctrl+Shift+B          Select to matching brace.
-    F2                    Expand selection to next match.
-    Shift+F2              Expand selection to previous match.
-    Ctrl+1                Enclose within ''.
-    Ctrl+2                Enclose within "".
-    Ctrl+3                Enclose within ().
-    Ctrl+4                Enclose within [].
-    Ctrl+5                Enclose within {}.
-    Ctrl+6                Enclose within ``.
-    Shift+F5              Update timestamps.
-    Ctrl+Alt++            Increase number.
-    Ctrl+Alt+-            Decrease number.
-    Ctrl+,                Jump to selection start.
-    Ctrl+.                Jump to selection end.
-
-  Find, Replace
-
-    Ctrl+F                Find.
-    Alt+F3                Save find text.
-    F3                    Find next.
-    Shift+F3              Find previous.
-    Ctrl+F3               Find next word or selection.
-    Ctrl+Shift+F3         Find previous word or selection.
-    Ctrl+H                Replace.
-    F4                    Replace next.
-    Ctrl+G                Jump to line.
-
-  Syntax scheme, Font
-
-    F12                   Select syntax scheme.
-    Shift+F12             Select 2nd default syntax scheme.
-    Ctrl+F12              Customize syntax schemes.
-    Alt+F12               Select default font.
-    F11                   Select default text syntax scheme.
-    Ctrl+F11              Select web source code syntax scheme.
-    Shift+F11             Select XML document syntax scheme.
-
-  View
-
-    Ctrl+W                Toggle word wrap.
-    Ctrl+Shift+L          Show long line marker.
-    Ctrl+Shift+G          Show indentation guides.
-    Ctrl+Shift+N          Show line numbers.
-    Ctrl+Shift+M          Show selection margin.
-    Ctrl+Shift+8          Show whitespace.
-    Ctrl+Shift+9          Show line endings.
-    Ctrl+Shift+0          Show wrap symbols.
-    Ctrl+Shift+V          Toggle visual brace matching.
-    Ctrl+Shift+I          Highlight current line.
-
-  Zoom
-
-    Ctrl++                Zoom in.
-    Ctrl+-                Zoom out.
-    Ctrl+/                Reset zoom.
-
-  Settings
-
-    Ctrl+T                Tab settings.
-    Alt++                 Increase limit for long lines.
-    Alt+-                 Decrease limit for long lines.
-    Ctrl+Shift+H          Toggle auto close HTML/XML.
-    Alt+T                 Always on top.
-    Ctrl+0                Transparent mode.
-    Alt+F5                File change notification settings.
-    Ctrl+9                Display text excerpt in title.
-    F7                    Save settings now.
-    Ctrl+F7               Jump to ini-file.
-
-  Misc.
-
-    Shift+F9              Copy pathname to clipboard.
-    Ctrl+Shift+K          Copy window position to clipboard.
-    Ctrl+Shift+P          Move window to default position.
-    Esc                   Optionally minimize or exit Notepad2.
-    Shift+Esc             Save file and exit Notepad2.
-    F1                    Display version info.
-
-
-Regular Expression Syntax
-
-  Note: the Scintilla source code editing component supports only a
-  basic subset of regular expression syntax, and searches are limited
-  to single lines.
-
-  .      Matches any character.
-
-  (...)  This marks a region for tagging a match.
-
-  \n     Where n is 1 through 9 refers to the first through ninth
-         tagged region when replacing. For example, if the search
-         string was Fred([1-9])XXX and the replace string was Sam\1YYY,
-         when applied to Fred2XXX this would generate Sam2YYY.
-
-  \<     This matches the start of a word.
-
-  \>     This matches the end of a word.
-
-  \x     This allows you to use a character x that would otherwise
-         have a special meaning. For example, \[ would be interpreted
-         as [ and not as the start of a character set.
-
-  [...]  This indicates a set of characters, for example, [abc] means
-         any of the characters a, b or c. You can also use ranges, for
-         example [a-z] for any lower case character.
-
-  [^...] The complement of the characters in the set. For example,
-         [^A-Za-z] means any character except an alphabetic character.
-
-  ^      This matches the start of a line (unless used inside a set,
-         see above).
-
-  $      This matches the end of a line.
-
-  ?      This matches 0 or 1 times. For example, a?b matches ab and b.
-
-  *      This matches 0 or more times. For example, Sa*m matches Sm,
-         Sam, Saam, Saaam and so on.
-
-  +      This matches 1 or more times. For example, Sa+m matches Sam,
-         Saam, Saaam and so on.
-
-  *?     Causes * and + to behave non-greedy. For example, <.+> matches
-  +?     all HTML tags on a line, whereas <.+?> matches only one tag.
-
-  \d     Any decimal digit.
-  \D     Any character that is not a decimal digit.
-
-  \s     Any whitespace character.
-  \S     Any character that is not a whitespace character.
-
-  \w     Any "word" character.
-  \W     Any "non-word" character.
-
-  \xHH   Character with hex code HH.
-
-  -----> Examples (don't use quotes)
-         - Quote lines: find "^" replace with "> "
-         - Unquote lines: find "^> " replace with ""
-         - Remove line numbers: find "^[0-9]+" replace with ""
-         - Convert tabs to double spaces: find "\t" replace with "  "
-         - Remove NULL bytes: find "\x00" replace with ""
-
-
-Command Line Switches
+简介
+
+  Notepad2 是一款轻量级、免费开源、类似记事本的文本编辑器，为若干
+  常用语言提供语法高亮。它基于 Scintilla 源码编辑组件，可运行于
+  NT 内核的 Windows 版本。
+
+
+功能特性
+
+  - 语法高亮：HTML、XML、PHP、ASP (JS, VBS)、CSS、JavaScript、
+    VBScript、C/C++、C#、资源脚本、Makefile、Java、Visual Basic、
+    Pascal、汇编、SQL、Perl、Python、配置文件、Apache 配置文件、
+    PowerShell、批处理文件、Diff 文件
+  - 在 Notepad2 内外拖放文本编辑
+  - 基础的正则表达式查找与替换
+  - 实用的单词、行与块编辑快捷键
+  - 矩形选区（Alt+鼠标）
+  - 括号匹配、自动缩进、长行标记、缩放功能
+  - 支持 Unicode、UTF-8、Unix 与 Mac 文本文件
+  - 可打开 shell 链接
+  - 几乎处处可调
+
+
+4.2.25 版新特性（发布于 2011 年 5 月 6 日）
+
+  - "对齐行"新增多个选项 (Alt+J)
+  - "修改行"支持插入数字的多个变量 (Alt+M)
+  - "排序行" (Alt+O) 支持按列排序（矩形选区）
+  - "排序行"还支持乱序、去除重复与保留唯一项
+  - "合并空行"块命令 (Alt+Y)
+  - 在 Windows 7 上使用内置 Windows 功能实现"标题大小写"
+  - 字符与十六进制编码互相转换 (Ctrl+Alt+X, Ctrl+Alt+C)
+  - "按默认编码重新编码文件" (Ctrl+Shift+F)
+  - UTF-16 与 UTF-16 BE 是有效的重编码选项
+  - 支持对非 ASCII 文本进行不区分大小写的搜索
+  - 正则量词 ? 匹配 0 或 1 次
+  - 正则量词 * 和 + 提供非贪婪形式 *? 与 +?
+  - 正则标记区域语法从 \(...\) 简化为 (...)
+  - 按当前工作草案更新 HTML5 与 CSS3 方案
+  - 汇编方案更新 x64 与 SSE4 指令
+  - 多项语法方案与关键字的小更新
+  - 光标样式合并为单项，并新增"不闪烁"选项
+  - /l 与 /l- 命令行开关控制已修改文件的自动重载
+  - 新增 ini 选项指定自动重载超时（见我网站的 FAQ）
+  - 支持 /g 与 /m 命令行开关组合使用
+  - /o 与 /o- 命令行开关控制"总在最前"选项
+  - 将窗口位置复制为命令行开关到剪贴板 (Ctrl+Shift+K)
+  - 将窗口移动到当前屏幕的默认位置 (Ctrl+Shift+P)
+  - 修复记事本 .LOG 功能（自 4.1.24 起损坏）
+  - 启动命令使用当前文件目录作为工作目录
+  - 除 Notepad2.exe 所在目录外不再锁定任何目录
+  - 将系统 MRU、任务栏与跳转列表行为传递给新窗口
+  - 始终显示文件扩展名（忽略 Windows 资源管理器设置）
+  - 将 "Consolas" 设为默认字体时检查其可用性
+  - 支持更多文件变量（见我网站的 FAQ）
+  - 可配置退格键是否重新格式化缩进空白
+  - 反斜杠转换函数理解 \u#### 十六进制编码
+  - 多个 F2、F3、F4 快捷键可在查找与替换对话框中使用
+  - 从查找对话框移除"向上选择"与"向下选择"按钮
+  - 新增 ini 选项用于屏蔽通知消息
+  - 简化自动换行设置对话框的外观
+  - 将"反转 C 转义字符"重映射为 Ctrl+Alt+R（修复重复）
+  - 开启自动换行时重载更精准地保持滚动位置
+  - 使用 /g 开关跳转时在自动换行下定位更准确
+  - 多项内部优化与修复
+  - 改进 Windows XP 及以上系统中禁用工具栏按钮的外观
+  - 改进 Windows 2000 上工具栏按钮的整体外观
+  - 通过缓存文件显示名降低 NFS 访问延迟频率
+  - 改进与 Windows 7 的兼容性
+  - 发布 Notepad2.exe 的 x64 构建
+  - Scintilla 库更新至 2.24
+
+
+4.1.24 版新特性（发布于 2010 年 3 月 2 日）
+
+  - /z 命令行开关（支持基于注册表的记事本替换）
+  - /u 命令行开关（以提升的权限启动 Notepad2）
+  - 修复部分 /p 命令行开关选项不生效的问题
+  - 为文件操作失败显示更有参考价值的错误信息
+  - 新增复制当前文件路径到剪贴板的快捷键 (Shift+F9)
+  - 以提升权限运行时在窗口标题显示指示
+  - 新增控制系统 MRU、任务栏与跳转列表行为的 ini 选项
+  - 增强了"我的文档"内目录设置的便携性
+  - 可配置 Tab 键是否重新格式化缩进空白
+  - 修订自动换行设置对话框并添加更详细的选项
+  - 新增控制字体平滑的样式设置（见我网站的 FAQ）
+  - 新增控制可见空白符号点尺寸的样式设置
+  - 改进光标在任何背景色上的可见性
+  - 新增 "HTML Element Text" 与 "XML Element Text" 样式
+  - 改进 HTML 内嵌方案对默认样式的利用
+  - PowerShell 关键字更新至 2.0 版
+  - 为 VBScript 方案补齐缺失关键字
+  - 修复已删除文件重新出现在 MRU 列表的问题
+  - Scintilla 库更新至 2.03
+
+
+4.0.23 版新特性（发布于 2009 年 10 月 6 日）
+
+  - 新增 PowerShell 脚本语法高亮
+  - 为 JavaScript 方案补齐缺失关键字
+  - 进一步合并某些样式以简化语法方案
+  - 收紧规则使 "mode" 文件变量匹配更准确
+  - Notepad2.exe 内部运行时避免重复的区域检查
+  - 修复编码转换提示选择被忽略的问题
+  - 修复最近文件对话框在不可访问 UNC 路径上挂起的问题
+  - 内部改动以支持未来的完整国际化
+
+
+4.0.22 版新特性（发布于 2009 年 7 月 28 日）
+
+  - 支持大量 Windows、DOS、ISO、Mac 与 EBCDIC 编码
+  - 增强的编码选择对话框 (F9)
+  - "重新编码" (F8) 以不同的源编码重新加载文件
+  - "按系统默认 ANSI 重新编码文件" (Ctrl+Shift+A)
+  - "按系统默认 OEM 重新编码文件" (Ctrl+Shift+O)
+  - "将 7 位 ASCII 文件重编码为 UTF-8" (Shift+F8)
+  - 将 7 位 ASCII 文件按 UTF-8 加载的选项（文件、编码、默认）
+  - 禁用编码标记解析的选项（文件、编码、默认）
+  - 数据无法转换为所选文件编码时发出警告
+  - 修复加载含嵌入式空字节的（无效）Unicode 文件
+  - /e 命令行开关指定文件源编码
+  - "插入编码标识" (Ctrl+F8)
+  - "缩进转换为制表符" (Ctrl+Alt+T) 与 "缩进转换为空格" (Ctrl+Alt+S)
+  - "数字加一" (Ctrl+Alt++) 与 "数字减一" (Ctrl+Alt+-)
+  - 外部程序修改未编辑文件时自动重载的选项
+  - 文件变更通知的快捷键 (Alt+F5) 与自动复位选项
+  - 手动与自动重载文件时保持当前编码
+  - 将查找匹配与跳转位置滚动至离开底部边框
+  - 启用 Scintilla 对折行的新缩进模式
+  - 可将任意字符设为自动换行边界
+  - 允许更大的制表符/缩进宽度 (256) 与长行上限 (4096)
+  - 允许设置额外行间距（通过"默认文本"方案）
+  - 拖放目录时显示文件打开对话框
+  - 合并样式以简化配置（Kai Liu 的补丁）
+  - 确保光标在任何背景色上可见（Kai Liu 的补丁）
+  - 启用改进的 Scintilla Pascal 词法模块（Kai Liu 的补丁）
+  - HTML 关键字更新至 5.0 版
+  - "管理收藏夹"快捷键重映射为 Alt+F9
+  - "反转大小写"快捷键重映射为 Ctrl+Alt+U
+  - "标题大小写"快捷键重映射为 Ctrl+Alt+I
+  - "句首大写"快捷键重映射为 Ctrl+Alt+O
+  - 修复多个小错误
+  - Notepad2.exe 程序文件不再使用 UPX 压缩
+  - Scintilla 库更新至 1.79
+
+
+3.1.21 版新特性（发布于 2009 年 6 月 21 日）
+
+  - 默认不再创建 ini 文件（按 F7 保存一次设置即可）
+  - "上移行"与"下移行"保持选区并支持块
+  - 将光标置于选区起点 (Ctrl+,) 或终点 (Ctrl+.)
+  - "URL 编码" (Ctrl+Shift+E) 与 "URL 解码" (Ctrl+Shift+R)
+  - "转义" (Ctrl+Alt+E) 与 "反转 C 转义字符" (Ctrl+Alt+U)
+  - "排序行"新增多个选项 (Alt+O)
+  - "以空格填充"块命令 (Alt+B)
+  - "替换下一个"绑定到快捷键 (F4)
+  - 自动去除行尾空白选项（文件、行尾、默认）
+  - "透明模式"快捷键重映射为 Ctrl+0
+  - 对无扩展名文件的简单 XML 检测
+  - 对 cgi 与 fcgi 文件的简单语言检测
+  - 不解析文件变量直接重载文件 (Alt+F8)
+  - 启用对 C/C++ 预处理元素的更好样式
+  - 保存时将最近文件与搜索字符串与现有项合并
+  - 剪贴板收集模式忽略立即重复的复制操作
+  - 命令行开关 + 接受多个文件（带引号空格）
+  - 命令行开关 - 接受单个文件参数（不带引号）
+  - 可设置默认命令行模式（单文件或多文件）
+  - 设置文件编码与行尾模式的命令行开关
+  - 更多 /p 命令行开关（见下方"命令行开关"）
+  - /r 命令行开关复用现有窗口
+  - /ns 与 /rs 命令行开关启用单文件实例
+  - /t 命令行开关更名为 /d（选择默认文本方案）
+  - /t 命令行开关用于设置窗口标题
+  - 将窗口标题设为当前文本选区摘录 (Ctrl+9)
+  - 最近文件保存相对路径（可用 ini 选项禁用）
+  - "打开方式..."与"收藏夹"保存相对目录
+  - "打开方式..."不再向外部程序发送短路径名
+  - 外部命令使用当前文件目录作为工作目录
+  - "另存副本"位置在退出前保持记忆
+  - 从托盘图标恢复窗口只需单击
+  - "复用窗口"选项超时改善多文件打开体验
+  - 用"查找上一个"按钮替代"向上查找"选项
+  - "循环查找"通知对话框提供"取消"按钮
+  - 可屏蔽替换计数通知的选项
+  - 查找与替换对话框提供新的系统菜单命令
+  - 对话框在 Vista 上使用正确的主题字体
+  - Kai Liu 对默认样式、文件类型与自动检测的补丁
+  - 合入基础 x64 源代码兼容性补丁
+  - 修复相对 ini 文件位置的部分问题
+  - 修复部分文件变量的小问题
+  - 修复部分编码检测问题
+  - 修复部分查找与替换问题
+  - 修复保存文件时的多处内存泄漏
+  - 修复编辑操作的多处内存泄漏
+  - 缩小 Notepad2.exe 程序文件体积
+
+
+3.0.20 版新特性（发布于 2008 年 10 月 31 日）
+
+  - Notepad2 转换为原生 Win32 Unicode 程序
+  - "复制追加" (Ctrl+E) 将选中文本追加到剪贴板
+  - "取消段落换行" (Ctrl+Shift+J)
+  - "去除末尾字符" (Alt+U)
+  - "选择行"，可重复使用 (Ctrl+Shift+Space)
+  - "删除行"快捷键重映射为 Ctrl+Shift+D
+  - "透明模式"快捷键重映射为 Alt+O
+  - 查找与替换对话框可轻松切换 (Ctrl+F, Ctrl+H)
+  - 保存并恢复查找与替换对话框位置 (Ctrl+O, Ctrl+P)
+  - 带 UTF-8 签名的文件始终按 UTF-8 模式加载
+  - 对无扩展名文件的简单 HTML 检测
+  - 支持基础 Emacs 文件变量（见我网站的 FAQ）
+  - 更新时间戳 (Shift+F5)（见我网站的 FAQ）
+  - 在 %APPDATA% 中查找已有的 ini 文件
+  - 方案自定义对话框的适度增强
+  - 改进向 ini 文件保存设置的性能
+  - 放宽对命令行中带引号文件名的处理
+  - 重载已更改文件时保持滚动位置
+  - /s 命令行开关改为按扩展名（而非 id）工作
+  - /m 命令行开关匹配指定文本
+  - /q 命令行开关强制创建新文件
+  - 将命令行开关传递给现有窗口：/s /t /h /x /g /q
+  - 在替换对话框选择"替换"后继续下一个匹配
+  - 修复更多查找与替换问题
+  - 改进 Windows Vista 上的视觉外观
+  - Scintilla 库更新至 1.77
+
+
+2.1.19 版新特性（发布于 2008 年 4 月 10 日）
+
+  - "块注释" (Ctrl+Q) 与 "流注释" (Ctrl+Shift+Q)
+  - "标题大小写" (Ctrl+Alt+T) 与 "句首大写" (Ctrl+Alt+S)
+  - "压缩空白" (Alt+P) 命令减少空格与制表符
+  - 原版记事本的 .LOG 功能
+  - /f 命令行开关设置 ini 文件（/f0 表示不使用 ini 文件）
+  - /p 命令行开关优先于记忆的窗口位置
+  - /p0 对新窗口位置使用系统默认设置
+  - 调整大小前先移回屏幕外的新窗口
+  - 跳过 Unicode 文本检测的选项（文件、编码、默认）
+  - 以不同默认编码重载文件 (Ctrl+F8, Shift+F8)
+  - 仅含空白的未保存文档视为空文档
+  - 改进对相对路径名的处理
+  - 可在 Notepad2 ini 文件中指定文件对话框过滤器
+  - 可在 Notepad2 ini 文件中指定缩进参考线类型
+  - 跟踪显示文本宽度以调整水平滚动范围
+  - 选中的查找结果更好地滚动进入视野
+  - 还原文件时恢复滚动位置
+  - Ctrl+Back 与 Ctrl+Del 像Windows 惯例一样在换行处停止
+  - Ctrl+Space 不再选择行首缩进空白
+  - Ctrl+Tab 快捷键修改为始终插入制表符
+  - 增大 (Alt++) 与减小 (Alt+-) 长行上限
+  - 启用视觉标记时在状态栏显示长行上限
+  - 在自定义对话框导入导出设置 (Alt+I, Alt+X)
+  - 为 JavaScript 与 Java 方案新增 "Regular Expression" 样式
+  - 用更多默认类型更新文件扩展名列表
+  - Python 关键字更新至 3.0 版
+  - 简化 SQL 关键字（合并 MySQL 与 SQLite）
+  - 改进与 Windows Vista 的兼容性
+  - 改进工具栏按钮图像的视觉效果
+  - 打印边距可设为 "0"
+  - 修复多个正则查找与替换错误
+  - 修复最近文件对话框挂起的错误
+  - 修复字符集保存不正确的错误
+  - 修复行首文本选区显示的错误
+  - 修复折行行首尾光标移动的错误
+  - Scintilla 库更新至 1.76
+
+
+2.0.18 版新特性（发布于 2007 年 7 月 26 日）
+
+  - 查找对话框的"选择到"命令可扩展选区
+  - "选择到下一个" (F2) 与 "选择到上一个" (Shift+F2)
+  - "保存查找文本" (Alt+F3) 供 F2、F3 等后续使用
+  - "交换" (Ctrl+K) 将选中文本与剪贴板内容互换
+  - Notepad2.exe 程序文件默认使用 UPX 压缩
+
+
+2.0.17 版新特性（发布于 2007 年 7 月 24 日）
+
+  - 可限制每个文件只允许一个 Notepad2 窗口
+  - 可按多种形式在窗口标题显示文件名
+  - 新快捷键 Shift+Esc 保存文件并退出 Notepad2
+  - 缩进大小可与制表符宽度分开指定
+  - 缩进参考线随匹配括号一起高亮
+  - 光标可显示为块状（光标宽度设为 "block"）
+  - 查找与替换对话框可从工具栏切换
+  - 资源管理器重启后恢复托盘图标
+  - 修复括号匹配错误
+  - 修复替换 ^c 截断末尾字符的错误
+  - 修复正则搜索导致死循环的错误
+  - Scintilla 库更新至 1.74
+
+
+2.0.16 版新特性（发布于 2007 年 5 月 14 日）
+
+  - 不再需要 msvcr70.dll 运行库
+  - "包裹选区"辅助工具 (Alt+Q)
+  - 单行文件以默认行尾模式打开
+  - Ctrl+Shift+Z 快捷键从"撤销"重映射为"重做"
+  - Ctrl+Shift+Y 快捷键从"重做"重映射为"撤销"
+  - 修复错误：MRU 列表导致随机崩溃
+  - 修复错误：上移/下移行无法正常工作
+  - 修复错误：新屏幕分辨率下窗口设置被覆盖
+
+
+2.0.15 版新特性（发布于 2007 年 4 月 7 日）
+
+  - Notepad2 及源代码采用 BSD 许可证（见 License.txt）
+  - "插入 HTML/XML 标签"辅助工具 (Alt+X)
+  - 正则支持 \d, \D, \s, \S, \w, \W, \xHH
+  - 文本选区可使用 "eolfilled" 样式（默认开启）
+  - 启动时光标闪烁频率设为系统默认
+  - 支持打开无扩展名的 makefile
+  - 停止支持 Windows 9x
+  - 需要 msvcr70.dll 运行库
+  - Scintilla 库更新至 1.73
+
+
+2.0.14 版新特性（未公开发布）
+
+  - 查找与替换对话框：查找选项不循环
+  - 使用剪贴板内容作为替换文本（输入 ^c）
+  - 日期时间格式可用模板字符串修改
+  - "FileCheckInterval" ini 设置（见我网站的 FAQ）
+
+
+2.0.13 版新特性（未公开发布）
+
+  - 设置保存于 ini 文件
+  - 文件变更通知（可选）
+  - 查找与替换对话框改为非模态
+  - 通过反斜杠转换函数实现多行查找与替换
+  - 查找下一个/上一个单词或选中文本 (Ctrl+F3, Ctrl+Shift+F3)
+  - 查找与替换对话框：互斥选项互相禁用
+  - 循环查找通知消息可停用
+  - 方案自定义对话框的预览功能
+  - 快速更改默认字体 (F2)
+  - 脚本信息随字体设置一起保存
+  - 选区与当前行背景支持透明
+  - 默认设置为 UTF-8 时将 ASCII 文件按 UTF-8 打开
+  - 空文件以默认编码与行尾设置打开
+  - 已修改的空的无标题文档不再提示保存
+  - 粘贴时行尾始终转换为当前设置
+  - 保持行尾一致的选项（文件、行尾、默认）
+  - 保存文件时保留 NTFS 流
+  - 切换编码时正确地将文本转换为新编码
+  - 编码转换通知消息可停用
+  - 编码选择对话框显示系统 ANSI 代码页信息
+  - ANSI 代码页支持降级为仅系统默认
+  - 大文件警告消息可停用
+  - "按列换行文本"命令 (Ctrl+Shift+W)
+  - "修改行"命令为行添加前缀与后缀 (Alt+M)
+  - "复制选区"命令 (Alt+D)
+  - "反转大小写"命令 (Ctrl+Shift+E)
+  - "清空剪贴板"命令（在"编辑"菜单）
+  - 强制缩进与反缩进 (Ctrl+Tab, Ctrl+Shift+Tab)
+  - 高亮当前行 (Ctrl+Shift+I)
+  - "新建文件"新增快捷键：Ctrl+F4
+  - Ctrl+Shift+Y/Z 映射为 Ctrl+Y/Z
+  - "制表符设置"新快捷键 (Ctrl+T)
+  - "合并行"快捷键更改 (Ctrl+J)
+  - 重新排列"查看"与"设置"菜单的部分项目
+  - 未选中文本时"复制"工具按钮作为"复制全部"
+  - 未选中文本时"清除"工具按钮作为"全部清除"
+  - Ctrl+Space：单词已选中时选择整行
+  - <br>、<hr> 等标签不再自动闭合
+  - 文件、还原时询问是否真的要还原文件
+  - "打开方式..."与"收藏夹"目录可以使用相对路径
+  - 目录可作为收藏夹（触发打开对话框）
+  - 打开与保存对话框的过滤器始终为 *.*
+  - 可在 ini 文件中指定 metapath.exe 的位置
+  - "DefaultDirectory" ini 设置（见我网站的 FAQ）
+  - "DefaultExtension" ini 设置（见我网站的 FAQ）
+  - 可选择打印颜色模式（默认为白底彩色）
+  - 省略页眉或页脚时不打印分隔线
+  - 正确支持多显示器系统
+  - 允许针对不同屏幕尺寸保存多组窗口位置设置
+  - 使用记忆窗口位置的选项
+  - 选择语法方案的新命令行开关：/s, /t, /h, /x
+  - 新增 Apache 配置文件语法高亮
+  - 新增 Perl POD verbatim 样式
+  - PHP 关键字更新至 PHP5
+  - 更新 SQL 关键字
+  - CSS 语法高亮更新至 CSS2
+  - 移除 NSIS 语法高亮
+  - 移除 ActionScript 语法高亮
+  - 移除"书签"功能
+  - 移除"删除行左/右"与"交换行"命令
+  - 移除代码页跟踪消息
+  - 修复多个保存文件时导致 Notepad2 崩溃的错误
+  - 修复打印到离线打印机时的崩溃
+  - 修复透明级别设置的错误
+
+
+1.0.12 版新特性（发布于 2004 年 6 月 25 日）
+
+  - Notepad2 源代码以 GNU GPL 发布
+  - "只读"选项处理文件属性
+  - 增强查找与替换对话框并新增选项
+  - 可选的 HTML/XML 标签自动闭合 (Ctrl+Shift+H)
+  - 改进制表符与空格的转换功能
+  - 选择 XML 方案的新快捷键 (Shift+F11)
+
+
+1.0.11 版新特性（发布于 2004 年 5 月 30 日）
+
+  - 基于文件快捷方式的简单收藏夹管理 (Alt+I)
+  - 收藏夹管理的可选工具栏按钮
+  - 改进自动缩进文本的撤销/重做处理
+  - 行编辑命令更好的光标行为
+  - 剪贴板文本按字体字符集转换
+  - 自动选择 ANSI 代码页选项（文件、编码、默认...）
+  - 默认使用 Windows 系统文本与背景颜色
+  - 为 C/C++ 相关语言启用部分新注释样式
+
+
+1.0.10 版新特性（发布于 2004 年 5 月 21 日）
+
+  - 可选择默认语法方案 (F12)
+  - 查找、替换、大小写转换支持变音字符与重音符号
+  - 剪贴板收集功能（开关 /b）收集剪贴板条目
+  - 文本以 Unicode 格式复制到剪贴板 (Windows NT/2k/XP)
+  - 不做编码检测直接重载当前文件 (F8)
+  - CSS 属性更新至 2.1 版
+  - 默认禁用"复用窗口"以允许多窗口
+
+
+1.0.09 版新特性（发布于 2004 年 5 月 13 日）
+
+  - 制表符与空格互相转换 (Ctrl+Shift+S/T)
+  - 插入时间/日期（短格式/长格式）(Ctrl+F5, Ctrl+Shift+F5)
+  - 插入文件名/路径与文件名 (Ctrl+F9, Ctrl+Shift+F9)
+  - 补充缺失的复制行命令 (Ctrl+Shift+C)
+  - 字体对话框中可选择脚本
+
+
+1.0.08 版新特性（发布于 2004 年 5 月 8 日）
+
+  - 查找与替换对话框接受 Unicode 输入 (Windows NT/2k/XP)
+  - 大文件警告消息（可用 Notepad2.reg 自定义）
+  - 默认文件扩展名为 "txt"（可用 Notepad2.reg 自定义）
+  - 新命令行参数：/c, /g, /?
+  - 修复隐藏与系统文件的写入 (Windows XP/2k)
+  - 修复相对路径名的部分处理问题
+  - Notepad2.txt 说明了如何导入导出 Notepad2 设置
+
+
+1.0.07 版新特性（发布于 2004 年 5 月 3 日）
+
+  - 为新文件选择默认编码
+  - 为新文件选择默认行尾模式
+  - 无选区时右键点击移动光标
+  - Ctrl+滚轮缩放时重新计算行号宽度
+
+
+1.0.06 版新特性（发布于 2004 年 4 月 30 日）
+
+  - 自动换行设置，显示换行符号 (Ctrl+Shift+0)
+  - 上移/下移行 (Ctrl+Shift+Up/Down)
+  - 去除空行 (Alt+R)
+  - 文件导航书签 (Ctrl+F2)
+  - 基础的打印页眉页脚自定义
+  - 重映射部分键盘快捷键（见 Notepad2.txt）
+  - 为 Notepad2.txt 添加了一些注释
+
+
+1.0.05 版新特性（发布于 2004 年 4 月 26 日）
+
+  - 支持 XML、ActionScript 2.0、Python、NSIS 脚本
+  - 完全可自定义的第二默认样式 (Shift+F12)
+  - 查找匹配括号 (Ctrl+B)
+  - 选择到匹配括号 (Ctrl+Shift+B)
+  - 跳转到列 (Ctrl+J)
+  - 可选更改长行背景色
+  - Windows 2k 及以上的透明模式 (Alt+U)
+  - 修复 Unicode 文件的行尾检测
+
+
+1.0.04 版新特性（发布于 2004 年 4 月 20 日）
+
+  - 修复加载带签名的 UTF-8 文件
+
+
+1.0.03 版新特性（发布于 2004 年 4 月 19 日）
+
+  - 自动换行工具栏切换按钮
+  - 新块命令：去除首字符 (Alt+Z)
+  - 去除行尾空白在有选区时使用选区
+
+
+1.0.02 版新特性（发布于 2004 年 4 月 17 日）
+
+  - 重载当前文件 (F5)
+  - 修订打印功能
+  - 缩放时重新计算行号宽度
+
+
+1.0.01 版新特性（发布于 2004 年 4 月 15 日）
+
+  - 首次公开发布
+
+
+安装与卸载
+
+  只需将 Notepad2.exe 和 Notepad2.ini 的副本放到电脑上的任意
+  目录。卸载 Notepad2 时，删除这两个文件即可。Notepad2 不会在
+  你的电脑上创建任何注册表项。
+
+
+Notepad2 键盘快捷键
+
+  文件
+
+    Ctrl+N                新建文件。
+    Ctrl+F4               关闭文件，等同于 Ctrl+N。
+    Ctrl+O                打开文件。
+    F5                    重载文件。
+    F8                    重新编码文件。
+    Ctrl+Shift+F          按默认编码重新编码文件。
+    Ctrl+Shift+A          按系统默认 ANSI 重新编码文件。
+    Ctrl+Shift+O          按系统默认 OEM 重新编码文件。
+    Shift+F8              将 7 位 ASCII 文件重编码为 UTF-8。
+    Alt+F8                不解析文件变量直接重载文件。
+    Ctrl+S                保存文件。
+    F6                    文件另存为。
+    Ctrl+F6               保存文件副本。
+    Ctrl+P                打印文件。
+    Alt+H                 打开最近文件。
+
+  工具
+
+    Alt+N                 在新窗口打开文档。
+    Alt+0                 打开新的空窗口。
+    Ctrl+M                运行 metapath 文件浏览器插件。
+    Ctrl+L                启动文档。
+    Alt+L                 打开方式。
+    Ctrl+R                运行命令。
+
+  收藏夹
+
+    Alt+I                 打开收藏夹。
+    Alt+K                 添加到收藏夹。
+    Alt+F9                管理收藏夹。
+
+  编辑
+
+    Ctrl+Z                撤销。
+    Ctrl+Shift+Z          重做。
+    Alt+Backspace         撤销。
+    Ctrl+Y                重做。
+    Ctrl+Shift+Y          撤销。
+    Ctrl+X                剪切。
+    Shift+Del             剪切。
+    Ctrl+C                复制。
+    Alt+C                 复制全部。
+    Ctrl+E                复制追加。
+    Ctrl+V                粘贴。
+    Shift+Ins             粘贴。
+    Ctrl+K                交换。
+    Del                   清除。
+    Ctrl+A                全选。
+    Alt+Shift+方向键      矩形选区。
+    Ctrl+Enter            新行，切换自动缩进选项。
+    Ctrl+PgUp/PgDn        跳到上一个/下一个块。
+    Ctrl+Shift+PgUp/PgDn  选择到上一个/下一个块。
+
+  字符、单词
+
+    Ctrl+Space            选择单词（或行）。
+    Ctrl+Backspace        删除左侧单词。
+    Ctrl+Del              删除右侧单词。
+    Ctrl+Tab              插入制表符。
+
+  行
+
+    Ctrl+Shift+Space      选择行。
+    Ctrl+Shift+Up         上移行（块）。
+    Ctrl+Shift+Down       下移行（块）。
+    Ctrl+D                复制行。
+    Ctrl+Shift+X          剪切行。
+    Ctrl+Shift+C          复制行。
+    Ctrl+Shift+D          删除行。
+    Ctrl+Shift+Backspace  删除行左侧。
+    Ctrl+Shift+Del        删除行右侧。
+    Ctrl+Shift+W          按列换行。
+    Ctrl+I                拆分行。
+    Ctrl+J                合并行。
+    Ctrl+Shift+J          合并段落。
+
+  块
+
+    Tab                   缩进所选块。
+    Shift+Tab             反缩进所选块。
+    Alt+Q                 包裹选区。
+    Alt+D                 复制选区。
+    Alt+B                 以空格填充。
+    Alt+Z                 去除首字符。
+    Alt+U                 去除末尾字符。
+    Alt+W                 去除行尾空白。
+    Alt+P                 压缩空白。
+    Alt+Y                 合并空行。
+    Alt+R                 去除空行。
+    Alt+M                 修改行。
+    Alt+J                 对齐行。
+    Alt+O                 排序行。
+
+  转换
+
+    Ctrl+Shift+U          转为大写。
+    Ctrl+U                转为小写。
+    Ctrl+Alt+U            反转大小写。
+    Ctrl+Alt+I            标题大小写。
+    Ctrl+Alt+O            句首大写。
+    Ctrl+Shift+S          制表符转空格。
+    Ctrl+Shift+T          空格转制表符。
+    Ctrl+Alt+S            缩进制表符转空格。
+    Ctrl+Alt+T            缩进空格转制表符。
+
+  插入
+
+    Alt+X                 HTML/XML 标签。
+    Ctrl+F8               编码标识。
+    Ctrl+F5               时间/日期（短格式）。
+    Ctrl+Shift+F5         时间/日期（长格式）。
+    Ctrl+F9               文件名。
+    Ctrl+Shift+F9         路径与文件名。
+
+  特殊
+
+    Ctrl+Q                块注释（切换）。
+    Ctrl+Shift+Q          流注释。
+    Ctrl+Shift+E          URL 编码。
+    Ctrl+Shift+R          URL 解码。
+    Ctrl+Alt+E            转义 C 特殊字符。
+    Ctrl+Alt+R            反转 C 特殊字符转义。
+    Ctrl+Alt+X            字符转十六进制编码。
+    Ctrl+Alt+C            十六进制编码转字符。
+    Ctrl+B                查找匹配括号。
+    Ctrl+Shift+B          选择到匹配括号。
+    F2                    选区扩展到下一个匹配。
+    Shift+F2              选区扩展到上一个匹配。
+    Ctrl+1                包裹于 ''。
+    Ctrl+2                包裹于 ""。
+    Ctrl+3                包裹于 ()。
+    Ctrl+4                包裹于 []。
+    Ctrl+5                包裹于 {}。
+    Ctrl+6                包裹于 ``。
+    Shift+F5              更新时间戳。
+    Ctrl+Alt++            数字加一。
+    Ctrl+Alt+-            数字减一。
+    Ctrl+,                跳到选区起点。
+    Ctrl+.                跳到选区终点。
+
+  查找、替换
+
+    Ctrl+F                查找。
+    Alt+F3                保存查找文本。
+    F3                    查找下一个。
+    Shift+F3              查找上一个。
+    Ctrl+F3               查找下一个单词或选中文本。
+    Ctrl+Shift+F3         查找上一个单词或选中文本。
+    Ctrl+H                替换。
+    F4                    替换下一个。
+    Ctrl+G                跳转到行。
+
+  语法方案、字体
+
+    F12                   选择语法方案。
+    Shift+F12             选择第二默认语法方案。
+    Ctrl+F12              自定义语法方案。
+    Alt+F12               选择默认字体。
+    F11                   选择默认文本语法方案。
+    Ctrl+F11              选择 Web 源代码语法方案。
+    Shift+F11             选择 XML 文档语法方案。
+
+  查看
+
+    Ctrl+W                切换自动换行。
+    Ctrl+Shift+L          显示长行标记。
+    Ctrl+Shift+G          显示缩进参考线。
+    Ctrl+Shift+N          显示行号。
+    Ctrl+Shift+M          显示选区边距。
+    Ctrl+Shift+8          显示空白。
+    Ctrl+Shift+9          显示行尾。
+    Ctrl+Shift+0          显示换行符号。
+    Ctrl+Shift+V          切换可视化括号匹配。
+    Ctrl+Shift+I          高亮当前行。
+
+  缩放
+
+    Ctrl++                放大。
+    Ctrl+-                缩小。
+    Ctrl+/                重置缩放。
+
+  设置
+
+    Ctrl+T                制表符设置。
+    Alt++                 增大长行上限。
+    Alt+-                 减小长行上限。
+    Ctrl+Shift+H          切换 HTML/XML 自动闭合。
+    Alt+T                 总在最前。
+    Ctrl+0                透明模式。
+    Alt+F5                文件变更通知设置。
+    Ctrl+9                在标题显示文本摘录。
+    F7                    立即保存设置。
+    Ctrl+F7               跳转到 ini 文件。
+
+  其他
+
+    Shift+F9              复制路径名到剪贴板。
+    Ctrl+Shift+K          复制窗口位置到剪贴板。
+    Ctrl+Shift+P          移动窗口到默认位置。
+    Esc                   可选地最小化或退出 Notepad2。
+    Shift+Esc             保存文件并退出 Notepad2。
+    F1                    显示版本信息。
+
+
+正则表达式语法
+
+  注意：Scintilla 源码编辑组件只支持正则表达式语法的一个基础
+  子集，且搜索仅限于单行内。
+
+  .      匹配任意字符。
+
+  (...)  标记一个区域用于对匹配打标签。
+
+  \n     其中 n 为 1 到 9，替换时引用第 1 到第 9 个标记区域。
+         例如搜索串为 Fred([1-9])XXX、替换串为 Sam\1YYY，应用到
+         Fred2XXX 时会生成 Sam2YYY。
+
+  \<     匹配单词的开头。
+
+  \>     匹配单词的结尾。
+
+  \x     允许使用原本具有特殊含义的字符 x。例如 \[ 会被解释为
+         [，而不是字符集的开始。
+
+  [...]  表示一组字符，例如 [abc] 表示 a、b 或 c 中的任意字符。
+         也可以使用范围，例如 [a-z] 表示任意小写字母。
+
+  [^...] 集合中字符的补集。例如 [^A-Za-z] 表示字母以外的任意
+         字符。
+
+  ^      匹配行的开头（在集合内使用时除外，见上文）。
+
+  $      匹配行的结尾。
+
+  ?      匹配 0 或 1 次。例如 a?b 匹配 ab 与 b。
+
+  *      匹配 0 次或更多次。例如 Sa*m 匹配 Sm、Sam、Saam、
+         Saaam 等等。
+
+  +      匹配 1 次或更多次。例如 Sa+m 匹配 Sam、Saam、Saaam
+         等等。
+
+  *?     使 * 与 + 变为非贪婪。例如 <.+> 匹配一行内全部 HTML
+  +?     标签，而 <.+?> 只匹配一个标签。
+
+  \d     任意十进制数字。
+  \D     任意非十进制数字字符。
+
+  \s     任意空白字符。
+  \S     任意非空白字符。
+
+  \w     任意"单词"字符。
+  \W     任意"非单词"字符。
+
+  \xHH   十六进制编码为 HH 的字符。
+
+  -----> 示例（不要带引号）
+         - 引用行：查找 "^" 替换为 "> "
+         - 取消引用行：查找 "^> " 替换为 ""
+         - 去除行号：查找 "^[0-9]+" 替换为 ""
+         - 制表符转两个空格：查找 "\t" 替换为 "  "
+         - 去除 NULL 字节：查找 "\x00" 替换为 ""
+
+
+命令行开关
 
   Notepad2.exe [encoding] [line-ending-mode] [/e id] [/g ln[,col]]
                [/m[-][r|b] text] [/l|/l0] [/q] [/s ext] [/d] [/h] [/x]
@@ -804,77 +798,73 @@ Command Line Switches
                [/t title] [/i] [/o|/o0] [/f ini|/f0] [/u] [/z ...] [/?]
                [+|-] [file] ...
 
-    file  File to open, can be a relative pathname, or a shell link.
-          Must be the last argument, no quoted spaces by default.
-    +     Accept multiple file arguments (with quoted spaces).
-    -     Accept single file argument (without quoted spaces).
-    ...   Desired file encoding (can be one of /ansi, /unicode,
-          /unicodebe, /utf8 or /utf8sig).
-    ...   Desired line ending mode (either /crlf, /lf, or /cr).
-    /e    Specify file source encoding.
-    /g    Jump to specified position, /g -1 means end of file.
-    /m    Match specified text (/m- last, /mr regex, /mb backslash).
-    /l    Auto-reload modified files; /l0 disable change notification.
-    /q    Force creation of new files without prompt.
-    /s    Select syntax scheme associated with specified extension.
-    /d    Select default text scheme.
-    /h    Select Web Source Code scheme.
-    /x    Select XML Document scheme.
-    /c    Open a new Notepad2 window and paste the clipboard contents.
-    /b    Open a new Notepad2 paste board to collect clipboard entries.
-    /n    Always open a new Notepad2 window (/ns single file instance).
-    /r    Reuse Notepad2 window (/rs single file instance).
-    /p    Set window position to x,y with size cx,cy, optional max set
-          to nonzero to zoom; /p0 system, /ps internal defaults;
-          /p(f)ull,(l)eft,(t)op,(r)ight,(b)ottom,(m)argin.
-    /t    Set window title.
-    /i    Start as tray icon.
-    /o    Keep window on top; /o0 do not keep window on top.
-    /f    Specify ini-file; /f0 use no ini-file (don't save settings).
-    /u    Launch with elevated privileges.
-    /z    Skip next (usable for registry-based Notepad replacement).
-    /?    Display a brief summary about command line parameters.
+    file  要打开的文件，可以是相对路径名或 shell 链接。
+          必须是最后一个参数，默认不处理带引号的空格。
+    +     接受多个文件参数（带引号空格）。
+    -     接受单个文件参数（不带引号空格）。
+    ...   期望的文件编码（可以是 /ansi、/unicode、
+          /unicodebe、/utf8 或 /utf8sig 之一）。
+    ...   期望的行尾模式（/crlf、/lf 或 /cr 之一）。
+    /e    指定文件源编码。
+    /g    跳转到指定位置，/g -1 表示文件末尾。
+    /m    匹配指定文本（/m- 最后一个、/mr 正则、/mb 反斜杠）。
+    /l    自动重载已修改文件；/l0 禁用变更通知。
+    /q    不提示强制创建新文件。
+    /s    选择与指定扩展名关联的语法方案。
+    /d    选择默认文本方案。
+    /h    选择 Web 源代码方案。
+    /x    选择 XML 文档方案。
+    /c    打开新的 Notepad2 窗口并粘贴剪贴板内容。
+    /b    打开新的 Notepad2 剪贴板收集窗口。
+    /n    始终打开新的 Notepad2 窗口（/ns 单文件实例）。
+    /r    复用 Notepad2 窗口（/rs 单文件实例）。
+    /p    设置窗口位置 x,y 与尺寸 cx,cy，可选 max 非零表示
+          最大化；/p0 系统、/ps 内部默认；
+          /p(f)全屏、(l)左、(t)上、(r)右、(b)下、(m)边距。
+    /t    设置窗口标题。
+    /i    以托盘图标启动。
+    /o    窗口总在最前；/o0 不保持窗口在最前。
+    /f    指定 ini 文件；/f0 不使用 ini 文件（不保存设置）。
+    /u    以提升权限启动。
+    /z    跳过下一个参数（可用于基于注册表的记事本替换）。
+    /?    显示命令行参数的简要说明。
 
 
-Source Code
+源代码
 
-  Notepad2 is based on the Scintilla source code editing component:
+  Notepad2 基于 Scintilla 源码编辑组件：
   https://www.scintilla.org
 
-  The full Notepad2 source code can be found at:
+  完整的 Notepad2 源代码可在以下网址找到：
   https://www.flos-freeware.ch
 
 
-More Information and Resources
+更多信息与资源
 
-  For more information on Notepad2 features, how to replace Windows
-  Notepad, and answers to the most frequently asked questions (FAQ),
-  please visit the Notepad2 website:
+  有关 Notepad2 功能、如何替换 Windows 记事本以及最常见问题
+  (FAQ) 的解答，请访问 Notepad2 网站：
   https://www.flos-freeware.ch
 
 
-Feature Requests
+功能建议
 
-  Thank you very much for the overwhelming feedback about Notepad2!
-  Feature requests are always welcome, but please keep in mind that
-  Notepad2 has been designed as a compact Notepad replacement.
+  非常感谢大家对 Notepad2 的热烈反馈！始终欢迎功能建议，但请
+  理解 Notepad2 的定位是紧凑的记事本替代品。
 
 
-Credits and Special Thanks
+致谢
 
-  Here I would like to say "THANK YOU" to the developers of the great
-  Scintilla source code editing component [1], which is the core of
-  Notepad2. Without Scintilla, the rich features found in Notepad2
-  wouldn't have been possible!
+  在此我要向优秀的 Scintilla 源码编辑组件 [1] 的开发者说声
+  "谢谢"！它是 Notepad2 的核心。没有 Scintilla，Notepad2 的
+  丰富功能将无从谈起！
 
   [1] https://www.scintilla.org
 
-  Many thanks to everybody for sending me bug reports and useful hints.
-  A special thank goes to Roland Weigelt [2] for his helpful thoughts
-  and comments about Notepad2 features and usability in early develop-
-  ment stages. I'd also like to express my thanks to Timo Kunze [3],
-  Kai Liu [4], Moritz Kroll, Seunghun Thomas Lee [5] and Shawn
-  Brenneman for sending detailed bug reports and ready-to-use patches.
+  感谢每一位向我提交错误报告和实用建议的朋友。特别感谢
+  Roland Weigelt [2] 在开发早期对 Notepad2 功能与易用性提出的
+  宝贵意见。同样感谢 Timo Kunze [3]、Kai Liu [4]、Moritz Kroll、
+  Seunghun Thomas Lee [5] 与 Shawn Brenneman 提交详细的错误
+  报告和可直接使用的补丁。
 
   [2] https://www.roland-weigelt.de
   [3] https://www.TimoSoft-Software.de
@@ -882,14 +872,13 @@ Credits and Special Thanks
   [5] stlee42@gmail.com
 
 
-Copyright
+版权
 
-  Notepad2 is FREE SOFTWARE and may be used and distributed freely.
-  Please do not charge any distribution or download fees for this
-  program, except for the cost of the distribution medium. The use of
-  this software is AT YOUR OWN RISK. See License.txt for full details.
+  Notepad2 是免费软件，可以自由使用与分发。除分发介质成本外，
+  请勿对本程序收取任何分发或下载费用。使用本软件的风险由您
+  自行承担。详情参见 License.txt。
 
-  If you have comments or questions, please drop me a note:
+  如有意见或问题，欢迎来信：
   florian.balmer@gmail.com
 
   (c) Florian Balmer 2004-2011

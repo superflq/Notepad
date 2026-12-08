@@ -1,13 +1,13 @@
-Most screenshots are made by Notepad6 [v4.19.01r1786](https://github.com/superflq/Notepad6/releases) (named Notepad2 prior [v24.07r5332](https://github.com/superflq/Notepad6/releases/tag/v24.07r5332)) with [DejaVu Sans Mono](https://dejavu-fonts.github.io/) in Direct2D mode, have three differences compared to screenshots with previous versions:
-* The "Toggle Folds" toolbar button is changed to a drop-down button, with menu items from *View* -> *Toggle Folds*.
-* Zoom level is displayed at right bottom corner (clickable, see [issue #69](https://github.com/superflq/Notepad6/issues/69)).
-* Folding marker is changed to filled, folder line is changed to use light blue color (configurable).
-* Since [v4.23.01](https://github.com/superflq/Notepad6/releases), new toolbar image is used.
-* Since [v4.20.04](https://github.com/superflq/Notepad6/releases), matching brace and matching brace errors changed to indicators; color for highlighting current code block is customizable.
-* Since [v4.19.04](https://github.com/superflq/Notepad6/releases), horizontal folding line is default hidden, instead boxed ellipsis is shown at right of folded text. Since [v4.20.04](https://github.com/superflq/Notepad6/releases) horizontal folding line is no longer shown, and boxed ellipsis is always shown, see [issue #174](https://github.com/superflq/Notepad6/issues/174).
-* Since [v4.19.06](https://github.com/superflq/Notepad6/releases), long line marker is default hidden.
+大部分截图由 Notepad6 [v4.19.01r1786](https://github.com/superflq/Notepad6/releases)（[v24.07r5332](https://github.com/superflq/Notepad6/releases/tag/v24.07r5332) 之前名为 Notepad2）以 Direct2D 模式、[DejaVu Sans Mono](https://dejavu-fonts.github.io/) 字体截取，与之前版本的截图相比有以下差异：
+* "切换折叠"工具栏按钮改为下拉按钮，菜单项来自*查看* -> *切换折叠*。
+* 缩放级别显示在右下角（可点击，见 [issue #69](https://github.com/superflq/Notepad6/issues/69)）。
+* 折叠标记改为实心，折叠线改为浅蓝色（可配置）。
+* 自 [v4.23.01](https://github.com/superflq/Notepad6/releases) 起使用新工具栏图像。
+* 自 [v4.20.04](https://github.com/superflq/Notepad6/releases) 起，匹配括号与匹配括号错误改为指示器；当前代码块高亮颜色可自定义。
+* 自 [v4.19.04](https://github.com/superflq/Notepad6/releases) 起，默认隐藏水平折叠线，改为在折叠文本右侧显示方框省略号。自 [v4.20.04](https://github.com/superflq/Notepad6/releases) 起不再显示水平折叠线，方框省略号始终显示，见 [issue #174](https://github.com/superflq/Notepad6/issues/174)。
+* 自 [v4.19.06](https://github.com/superflq/Notepad6/releases) 起，默认隐藏长行标记。
 
-## Table of Contents
+## 目录
 1. [C/C++](#cc)
     1. [Objective C/C++](#objective-cc)
 2. [C#](#c)
@@ -18,8 +18,8 @@ Most screenshots are made by Notepad6 [v4.19.01r1786](https://github.com/superfl
 7. [HTML](#html)
 8. [XML](#xml)
 9. [Android Smali](#android-smali)
-10. [Assembler](#assembler)
-11. [Batch](#batch)
+10. [汇编语言](#assembler)
+11. [批处理](#batch)
 12. [CMake](#cmake)
 13. [Gradle](#gradle)
 14. [GraphViz](#graphviz)
@@ -28,15 +28,15 @@ Most screenshots are made by Notepad6 [v4.19.01r1786](https://github.com/superfl
 17. [MATLAB/Octave](#matlaboctave)
 18. [Perl](#perl)
 19. [Rust](#rust)
-20. [Shell Script](#shell-script)
+20. [Shell 脚本](#shell-script)
 21. [TCL](#tcl)
 
 ## C/C++
-C++ screenshot by v24.07 HD version with dark theme.
+C++ 截图为 v24.07 HD 版本深色主题。
 ![C++ v24.07](screenshots/v24.07HD.png)
-Note: Color font is only supported on Windows 8.1 and above in Direct2D mode. Bookmark symbol is only visible when "View -> Bookmark Margin" is checked, otherwise line background color is used.
+注意：彩色字体仅在 Windows 8.1 及以上系统的 Direct2D 模式下支持。书签符号仅在勾选"查看 -> 书签边距"时可见，否则使用行背景色。
 
-C++ screenshots by v4.19.01.
+C++ 截图为 v4.19.01 版本。
 ![C++](screenshots/CPP1.png)
 ![C++](screenshots/CPP2.png)
 
@@ -68,10 +68,10 @@ C++ screenshots by v4.19.01.
 ## Android Smali
 ![Smali](screenshots/Smali.png)
 
-## Assembler
+## 汇编语言
 ![Assembler](screenshots/Asm2.png)
 
-## Batch
+## 批处理
 ![Batch](screenshots/Batch.png)
 
 ## CMake
@@ -98,7 +98,7 @@ C++ screenshots by v4.19.01.
 ## Rust
 ![Rust](screenshots/Rust.png)
 
-## Shell Script
+## Shell 脚本
 ![Shell](screenshots/Bash.png)
 
 ## TCL

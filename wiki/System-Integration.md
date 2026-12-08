@@ -1,15 +1,15 @@
-⚠WARNING: modify system integration requires Administrator privileges. After run Notepad.exe or matepath.exe as Administrator:
+⚠警告：修改系统集成需要管理员权限。以管理员身份运行 Notepad.exe 或 matepath.exe 后：
 
-For Notepad6, click menu "Settings" -> "Advanced Settings" -> "System Integration...".
+对于 Notepad6，点击菜单"设置" -> "高级设置" -> "系统集成..."。
 
-For matepath, click context menu "Options...", then click "Locations" (the last tab).
+对于 matepath，点击右键菜单"选项..."，然后点击"位置"（最后一个选项卡）。
 
 ![System Integration](screenshots/SystemIntegration.png)
 
-Following system integration are based on the article [Notepad2 ― Replacing Windows Notepad](https://www.flos-freeware.ch/doc/notepad2-Replacement.html) by Florian. See [Command Line Switches](https://github.com/superflq/Notepad6/wiki/Command-Line-Switches) for how to configure Notepad6 as external tool for other applications.
+以下系统集成基于 Florian 的文章 [Notepad2 ― Replacing Windows Notepad](https://www.flos-freeware.ch/doc/notepad2-Replacement.html)。将 Notepad6 配置为其他应用外部工具的方法见[命令行开关](https://github.com/superflq/Notepad6/wiki/Command-Line-Switches)。
 
-## Add Notepad6 or matepath to Windows Explorer's Context Menu
-For Notepad6, when checked, following registries are added:
+## 将 Notepad6 或 matepath 添加到 Windows 资源管理器右键菜单
+对于 Notepad6，勾选后添加以下注册表项：
 ```text
 HKEY_CLASSES_ROOT\*\shell\Notepad6
     (Default)               REG_SZ      Edit with Notepad6
@@ -18,7 +18,7 @@ HKEY_CLASSES_ROOT\*\shell\Notepad6
         (Default)           REG_SZ      "Notepad.exe" "%1"
 ```
 
-for matepath, when checked, following registries are added:
+对于 matepath，勾选后添加以下注册表项：
 ```text
 HKEY_CLASSES_ROOT\Folder\shell\matepath
     (Default)               REG_SZ      Open in matepath
@@ -27,12 +27,12 @@ HKEY_CLASSES_ROOT\Folder\shell\matepath
         (Default)           REG_SZ      "matepath.exe" "%1"
 ```
 
-where `Edit with Notepad6` or `Open in matepath` is the "Context menu text" field on System Integration dialog; Notepad.exe or matepath.exe is the full path to Notepad.exe or matepath.exe.
+其中 `Edit with Notepad6` 或 `Open in matepath` 是系统集成对话框的"右键菜单文字"输入框内容；Notepad.exe 或 matepath.exe 是 Notepad.exe 或 matepath.exe 的完整路径。
 
-💡Note: On Windows XP, app may fail to remove this integration when this option is unchecked, in this case, please run regedit.exe manually, then delete `HKEY_CLASSES_ROOT\*\shell\Notepad6` or `HKEY_CLASSES_ROOT\Folder\shell\matepath`.
+💡注意：在 Windows XP 上，取消勾选该选项时程序可能无法移除此集成，此时请手动运行 regedit.exe，删除 `HKEY_CLASSES_ROOT\*\shell\Notepad6` 或 `HKEY_CLASSES_ROOT\Folder\shell\matepath`。
 
-## Enable Taskbar Jump List
-For Notepad6, when checked, following registries are added:
+## 启用任务栏跳转列表
+对于 Notepad6，勾选后添加以下注册表项：
 ```text
 HKEY_CLASSES_ROOT\Applications\Notepad.exe
     AppUserModelID          REG_SZ      Notepad6 Text Editor
@@ -41,7 +41,7 @@ HKEY_CLASSES_ROOT\Applications\Notepad.exe
         (Default)           REG_SZ      "Notepad.exe" "%1"
 ```
 
-for matepath, when checked, following registries are added:
+对于 matepath，勾选后添加以下注册表项：
 ```text
 HKEY_CLASSES_ROOT\Applications\matepath.exe
     AppUserModelID          REG_SZ      matepath File Browser
@@ -50,16 +50,16 @@ HKEY_CLASSES_ROOT\Applications\matepath.exe
         (Default)           REG_SZ      "matepath.exe" "%1"
 ```
 
-where `AppUserModelID` is the `ShellAppUserModelID` preference (in `Settings2` section), see https://docs.microsoft.com/en-us/windows/win32/shell/appids for the usage. `FriendlyAppName` is the "Application name" field on System Integration dialog.
+其中 `AppUserModelID` 是 `ShellAppUserModelID` 首选项（位于 `Settings2` 段），用法见 https://docs.microsoft.com/en-us/windows/win32/shell/appids 。`FriendlyAppName` 是系统集成对话框的"应用程序名称"输入框内容。
 
-💡Note 1: For Notepad6, enable Jump List will enable using system MRU (the `ShellUseSystemMRU` preference in `Settings2` section, default enabled).
+💡注意 1：对于 Notepad6，启用跳转列表会启用使用系统 MRU（`Settings2` 段的 `ShellUseSystemMRU` 首选项，默认启用）。
 
-💡Note 2: Taskbar Jump List for matepath currently not work, but this option can be used to change app name for matepath's taskbar icon.
+💡注意 2：matepath 的任务栏跳转列表目前不生效，但该选项可用于更改 matepath 任务栏图标显示的应用名称。
 
-💡Note 3: On Windows XP, app may fail to remove this integration when this option is unchecked, in this case, please run regedit.exe manually, then delete `HKEY_CLASSES_ROOT\Applications\Notepad.exe` or `HKEY_CLASSES_ROOT\Applications\matepath.exe`.
+💡注意 3：在 Windows XP 上，取消勾选该选项时程序可能无法移除此集成，此时请手动运行 regedit.exe，删除 `HKEY_CLASSES_ROOT\Applications\Notepad.exe` 或 `HKEY_CLASSES_ROOT\Applications\matepath.exe`。
 
-## Replace Windows Notepad via registry
-For Notepad6 only, when checked, following registries are added:
+## 通过注册表替换 Windows 记事本
+仅 Notepad6 支持，勾选后添加以下注册表项：
 ```text
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\notepad.exe
     (Default)                               REG_SZ      Notepad.exe

@@ -1,5 +1,7 @@
 https://astyle.sourceforge.net/
 
+AStyle 代码格式化工具的参数速查（本项目的代码风格）：
+
 A2		--style=java
 A3		--style=kr
 T		--indent=force-tab
@@ -20,4 +22,3 @@ R		--recursive
 astyle -A2 -TwpHUj -k3 -W3 -M -xn -xc -xk -xV -R *.c *.h *.cpp *.cxx *.hpp
 
 astyle -A3 -TwpHUj -k3 -W3 -M -xn -xc -xk -xV -R *.c *.h *.cpp *.cxx *.hpp
-

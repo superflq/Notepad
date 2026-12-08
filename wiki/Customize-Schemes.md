@@ -1,109 +1,108 @@
-## Select Scheme
-Click menu "Schemes" -> "Select Scheme..." or "Select Scheme" toolbar button.
+## 选择方案
+点击菜单"方案" -> "选择方案..."或工具栏"选择方案"按钮。
 
 ![Select Scheme](screenshots/SelectScheme.png)
 
-## Favorite Schemes
-Click menu "Schemes" -> "Favorite Schemes...".
+## 收藏方案
+点击菜单"方案" -> "收藏方案..."。
 
 ![Favorite Schemes](screenshots/FavoriteSchemes.png)
 
-When "Auto-select by filename extension." is enabled, filename extension is matched in following order:
-1. Text File
-2. 2nd Text File
-3. Favorite schemes, in the order configured on this dialog
-4. Other general schemes, in alphabetical order (case insensitive)
+启用"按文件扩展名自动选择"后，文件扩展名按以下顺序匹配：
+1. 文本文件（Text File）
+2. 第二文本文件（2nd Text File）
+3. 收藏方案，按本对话框中配置的顺序
+4. 其他通用方案，按字母顺序（不区分大小写）
 
-Because Notepad6 supports many schemes, some of them you may never use, it's better to select your own favorite schemes (maximum 31). You can click checkbox before each scheme to add or remove it from Favorite Schemes.
+由于 Notepad6 支持大量方案，其中一些你可能永远用不到，最好选择自己的收藏方案（最多 31 个）。点击每个方案前的复选框即可将其加入或移出收藏方案。
 
-Drag & drop is supported on scheme tree, you can drag schemes into Favorite Schemes, or reorder existing favorite schemes by drag & drop.
+方案树支持拖放，可以把方案拖入收藏方案，也可以通过拖放调整现有收藏方案的顺序。
 
 ![Drag & Drop for Favorite Schemes](screenshots/FavoriteSchemes_DragDrop.gif)
 
-## Customize Schemes
-Click menu "Schemes" -> "Customize Schemes..." or "Customize Schemes" toolbar button.
+## 自定义方案
+点击菜单"方案" -> "自定义方案..."或工具栏"自定义方案"按钮。
 
 ![Customize Schemes](screenshots/CustomizeSchemes.png)
 
-Drag & drop is supported on scheme tree, you can copy style settings to other styles by drag & drop. To use custom theme files, you can change following settings in [Notepad.ini](https://github.com/superflq/Notepad6/blob/main/doc/Notepad.ini):
+方案树支持拖放，可以通过拖放把样式设置复制到其他样式。要使用自定义主题文件，可以修改 [Notepad.ini](https://github.com/superflq/Notepad6/blob/main/doc/Notepad.ini) 中的以下设置：
 ```ini
 [Notepad6]
 ;Notepad.ini=%LOCALAPPDATA%\Notepad6\Notepad.ini
 ;DarkTheme.ini=%LOCALAPPDATA%\Notepad6\Notepad DarkTheme.ini
 ```
 
-## Scheme Style Format
-The "Style format" text on Customize Schemes dialog is copyable.
+## 方案样式格式
+"自定义方案"对话框上的"样式格式"文本可以复制。
 ```
-Style format:
-	font:Name; size:[+|-]nn.mm; weight:nnn; bold; italic;
-	underline; strike; overline; charset:dd; locale:Name;
+样式格式：
+	font:名称; size:[+|-]nn.mm; weight:nnn; bold; italic;
+	underline; strike; overline; charset:dd; locale:名称;
 	fore:#RRGGBB; back:#RRGGBB; alpha:aa; outline:aa; eolfilled;
 ```
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | -- |
-| font<sup>[1]</sup> | case insensitive font/typeface name, such as `Source Code Pro Semibold` or `DejaVu Serif Condensed`. `$(Code)` and `$(Text)` can be used to refer global default font set in `Default Code Style` and `Default Text Style`. |
-| size<sup>[1]</sup> | font size in point, such as 11.5 (on some systems, fractional font size need be typed manually). When prefixed by plus or minus sign, the value is a relative value to font size set in scheme's Default style. See below for other usages in global styles. |
-| weight<sup>[1]</sup> | font weight, see `lfWeight` at https://docs.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-logfonta for typical values (some of them don't apply to CJK fonts). |
-| bold<sup>[1]</sup> | bold font weight, equals to `weight:700`. |
-| italic<sup>[1]</sup> | italic font style. |
-| underline<sup>[1]</sup> | underline font style. |
-| strike<sup>[1]</sup> | strikethrough font style. Strikethrough is ignored when `underline` is set. |
-| overline<sup>[1]</sup> | overline font style. Overline is ignored when `underline` or `strike` is set. |
-| charset<sup>[1]</sup> | [font character set](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-logfonta), default to `DEFAULT_CHARSET`. ⚠*WARNING: set `charset` to character set other than `DEFAULT_CHARSET` may cause strange behavior or data loss when document encoding is ANSI.* |
-| locale | case insensitive [locale name](https://docs.microsoft.com/en-us/windows/win32/intl/locale-names) like `zh-CN`, `zh-TW`, `ja-JP`, `ko-KR`, etc. Used in Direct2D mode for [language dependent glyphs](https://linguistics.stackexchange.com/questions/12251/language-dependent-glyphs-other-than-cjk), default to current user default locale. Noticeable usage is to view document contains [CJK characters](https://en.wikipedia.org/wiki/Han_unification) with appropriate glyphs in specific locale other than current locale. |
-| fore<sup>[2]</sup> | text foreground color. See below for other usages in global styles. |
-| back<sup>[2]</sup> | text background color. See below for other usages in global styles. |
-| alpha<sup>[3]</sup> | color transparency in [0, 256]. See below for other usages in global styles. |
-| outline<sup>[3]</sup> | indicator outline transparency in [0, 256]. See below for other usage in global styles. |
-| eolfilled | color background to right edge (near scroll bar) of editor window. Only a few styles support this property. |
+| font<sup>[1]</sup> | 不区分大小写的字体/字型名称，如 `Source Code Pro Semibold` 或 `DejaVu Serif Condensed`。`$(Code)` 与 `$(Text)` 可引用"默认代码样式"与"默认文本样式"中设置的全局默认字体。 |
+| size<sup>[1]</sup> | 磅值字号，如 11.5（部分系统需要手动输入小数字号）。带加号或减号前缀时，值相对于方案默认样式的字号。全局样式中的其他用法见下文。 |
+| weight<sup>[1]</sup> | 字体粗细，典型值见 https://docs.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-logfonta 的 `lfWeight`（部分值不适用于中日韩字体）。 |
+| bold<sup>[1]</sup> | 粗体，等同于 `weight:700`。 |
+| italic<sup>[1]</sup> | 斜体。 |
+| underline<sup>[1]</sup> | 下划线。 |
+| strike<sup>[1]</sup> | 删除线。设置了 `underline` 时删除线被忽略。 |
+| overline<sup>[1]</sup> | 上划线。设置了 `underline` 或 `strike` 时上划线被忽略。 |
+| charset<sup>[1]</sup> | [字体字符集](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-logfonta)，默认 `DEFAULT_CHARSET`。⚠*警告：将 `charset` 设为 `DEFAULT_CHARSET` 以外的字符集，在文档编码为 ANSI 时可能导致异常行为或数据丢失。* |
+| locale | 不区分大小写的[区域名称](https://docs.microsoft.com/en-us/windows/win32/intl/locale-names)，如 `zh-CN`、`zh-TW`、`ja-JP`、`ko-KR` 等。在 Direct2D 模式下用于[语言相关字形](https://linguistics.stackexchange.com/questions/12251/language-dependent-glyphs-other-than-cjk)，默认为当前用户区域。显著用途是以特定区域（非当前区域）的适当字形查看包含[中日韩统一表意文字](https://en.wikipedia.org/wiki/Han_unification)的文档。 |
+| fore<sup>[2]</sup> | 文本前景色。全局样式中的其他用法见下文。 |
+| back<sup>[2]</sup> | 文本背景色。全局样式中的其他用法见下文。 |
+| alpha<sup>[3]</sup> | 颜色透明度，范围 [0, 256]。全局样式中的其他用法见下文。 |
+| outline<sup>[3]</sup> | 指示器轮廓透明度，范围 [0, 256]。全局样式中的其他用法见下文。 |
+| eolfilled | 背景色填充到编辑器窗口右边缘（滚动条附近）。仅少数样式支持该属性。 |
 
-* [1] values for these basic font properties are set automatically after choosing a font.
-* [2] color value is in hexadecimal format `#RRGGBB` and is set automatically after pick a color.
-* [3] transparency value is between 0 (completely transparent) and 255 (opaque); 256 is for no transparency.
-* [4] property name is case sensitive, must in lower case; property value (font name, locale name, text case, etc.) is case insensitive.
+* [1] 这些基础字体属性的值在选择字体后自动设置。
+* [2] 颜色值为十六进制格式 `#RRGGBB`，在取色后自动设置。
+* [3] 透明度介于 0（完全透明）与 255（不透明）之间；256 表示不透明。
+* [4] 属性名区分大小写，必须小写；属性值（字体名、区域名、大小写等）不区分大小写。
 
-### Style Groups
-1. Font Styles: `font`, `size`, `weight`, `bold`, `italic`, `underline`, `strike`, `overline`, `charset` and `locale`.
-Font quality is set via `Settings -> Advanced Settings -> Font Quality`, default is ClearType.
-2. Indicator Styles: `fore`, `alpha` and `outline`.
-Indicator is drawn over or under text, `fore` and `alpha` set the foreground color and transparency; `outline` set the transparency for outline (border).
+### 样式分组
+1. 字体样式：`font`、`size`、`weight`、`bold`、`italic`、`underline`、`strike`、`overline`、`charset` 与 `locale`。
+字体质量通过"设置 -> 高级设置 -> 字体质量"设置，默认 ClearType。
+2. 指示器样式：`fore`、`alpha` 与 `outline`。
+指示器绘制在文本之上或之下，`fore` 与 `alpha` 设置前景色与透明度；`outline` 设置轮廓（边框）的透明度。
 
-## Global Styles
-Styles are applied in inherited order:
-1. One of `Default Code Style` and `Default Text Style` from `Global Styles`.
-2. The Default style for current scheme,
-3. Other individual styles in current scheme.
+## 全局样式
+样式按继承顺序应用：
+1. `全局样式`中的`默认代码样式`与`默认文本样式`之一。
+2. 当前方案的默认样式，
+3. 当前方案中的其他单项样式。
 
-Following table shows global styles, individual styles are defined by corresponding lexer.
+下表列出全局样式，单项样式由对应的词法分析器定义。
 
-| Style| Description |
+| 样式 | 说明 |
 | --- | -- |
-| Default Code Style | Used as global style when `Scheme -> Use Default Code Style` is checked. |
-| Default Text Style | Used as global style when `Scheme -> Use Default Code Style` is not checked. The font is also used to print header and footer. |
-| Margin and Line Number | Styles (font styles, foreground and background colors) for line number margin. |
-| Matching Brace | Indicator styles for paired braces, brackets or angles. |
-| Matching Brace Error | Indicator styles for unpaired braces, brackets or angles. |
-| Control Character | Set font styles for control character (drawn with inverted text and background color, e.g. white on black or black on white based on theme.). `fore` set *background* color for EOL symbol (`CR`, `LF`), `back` set background color for control character. |
-| Indentation Guide | Set foreground and background colors for indentation guide dash line. |
-| Selected Text | `back` and `alpha` set background color and transparency for main selection; `fore` and `outline` set background color and transparency for additional selection in multiple selections. `eolfilled` is supported on this style. `size` (in percentage to average character width, default is 100, i.e. one character width) set the extra fill width for line EOL is selected state when `eolfilled` is disabled. |
-| Whitespace | Set size (in pixel), foreground and background colors for space (drawn as dot) and tab (drawn as right arrow). The foreground color is also used to draw line warp symbol. |
-| Current Line | `back` and `alpha` set current line background color and transparency when `View -> Highlight Line -> Background Color` is checked; `size`, `fore` and `outline` set outline frame size, color and transparency when `View -> Highlight Line -> Outline Frame` is checked. |
-| Caret | `fore` set foreground color for main caret. `back` set foreground color for additional caret in multiple selections. Caret styles are set via `View -> Caret Style`. Caret blink time can be configured by `CaretBlinkPeriod` property (in milliseconds) in `Settings` section in *Notepad.ini*; when the value is negative, system default blink time will be used; when it's zero, caret will not blink; when the value is positive, caret will blink with this value as period. 💡Tips: you can set caret width in system settings, see Microsoft document at https://support.microsoft.com/en-us/help/27928/windows-10-make-windows-easier-to-see |
-| Long Line Marker | `fore` set foreground when `Show edge line` is enabled on long line settings dialog. `back` set background color when `Change background color` is enabled. |
-| Extra Line Spacing | size in pixel, set extra ascent to `size - size/2`, extra descent to `size/2`. |
-| Code Folding | `fore` set line color for current block highlighting on fold margin, default is red. `back` set background color for fold margin, default is background color for text window. `size` set width adjustment (in pixel) for fold margin. |
-| Folding Marker | `fore` set line color, `back` set fill color for plus/minus box. |
-| Fold Ellipsis | Styles for ellipsis draw after folded text. |
-| Mark Occurrences | Indicator styles. |
-| IME Indicator | Set foreground color for inline IME indicators. |
-| Bookmark | `fore` set bookmark symbol color on bookmark margin; `back` and `alpha` set background color and transparency for bookmarked lines when bookmark margin is hidden. |
-| Change History Marker | `fore` color for saved changes, `back` color for unsaved changes. |
-| CallTip | Styles for CallTip. CallTip (function, variables, etc.) is not yet implemented, currently used for notifications like the notification when a binary file is accidentally opened. |
+| 默认代码样式 | 勾选"方案 -> 使用默认代码样式"时作为全局样式使用。 |
+| 默认文本样式 | 未勾选"方案 -> 使用默认代码样式"时作为全局样式使用。该字体也用于打印页眉和页脚。 |
+| 边距与行号 | 行号边距的样式（字体样式、前景色与背景色）。 |
+| 匹配括号 | 成对花括号、方括号或尖括号的指示器样式。 |
+| 匹配括号错误 | 未配对花括号、方括号或尖括号的指示器样式。 |
+| 控制字符 | 设置控制字符的字体样式（以反转的文字与背景色绘制，例如主题下白底黑字或黑底白字）。`fore` 设置行尾符号（`CR`、`LF`）的*背景*色，`back` 设置控制字符的背景色。 |
+| 缩进参考线 | 设置缩进参考线虚线的前景色与背景色。 |
+| 选中文本 | `back` 与 `alpha` 设置主选区的背景色与透明度；`fore` 与 `outline` 设置多选中附加选区的背景色与透明度。该样式支持 `eolfilled`。禁用 `eolfilled` 时，`size`（以平均字符宽度的百分比表示，默认 100，即一个字符宽度）设置行尾被选中时额外的填充宽度。 |
+| 空白 | 设置空格（绘制为圆点）与制表符（绘制为右箭头）的尺寸（像素）、前景色与背景色。前景色也用于绘制折行符号。 |
+| 当前行 | 勾选"查看 -> 高亮行 -> 背景色"时，`back` 与 `alpha` 设置当前行背景色与透明度；勾选"查看 -> 高亮行 -> 轮廓框"时，`size`、`fore` 与 `outline` 设置轮廓框尺寸、颜色与透明度。 |
+| 光标 | `fore` 设置主光标的前景色。`back` 设置多选中附加光标的前景色。光标样式通过"查看 -> 光标样式"设置。光标闪烁周期可通过 *Notepad.ini* 中 `Settings` 段的 `CaretBlinkPeriod` 属性（毫秒）配置；值为负时使用系统默认闪烁时间；为零时光标不闪烁；为正时以此值为周期闪烁。💡提示：可以在系统设置中调整光标宽度，见微软文档 https://support.microsoft.com/en-us/help/27928/windows-10-make-windows-easier-to-see |
+| 长行标记 | 启用长行设置对话框中的"显示边界线"时，`fore` 设置前景色。启用"更改背景色"时，`back` 设置背景色。 |
+| 额外行间距 | size 以像素为单位，额外上升量设为 `size - size/2`，额外下降量设为 `size/2`。 |
+| 代码折叠 | `fore` 设置折叠边距上当前块高亮的线条颜色，默认红色。`back` 设置折叠边距的背景色，默认为文本窗口背景色。`size` 设置折叠边距的宽度调整（像素）。 |
+| 折叠标记 | `fore` 设置线条颜色，`back` 设置加减号方框的填充色。 |
+| 折叠省略号 | 折叠文本后省略号的绘制样式。 |
+| 标记出现 | 指示器样式。 |
+| 输入法指示器 | 设置行内输入法（IME）指示器的前景色。 |
+| 书签 | `fore` 设置书签边距上的书签符号颜色；书签边距隐藏时，`back` 与 `alpha` 设置书签行的背景色与透明度。 |
+| 更改历史标记 | `fore` 为已保存更改的颜色，`back` 为未保存更改的颜色。 |
+| CallTip | CallTip 的样式。CallTip（函数、变量等）尚未实现，当前用于通知，例如误打开二进制文件时的提示。 |
 
-## How to Add New Scheme
-TBD.
+## 如何添加新方案
+待定。
 
-See changes on adding Nim script (issue [#371](https://github.com/superflq/Notepad6/issues/371), [995eb3](https://github.com/superflq/Notepad6/commit/995eb35b6c6cba02197eeb6ae16cf17be87149d7)).
-
+参见添加 Nim 脚本的变更（issue [#371](https://github.com/superflq/Notepad6/issues/371)、[995eb3](https://github.com/superflq/Notepad6/commit/995eb35b6c6cba02197eeb6ae16cf17be87149d7)）。

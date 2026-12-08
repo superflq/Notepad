@@ -1,20 +1,20 @@
-## Command Line Switches
-See *Help* -> *Command Line Help* for a list of switches.
+## 命令行开关
+开关列表见 *帮助* -> *命令行帮助*。
 
-The command switch `/` and `-` is same, i.e. `-g line[,column]` is same as `/g line[,column]`. command switch is case insensitive except for `/g line[,column]`:
-* `/G line[,column[,tabwidth]]`: treat tab character as variable columns up to tab width (i.e. tab expansion), other character as single column. when `tabwidth` is zero or omitted use default document tab width.
-* `/g line[,column[,type]]`: no tab expansion, treat each character (when `type` is zero or omitted) or byte (when `type` is one) as single column.
-* When `column` is negative: no tab expansion, treat each character as single column.
+命令开关 `/` 与 `-` 等价，即 `-g line[,column]` 与 `/g line[,column]` 相同。命令开关不区分大小写，`/g line[,column]` 除外：
+* `/G line[,column[,tabwidth]]`：将制表符按制表宽度视为可变列数（即制表符展开），其他字符按单列计算。`tabwidth` 为零或缺省时使用文档默认制表宽度。
+* `/g line[,column[,type]]`：不做制表符展开，每个字符（`type` 为零或缺省时）或字节（`type` 为一时）按单列计算。
+* `column` 为负数时：不做制表符展开，每个字符按单列计算。
 
-## Configure Notepad6 as External Tool for Other Application
-The most useful command line switch for configuring Notepad6 as external tool for other application is `/g line[,column]`.
+## 将 Notepad6 配置为其他应用的外部工具
+将 Notepad6 配置为其他应用的外部工具时，最有用的命令行开关是 `/g line[,column]`。
 
 ### Visual Studio
-The argument is `/g $(CurLine),$(CurCol) $(ItemPath)`.
+参数为 `/g $(CurLine),$(CurCol) $(ItemPath)`。
 
 ![Visual Studio](screenshots/ext-VS2017.png)
 
 ### Cppcheck
-The parameter is `/g (line) (file)`.
+参数为 `/g (line) (file)`。
 
 ![Cppcheck](screenshots/ext-Cppcheck.png)

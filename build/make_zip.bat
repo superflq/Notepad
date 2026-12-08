@@ -64,7 +64,7 @@ IF /I "%~1" == "Locale"   SET "WITH_LOCALE=1" & SHIFT & GOTO StartWork
 
 :StartWork
 IF NOT "%~1" == "" (IF NOT "%~1" == "1" (IF NOT "%~1" == "0" (SET "ZIP_SUFFIX=%1" & SHIFT)))
-IF "%ZIP_SUFFIX%" == "" (IF "%WITH_LOCALE%" == "1" (SET "ZIP_SUFFIX=i18n"))
+IF "%ZIP_SUFFIX%" == "" (IF "%WITH_LOCALE%" == "1" (SET "ZIP_SUFFIX=HD_zh-Hans"))
 SET "EXIT_ON_ERROR=%~1"
 
 CALL :SubGetVersion

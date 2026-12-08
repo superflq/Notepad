@@ -1,39 +1,30 @@
 > [!Note]
-> [v25.07r5738](https://github.com/superflq/Notepad6/releases/tag/v25.07r5738) and later no longer supports Windows XP, Windows Server 2003 (see issue #974) and Windows 8/8.1 on ARM32 (Windows RT) (see issue #1023), use [v25.06r5696](https://github.com/superflq/Notepad6/releases/tag/v25.06r5696) instead.
+> [v25.07r5738](https://github.com/superflq/Notepad6/releases/tag/v25.07r5738) 及之后版本不再支持 Windows XP、Windows Server 2003（见 issue #974）以及 ARM32 版 Windows 8/8.1（Windows RT）（见 issue #1023），请改用 [v25.06r5696](https://github.com/superflq/Notepad6/releases/tag/v25.06r5696)。
 
-## Changes Since
-* Scintilla updated to 5, see https://www.scintilla.org/ScintillaHistory.html for the changes.
-* Lexer and API updates: .
-* Other bug fixes and improvements.
+## 更新内容
+* Scintilla 升级到 5，变更详情见 https://www.scintilla.org/ScintillaHistory.html 。
+* 词法分析器与 API 更新。
+* 其他错误修复与改进。
 
-## Behavior Changes
+## 行为变化
 
-## Breaking Changes
+## 破坏性变化
 
-## File List
-| Localization | Language | Architecture | Minimum System |
-|--|--|--|--|
-| de | Deutsch | ARM64 | 🟢Windows 10 on ARM |
-| en | English | AVX512🧪 | 🟢64-bit Windows 10, Server 2019 |
-| fr | French | AVX2 | 🟢64-bit Windows 7, Server 2008 R2<sup>[1]</sup> |
-| it | Italiano | x64 | 🟡legacy 64-bit Windows Vista, Server 2008 |
-| ja | 日本語 | Win32 | 🟠legacy Windows Vista, Server 2008 |
-| ko | 한국어 |
-| pl | Polski | HD | HiDPI, High Definition |
-| pt-BR | Português (Brasil) |
-| ru | Русский |
-| zh-Hans | 中文 (简体) | winget | `winget install superflq.Notepad6.AVX2` |
-| zh-Hant | 中文 (繁體) | winget | `winget install superflq.Notepad6` |
-| i18n | all above languages | winget | `winget install -e "Notepad6"` |
-| 한국어 | https://teus.me/Notepad6 | Chocolatey | `choco install notepad6` |
+## 文件列表
+本仓库只发布 **HD（高 DPI）+ 简体中文（zh-Hans）** 版本。
 
-1. [Platform Update for Windows 7](https://www.microsoft.com/en-us/download/details.aspx?id=36805) is required for AVX2 version to use Direct2D on Windows 7 and Server 2008 R2.
+| 语言 | 架构 | 最低系统要求 |
+|--|--|--|
+| 中文（简体） | AVX512🧪 | 🟢64 位 Windows 10、Server 2019 |
+| 中文（简体） | AVX2 | 🟢64 位 Windows 7、Server 2008 R2<sup>[1]</sup> |
+| 中文（简体） | x64 | 🟡旧版 64 位 Windows Vista、Server 2008 |
+| 中文（简体） | ARM64 | 🟢Windows 10 on ARM |
 
-Latest development builds (artifacts in Release configuration for each compiler and platform) are available at https://github.com/superflq/Notepad6/actions and https://ci.appveyor.com/project/superflq/Notepad6.
+1. AVX2 版本在 Windows 7 和 Server 2008 R2 上使用 Direct2D 需要[ Platform Update for Windows 7 ](https://www.microsoft.com/en-us/download/details.aspx?id=36805)。
 
-[FindInFiles](https://github.com/zufuliu/FindInFiles) (see issue #259) is a simple GUI for [ripgrep](https://github.com/BurntSushi/ripgrep/releases), latest builds are available at https://github.com/zufuliu/FindInFiles/actions.
-| File | System Requirement |
+最新的开发版构建（每种编译器和平台的 Release 配置产物）可在 https://github.com/superflq/Notepad6/actions 获取。
+
+[FindInFiles](https://github.com/zufuliu/FindInFiles)（见 issue #259）是 [ripgrep](https://github.com/BurntSushi/ripgrep/releases) 的简易图形界面，最新构建可在 https://github.com/zufuliu/FindInFiles/actions 获取。
+| 文件 | 系统要求 |
 | - | - |
-| FindInFiles-net4.8 | [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework) prior Windows 10 |
-| FindInFiles-net10.0 | [.NET Desktop Runtime 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) |
-| FindInFiles-net8.0 | [.NET Desktop Runtime 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) |
+| FindInFiles-net4.8 | [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework)（Windows 10 之前的系统） |
