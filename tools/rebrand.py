@@ -131,11 +131,27 @@ RENAMES = [
 	('wiki/Build-Notepad4.md', 'wiki/Build-Notepad6.md'),
 ]
 
+# renamed sources whose fork-side target is authoritative: when an upstream
+# merge restores the old-name file (modify/delete conflict), drop it instead
+# of overwriting the fork version — the baked content comes from the zh-Hans
+# mirror below, which upstream keeps in sync with its English .rc
+DROP_RESTORED = {
+	'src/Notepad4.rc',
+}
+
 # directories and files removed by the fork
 DELETE_FILES = [
 	'appveyor.yml',
 	'.gitmodules',
 ]
+
+# zh-Hans translation mirrors kept in the repository as bake sources.
+# Only these two files survive under locale/ (no DLL build projects, no
+# other languages); they are never shipped in the release zip.
+KEEP_LOCALE_FILES = {
+	'locale/zh-Hans/Notepad6.rc',
+	'locale/zh-Hans/matepath.rc',
+}
 
 TEXT_EXT_SKIP = {
 	'.bmp', '.cur', '.ico', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.exe', '.zip', '.7z',
@@ -198,13 +214,22 @@ def rewrite_file(path):
 
 
 def bake_chinese_resources():
-	"""Overwrite the main .rc files with the zh-Hans mirrors (path-fixed)."""
+	"""Overwrite the main .rc files with the zh-Hans mirrors (path-fixed).
+
+	If the mirror is missing (an upstream merge consumed it via git rename
+	detection and left the content in the target .rc), apply the bake rules
+	to the target itself — all bake rules are idempotent.
+	"""
 	for target, (source, rules) in BAKE_TARGETS.items():
 		src_path = os.path.join(REPO_DIR, *source.split('/'))
 		dst_path = os.path.join(REPO_DIR, *target.split('/'))
-		if not os.path.exists(src_path):
+		if os.path.exists(src_path):
+			path = src_path
+		elif os.path.exists(dst_path):
+			path = dst_path
+		else:
 			continue
-		text, encoding = read_text(src_path)
+		text, encoding = read_text(path)
 		if text is None:
 			print('bake skipped (unknown encoding):', source)
 			continue
@@ -215,7 +240,8 @@ def bake_chinese_resources():
 		if had_crlf:
 			text = text.replace('\n', '\r\n')
 		write_text(dst_path, text, encoding)
-		print('bake:', source, '->', target)
+		print('bake:', os.path.relpath(path, REPO_DIR).replace('\\', '/'),
+		      '->', target)
 
 
 def main():
@@ -224,8 +250,20 @@ def main():
 		src = os.path.join(REPO_DIR, *old.split('/'))
 		dst = os.path.join(REPO_DIR, *new.split('/'))
 		if os.path.exists(src):
-			os.replace(src, dst)
-			print('rename:', old, '->', new)
+			if os.path.exists(dst):
+				if old in DROP_RESTORED:
+					# upstream merge restored the old-name file; the fork's
+					# baked target (zh-Hans content) is authoritative
+					os.remove(src)
+					print('drop restored upstream copy:', old, '(fork keeps', new + ')')
+				else:
+					# both exist after a merge: upstream content wins, the
+					# walk below re-applies all rename rules to it
+					os.replace(src, dst)
+					print('rename (overwrite):', old, '->', new)
+			else:
+				os.replace(src, dst)
+				print('rename:', old, '->', new)
 
 	changed = 0
 	for root, dirs, files in os.walk(REPO_DIR):
@@ -246,12 +284,21 @@ def main():
 	# (runs after the walk so the sources are already rebranded)
 	bake_chinese_resources()
 
-	# drop the locale mechanism entirely (Chinese lives in the binaries now)
+	# keep only the zh-Hans mirror .rc files under locale/ (bake sources);
+	# drop the DLL build mechanism and every other language
 	locale_dir = os.path.join(REPO_DIR, 'locale')
 	if os.path.isdir(locale_dir):
-		import shutil
-		shutil.rmtree(locale_dir)
-		print('delete: locale/')
+		for root, dirs, files in os.walk(locale_dir, topdown=False):
+			for name in files:
+				path = os.path.join(root, name)
+				rel = os.path.relpath(path, REPO_DIR).replace('\\', '/')
+				if rel not in KEEP_LOCALE_FILES:
+					os.remove(path)
+					print('delete:', rel)
+			for name in dirs:
+				path = os.path.join(root, name)
+				if not os.listdir(path):
+					os.rmdir(path)
 
 	# files removed by the fork
 	for name in DELETE_FILES:
