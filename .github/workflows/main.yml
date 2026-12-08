@@ -34,3 +34,49 @@ jobs:
       with:
           name: Notepad6_MSVC${{ matrix.system.version }}_HD_zh-Hans_${{ matrix.platform }}
           path: 'build\Notepad6_HD_zh-Hans_${{ matrix.platform }}_*.zip'
+
+  # 编译成功后自动发布到 Releases：
+  # 触发条件为 push 到 main（含同步工作流触发的 workflow_dispatch），Pull Request 不发布
+  release:
+    needs: [msvc]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: 下载全部编译产物
+      uses: actions/download-artifact@v7
+      with:
+        path: artifacts
+        merge-multiple: true
+
+    - name: 从产物文件名提取版本号
+      id: ver
+      run: |
+        f=$(ls artifacts/*.zip | head -1)
+        ver=$(basename "$f" .zip)     # 例如 Notepad6_HD_zh-Hans_MSVC_x64_v26.12r6491
+        ver=${ver##*_v}               # -> 26.12r6491
+        echo "tag=v${ver}" >> "$GITHUB_OUTPUT"
+        echo "版本标签: v${ver}"
+
+    - name: 发布 Release（已存在则更新附件）
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        tag="${{ steps.ver.outputs.tag }}"
+        # 顺便删掉早前误构建出的同名过期压缩包，避免噪音附件
+        find artifacts -name "*.zip" ! -name "Notepad6_HD_zh-Hans_*" -delete
+        if gh release view "$tag" >/dev/null 2>&1; then
+          gh release upload "$tag" artifacts/*.zip --clobber
+          echo "已更新 Release $tag 的附件"
+        else
+          gh release create "$tag" artifacts/*.zip \
+            --title "Notepad6 $tag" \
+            --notes "自动构建：Notepad6 HD 简体中文版（MSVC，x64 / ARM64 / AVX2 / AVX512），继承上游 zufuliu/notepad4 版本号。"
+          echo "已创建 Release $tag"
+        fi
