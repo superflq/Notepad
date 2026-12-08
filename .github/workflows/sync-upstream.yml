@@ -1,0 +1,99 @@
+name: Sync Upstream
+
+# 定时检查上游 zufuliu/notepad4 的更新：
+# 合并上游代码 -> 冲突解决 -> 重新应用改名/裁剪（tools/rebrand.py）-> 推送触发 CI 编译
+on:
+  schedule:
+    - cron: '0 22 * * *'  # 每日 UTC 22:00（北京时间次日 06:00）
+  workflow_dispatch:      # 支持手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        # 如需推送后自动触发 CI，请新建 PAT（需 repo 权限）并配置为仓库Secret SYNC_TOKEN；
+        # 未配置时使用 GITHUB_TOKEN，推送不会自动触发 CI（可手动运行 CI 工作流）。
+        token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+
+    - name: 配置 Git
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+    - name: 获取上游更新
+      run: |
+        git remote add upstream https://github.com/zufuliu/notepad4.git
+        git fetch upstream main
+
+    - name: 检查上游是否有新提交
+      id: check
+      run: |
+        if git merge-base --is-ancestor upstream/main HEAD; then
+          echo "上游没有新提交，无需同步"
+          echo "has_updates=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "上游有新提交，开始同步"
+          echo "has_updates=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: 合并上游并解决冲突
+      if: steps.check.outputs.has_updates == 'true'
+      run: |
+        # 合并失败（冲突）时继续，由下一步统一处理
+        git merge upstream/main --no-edit || true
+
+        # 冲突处理策略：
+        #  - fork 专属定制文件：保留本仓库版本（--ours）
+        #  - 其余文件（上游源代码等）：采用上游版本（--theirs），
+        #    之后由 rebrand.py 重新应用全部改名/裁剪规则
+        KEEP_OURS=(
+          "build/make_zip.bat"
+          "build/BuildAll.py"
+          "locale/Locale.sln"
+          "locale/build.bat"
+          ".github/workflows/main.yml"
+          "readme.md"
+        )
+        for f in $(git diff --name-only --diff-filter=U); do
+          keep_ours=0
+          for p in "${KEEP_OURS[@]}"; do
+            if [[ "$f" == "$p" || "$f" == doc/* || "$f" == wiki/* ]]; then
+              keep_ours=1
+              break
+            fi
+          done
+          if [[ $keep_ours == 1 ]]; then
+            git checkout --ours -- "$f" || true
+          else
+            git checkout --theirs -- "$f" || true
+          fi
+        done
+
+    - name: 重新应用 Notepad6 改名与裁剪规则
+      if: steps.check.outputs.has_updates == 'true'
+      run: |
+        python3 tools/rebrand.py
+        git add -A
+
+    - name: 提交并推送
+      if: steps.check.outputs.has_updates == 'true'
+      run: |
+        if git diff --cached --quiet; then
+          echo "没有需要提交的变更"
+          exit 0
+        fi
+        git commit -m "同步上游 zufuliu/notepad4 并重新应用 Notepad6 定制"
+        git push
+
+    - name: 触发 CI 编译
+      if: steps.check.outputs.has_updates == 'true'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh workflow run "CI" --ref main || echo "触发 CI 失败（如使用 GITHUB_TOKEN 推送，CI 不会自动运行）"
