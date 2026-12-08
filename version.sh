@@ -23,7 +23,7 @@ svnrev=990
 svnhash="b27830c304eff6b778094307cfad005b6ac5f2f2"
 
 versionfile="./src/VersionRev.h"
-manifestfile="./res/Notepad4.exe.manifest"
+manifestfile="./res/Notepad.exe.manifest"
 
 # If we are not inside a git repo use hardcoded values
 if ! git rev-parse --git-dir > /dev/null 2>&1; then

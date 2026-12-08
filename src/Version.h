@@ -1,6 +1,6 @@
 /******************************************************************************
 *
-* Notepad4
+* Notepad6
 *
 * Version.h
 *
@@ -18,8 +18,8 @@
 #define DO_STRINGIFY(x)		TEXT(#x)
 #define STRINGIFY(x)		DO_STRINGIFY(x)
 
-#define MY_APPNAME					L"Notepad4"
-#define MY_APPNAME_DESCRIPTION		L"Notepad4 Text Editor"
+#define MY_APPNAME					L"Notepad6"
+#define MY_APPNAME_DESCRIPTION		L"Notepad6 Text Editor"
 #define VERSION_FILEVERSION_NUM		VERSION_MINOR,VERSION_BUILD_NUM,0,VERSION_REV
 #define VERSION_FILEVERSION			STRINGIFY(VERSION_MINOR) "." \
 									STRINGIFY(VERSION_BUILD) "." STRINGIFY(VERSION_REV)
@@ -28,14 +28,14 @@
 #define VERSION_WEBPAGE_DISPLAY		L"flo's freeware - https://www.flos-freeware.ch"
 #define VERSION_EMAIL_DISPLAY		L"florian.balmer@gmail.com"
 #define VERSION_MODPAGE_DISPLAY		L"https://xhmikosr.github.io/notepad2-mod/"
-#define VERSION_NEWPAGE_DISPLAY		L"https://github.com/zufuliu/notepad4"
+#define VERSION_NEWPAGE_DISPLAY		L"https://github.com/superflq/Notepad6"
 #define VERSION_SCIPAGE_DISPLAY		L"https://www.scintilla.org/"
 
-#define HELP_LINK_LATEST_RELEASE	L"https://github.com/zufuliu/notepad4/releases"
-#define HELP_LINK_LATEST_BUILD		L"https://github.com/zufuliu/notepad4/actions"
-#define HELP_LINK_REPORT_ISSUE		L"https://github.com/zufuliu/notepad4/issues"
-#define HELP_LINK_FEATURE_REQUEST	L"https://github.com/zufuliu/notepad4/issues"
-#define HELP_LINK_ONLINE_WIKI		L"https://github.com/zufuliu/notepad4/wiki"
+#define HELP_LINK_LATEST_RELEASE	L"https://github.com/superflq/Notepad6/releases"
+#define HELP_LINK_LATEST_BUILD		L"https://github.com/superflq/Notepad6/actions"
+#define HELP_LINK_REPORT_ISSUE		L"https://github.com/superflq/Notepad6/issues"
+#define HELP_LINK_FEATURE_REQUEST	L"https://github.com/superflq/Notepad6/issues"
+#define HELP_LINK_ONLINE_WIKI		L"https://github.com/superflq/Notepad6/wiki"
 
 #define VERSION_BUILD_INFO_LIB		L",\nScintilla 5.6.9."
 #define VERSION_BUILD_INFO_FORMAT	L"Compiled on " __DATE__ L" with %s %d.%d.%d" VERSION_BUILD_INFO_LIB

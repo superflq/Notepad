@@ -158,8 +158,14 @@ def rewrite_file(path):
 	rules = list(PATH_RULES.get(rel, [])) + GLOBAL_RULES
 	if rel == 'tools/rebrand.py':
 		return False
+	# normalize line endings so rules can use plain '\n'
+	had_crlf = '\r\n' in text
+	if had_crlf:
+		text = text.replace('\r\n', '\n')
 	updated = apply_rules(text, rules)
 	if updated != text:
+		if had_crlf:
+			updated = updated.replace('\n', '\r\n')
 		write_text(path, updated, encoding)
 		return True
 	return False
@@ -217,6 +223,14 @@ def filter_locale_sln(path):
 
 
 def main():
+	# file renames first, so per-path rules always see the new names
+	for old, new in RENAMES:
+		src = os.path.join(REPO_DIR, *old.split('/'))
+		dst = os.path.join(REPO_DIR, *new.split('/'))
+		if os.path.exists(src):
+			os.replace(src, dst)
+			print('rename:', old, '->', new)
+
 	changed = 0
 	for root, dirs, files in os.walk(REPO_DIR):
 		dirs[:] = [d for d in dirs if d not in ('.git', 'scintilla', 'bin', 'obj', 'temp_zip_dir')]
@@ -237,14 +251,6 @@ def main():
 	if os.path.exists(sln):
 		filter_locale_sln(sln)
 		print('rewrite:', 'locale/Locale.sln (zh-Hans only)')
-
-	# file renames
-	for old, new in RENAMES:
-		src = os.path.join(REPO_DIR, *old.split('/'))
-		dst = os.path.join(REPO_DIR, *new.split('/'))
-		if os.path.exists(src):
-			os.replace(src, dst)
-			print('rename:', old, '->', new)
 
 	# drop all locales except zh-Hans
 	locale_dir = os.path.join(REPO_DIR, 'locale')

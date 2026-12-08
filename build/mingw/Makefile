@@ -1,4 +1,4 @@
-# Main Makefile for notepad4 project
+# Main Makefile for notepad6 project
 # TODO: remove dependencies on rm, mkdir and which (with del, rmdir, mkdir and where commands).
 
 .PHONY: all
@@ -152,7 +152,7 @@ endif
 export BINFOLDER := ../bin/$(if $(CLANG),Clang,)$(CONFIG)_$(ARCH)
 OBJDIR = $(BINFOLDER)/obj
 
-all: matepath scintilla notepad4
+all: matepath scintilla notepad6
 
 matepath:
 	@mkdir -p $(OBJDIR)/matepath
@@ -162,12 +162,12 @@ scintilla:
 	@mkdir -p $(OBJDIR)/scintilla
 	$(MAKE) -f scintilla.mk
 
-notepad4: scintilla
-	@mkdir -p $(OBJDIR)/notepad4
-	$(MAKE) -f notepad4.mk
+notepad6: scintilla
+	@mkdir -p $(OBJDIR)/notepad6
+	$(MAKE) -f notepad6.mk
 
 clean:
 	$(MAKE) -f matepath.mk clean
 	$(MAKE) -f scintilla.mk clean
-	$(MAKE) -f notepad4.mk clean
+	$(MAKE) -f notepad6.mk clean
 	@$(RM) -rf $(OBJDIR)

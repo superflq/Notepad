@@ -9,7 +9,7 @@ import subprocess
 
 app = os.path.basename(__file__)
 localeDir = os.getcwd()
-notepad4_src = os.path.abspath('../src/Notepad4.rc')
+notepad6_src = os.path.abspath('../src/Notepad6.rc')
 matepath_src = os.path.abspath('../matepath/src/matepath.rc')
 
 def get_available_locales():
@@ -67,35 +67,35 @@ def make_new_localization(language):
 		os.makedirs(target)
 
 	matepath_dest = os.path.join(target, 'matepath.rc')
-	notepad4_dest = os.path.join(target, 'Notepad4.rc')
+	notepad6_dest = os.path.join(target, 'Notepad6.rc')
 	shutil.copyfile(matepath_src, matepath_dest)
-	shutil.copyfile(notepad4_src, notepad4_dest)
+	shutil.copyfile(notepad6_src, notepad6_dest)
 
 	update_resource_include_path(matepath_dest, True)
-	update_resource_include_path(notepad4_dest, False)
+	update_resource_include_path(notepad6_dest, False)
 
 	src_lang = 'zh-Hans'
 	src_folder = os.path.join(localeDir, src_lang)
 	matepath_vcxproj_src = os.path.join(src_folder, f'matepath({src_lang}).vcxproj')
-	notepad4_vcxproj_src = os.path.join(src_folder, f'Notepad4({src_lang}).vcxproj')
+	notepad6_vcxproj_src = os.path.join(src_folder, f'Notepad6({src_lang}).vcxproj')
 	matepath_vcxproj = os.path.join(target, f'matepath({language}).vcxproj')
-	notepad4_vcxproj = os.path.join(target, f'Notepad4({language}).vcxproj')
+	notepad6_vcxproj = os.path.join(target, f'Notepad6({language}).vcxproj')
 
 	shutil.copyfile(matepath_vcxproj_src, matepath_vcxproj)
 	shutil.copyfile(matepath_vcxproj_src + '.filters', matepath_vcxproj + '.filters')
-	shutil.copyfile(notepad4_vcxproj_src, notepad4_vcxproj)
-	shutil.copyfile(notepad4_vcxproj_src + '.filters', notepad4_vcxproj + '.filters')
+	shutil.copyfile(notepad6_vcxproj_src, notepad6_vcxproj)
+	shutil.copyfile(notepad6_vcxproj_src + '.filters', notepad6_vcxproj + '.filters')
 
 	patch_vc_project_file(matepath_vcxproj, src_lang, language)
-	patch_vc_project_file(notepad4_vcxproj, src_lang, language)
+	patch_vc_project_file(notepad6_vcxproj, src_lang, language)
 
 	matepath_dest = os.path.basename(matepath_dest)
-	notepad4_dest = os.path.basename(notepad4_dest)
+	notepad6_dest = os.path.basename(notepad6_dest)
 	matepath_vcxproj = os.path.basename(matepath_vcxproj)
-	notepad4_vcxproj = os.path.basename(notepad4_vcxproj)
+	notepad6_vcxproj = os.path.basename(notepad6_vcxproj)
 	print(f"""{app}: resources and projects added for {language}.
-    Please manually update language tags in {matepath_dest} and {notepad4_dest},
-    and open Locale.sln with Visual Studio to add project {matepath_vcxproj} and {notepad4_vcxproj}.""")
+    Please manually update language tags in {matepath_dest} and {notepad6_dest},
+    and open Locale.sln with Visual Studio to add project {matepath_vcxproj} and {notepad6_vcxproj}.""")
 
 
 def restore_resource_include_path(path, matepath):
@@ -125,14 +125,14 @@ def copy_back_localized_resources(language):
 	else:
 		os.makedirs(backupDir)
 		shutil.copyfile(matepath_src, os.path.join(backupDir, 'matepath.rc'))
-		shutil.copyfile(notepad4_src, os.path.join(backupDir, 'Notepad4.rc'))
+		shutil.copyfile(notepad6_src, os.path.join(backupDir, 'Notepad6.rc'))
 
 	folder = os.path.join(localeDir, language)
 	shutil.copyfile(os.path.join(folder, 'matepath.rc'), matepath_src)
-	shutil.copyfile(os.path.join(folder, 'Notepad4.rc'), notepad4_src)
+	shutil.copyfile(os.path.join(folder, 'Notepad6.rc'), notepad6_src)
 
 	restore_resource_include_path(matepath_src, True)
-	restore_resource_include_path(notepad4_src, False)
+	restore_resource_include_path(notepad6_src, False)
 
 	print(f"""{app}: resources for building standalone localized program for {language} are ready.
     you can copy English resources back by run: {app} back en""")
@@ -472,7 +472,7 @@ class StringExtractor:
 		self.is_cjk = language in ('ja', 'ko', 'zh')
 		self.is_latin = language not in ('ja', 'ko', 'zh', 'ru')
 		self.ignore_ok = language not in ('ko', 'zh')
-		self.single_word = set("""Notepad4 matepath Zufu Liu Florian Balmer XhmikosR Scintilla
+		self.single_word = set("""Notepad6 matepath Zufu Liu Florian Balmer XhmikosR Scintilla
 Apache
 Base64 Big5 Big5-HKSCS Bing Boost
 ClearType
@@ -498,7 +498,7 @@ Windows
 			('EBCDIC', 'Greek'), ('EBCDIC', 'Intl'),
 			('Property', 'List'),
 			('US-Canada', 'Euro'),
-			('Notepad4', 'ini'), ('matepath', 'ini'),
+			('Notepad6', 'ini'), ('matepath', 'ini'),
 			('Visual', 'Basic'), ('Visual', 'Studio'),
 		])
 		self.dual_start = set(item[0] for item in self.dual_word)
@@ -640,12 +640,12 @@ def extract_resource_string(language, reversion):
 	extractor = StringExtractor()
 	if language == 'en':
 		extractor.extract(matepath_src, reversion)
-		extractor.extract(notepad4_src, reversion)
+		extractor.extract(notepad6_src, reversion)
 	else:
 		folder = os.path.join(localeDir, language)
 		path = os.path.join(folder, 'matepath.rc')
 		extractor.extract(path, reversion)
-		path = os.path.join(folder, 'Notepad4.rc')
+		path = os.path.join(folder, 'Notepad6.rc')
 		extractor.extract(path, reversion)
 
 def find_untranslated_string(language):
@@ -655,9 +655,9 @@ def find_untranslated_string(language):
 	matepath_dest = os.path.join(folder, 'matepath-string.json')
 	path = matepath_src.replace('.rc', '-string.json')
 	extractor.find_untranslated_string(path, matepath_dest)
-	path = notepad4_src.replace('.rc', '-string.json')
-	notepad4_dest = os.path.join(folder, 'Notepad4-string.json')
-	extractor.find_untranslated_string(path, notepad4_dest)
+	path = notepad6_src.replace('.rc', '-string.json')
+	notepad6_dest = os.path.join(folder, 'Notepad6-string.json')
+	extractor.find_untranslated_string(path, notepad6_dest)
 
 
 def show_help():

@@ -63,7 +63,7 @@ def update_all_copyright_year():
 		'../matepath/src/matepath.rc',
 		'../matepath/src/version.h',
 		'../scintilla/License.txt',
-		'../src/Notepad4.rc',
+		'../src/Notepad6.rc',
 		'../src/Version.h',
 		'../License.txt']:
 		update_copyright_year(path, year)

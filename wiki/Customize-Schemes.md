@@ -14,7 +14,7 @@ When "Auto-select by filename extension." is enabled, filename extension is matc
 3. Favorite schemes, in the order configured on this dialog
 4. Other general schemes, in alphabetical order (case insensitive)
 
-Because Notepad4 supports many schemes, some of them you may never use, it's better to select your own favorite schemes (maximum 31). You can click checkbox before each scheme to add or remove it from Favorite Schemes.
+Because Notepad6 supports many schemes, some of them you may never use, it's better to select your own favorite schemes (maximum 31). You can click checkbox before each scheme to add or remove it from Favorite Schemes.
 
 Drag & drop is supported on scheme tree, you can drag schemes into Favorite Schemes, or reorder existing favorite schemes by drag & drop.
 
@@ -25,11 +25,11 @@ Click menu "Schemes" -> "Customize Schemes..." or "Customize Schemes" toolbar bu
 
 ![Customize Schemes](screenshots/CustomizeSchemes.png)
 
-Drag & drop is supported on scheme tree, you can copy style settings to other styles by drag & drop. To use custom theme files, you can change following settings in [Notepad4.ini](https://github.com/zufuliu/notepad4/blob/main/doc/Notepad4.ini):
+Drag & drop is supported on scheme tree, you can copy style settings to other styles by drag & drop. To use custom theme files, you can change following settings in [Notepad.ini](https://github.com/superflq/Notepad6/blob/main/doc/Notepad.ini):
 ```ini
-[Notepad4]
-;Notepad4.ini=%LOCALAPPDATA%\Notepad4\Notepad4.ini
-;DarkTheme.ini=%LOCALAPPDATA%\Notepad4\Notepad4 DarkTheme.ini
+[Notepad6]
+;Notepad.ini=%LOCALAPPDATA%\Notepad6\Notepad.ini
+;DarkTheme.ini=%LOCALAPPDATA%\Notepad6\Notepad DarkTheme.ini
 ```
 
 ## Scheme Style Format
@@ -90,7 +90,7 @@ Following table shows global styles, individual styles are defined by correspond
 | Selected Text | `back` and `alpha` set background color and transparency for main selection; `fore` and `outline` set background color and transparency for additional selection in multiple selections. `eolfilled` is supported on this style. `size` (in percentage to average character width, default is 100, i.e. one character width) set the extra fill width for line EOL is selected state when `eolfilled` is disabled. |
 | Whitespace | Set size (in pixel), foreground and background colors for space (drawn as dot) and tab (drawn as right arrow). The foreground color is also used to draw line warp symbol. |
 | Current Line | `back` and `alpha` set current line background color and transparency when `View -> Highlight Line -> Background Color` is checked; `size`, `fore` and `outline` set outline frame size, color and transparency when `View -> Highlight Line -> Outline Frame` is checked. |
-| Caret | `fore` set foreground color for main caret. `back` set foreground color for additional caret in multiple selections. Caret styles are set via `View -> Caret Style`. Caret blink time can be configured by `CaretBlinkPeriod` property (in milliseconds) in `Settings` section in *Notepad4.ini*; when the value is negative, system default blink time will be used; when it's zero, caret will not blink; when the value is positive, caret will blink with this value as period. 💡Tips: you can set caret width in system settings, see Microsoft document at https://support.microsoft.com/en-us/help/27928/windows-10-make-windows-easier-to-see |
+| Caret | `fore` set foreground color for main caret. `back` set foreground color for additional caret in multiple selections. Caret styles are set via `View -> Caret Style`. Caret blink time can be configured by `CaretBlinkPeriod` property (in milliseconds) in `Settings` section in *Notepad.ini*; when the value is negative, system default blink time will be used; when it's zero, caret will not blink; when the value is positive, caret will blink with this value as period. 💡Tips: you can set caret width in system settings, see Microsoft document at https://support.microsoft.com/en-us/help/27928/windows-10-make-windows-easier-to-see |
 | Long Line Marker | `fore` set foreground when `Show edge line` is enabled on long line settings dialog. `back` set background color when `Change background color` is enabled. |
 | Extra Line Spacing | size in pixel, set extra ascent to `size - size/2`, extra descent to `size/2`. |
 | Code Folding | `fore` set line color for current block highlighting on fold margin, default is red. `back` set background color for fold margin, default is background color for text window. `size` set width adjustment (in pixel) for fold margin. |
@@ -105,5 +105,5 @@ Following table shows global styles, individual styles are defined by correspond
 ## How to Add New Scheme
 TBD.
 
-See changes on adding Nim script (issue [#371](https://github.com/zufuliu/notepad4/issues/371), [995eb3](https://github.com/zufuliu/notepad4/commit/995eb35b6c6cba02197eeb6ae16cf17be87149d7)).
+See changes on adding Nim script (issue [#371](https://github.com/superflq/Notepad6/issues/371), [995eb3](https://github.com/superflq/Notepad6/commit/995eb35b6c6cba02197eeb6ae16cf17be87149d7)).
 

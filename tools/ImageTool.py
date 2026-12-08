@@ -235,7 +235,7 @@ def make_all_matepath_toolbar_bitmap():
 	for size in all_bitmap_size:
 		make_matepath_toolbar_bitmap(size)
 
-def make_notepad4_toolbar_bitmap(size):
+def make_notepad6_toolbar_bitmap(size):
 	images = f'images/{size}x{size}'
 	concat_horizontal([
 		f'{images}/New.png',			# IDT_FILE_NEW
@@ -267,9 +267,9 @@ def make_notepad4_toolbar_bitmap(size):
 		f'{images}/NewWindow.png',		# IDT_FILE_NEWWINDOW
 	], f'Toolbar{size}.bmp')
 
-def make_all_notepad4_toolbar_bitmap():
+def make_all_notepad6_toolbar_bitmap():
 	for size in all_bitmap_size:
-		make_notepad4_toolbar_bitmap(size)
+		make_notepad6_toolbar_bitmap(size)
 
 def make_other_bitmap():
 	for size in all_bitmap_size:
@@ -286,18 +286,18 @@ def make_other_bitmap():
 		images = f'images/{size}x{size}'
 		concat_horizontal([f'{images}/Encoding.png', f'{images}/EncodingGray.png'], f'Encoding{size}.bmp', colorDepth)
 
-def make_notepad4_icon_and_cursor():
-	folder = 'images/icon/Notepad4'
+def make_notepad6_icon_and_cursor():
+	folder = 'images/icon/Notepad6'
 	Icon.makeIcon([
 		(f'{folder}/16.png', 32), (f'{folder}/20.png', 32), (f'{folder}/24.png', 32),
 		(f'{folder}/32.png', 32), (f'{folder}/40.png', 32), (f'{folder}/48.png', 32),
 		(f'{folder}/64.png', 32),
 		(f'{folder}/256.png', 'png'),
-	], 'Notepad4.ico')
+	], 'Notepad.ico')
 	Icon.makeIcon([
 		(f'{folder}/16.png', 32), (f'{folder}/24.png', 32),
 		(f'{folder}/32.png', 32), (f'{folder}/48.png', 32),
-	], 'Notepad4_min.ico')
+	], 'Notepad_min.ico')
 
 	folder = 'images/icon/Run'
 	Icon.makeIcon([
@@ -354,9 +354,9 @@ def make_matepath_icon_and_cursor():
 	Icon.makeCursor([(f'{folder}/32.png', 4, (15, 16))], 'Crosshair_min.cur')
 
 #make_all_matepath_toolbar_bitmap()
-#make_all_notepad4_toolbar_bitmap()
+#make_all_notepad6_toolbar_bitmap()
 #make_other_bitmap()
-#make_notepad4_icon_and_cursor()
+#make_notepad6_icon_and_cursor()
 #make_matepath_icon_and_cursor()
 
 #convert_image('images/16x16/Open.png', 'OpenFolder16.bmp', 4, QuantizeMethod.PngQuant)

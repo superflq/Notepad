@@ -1,7 +1,7 @@
 /******************************************************************************
 *
 *
-* Notepad4
+* Notepad6
 *
 * Edit.cpp
 *   Text File Editing Helper Stuff
@@ -36,7 +36,7 @@
 #include "VectorISA.h"
 #include "Helpers.h"
 #include "DarkMode.h"
-#include "Notepad4.h"
+#include "Notepad6.h"
 #include "Edit.h"
 #include "Styles.h"
 #include "Dialogs.h"
@@ -999,7 +999,7 @@ bool EditLoadFile(LPWSTR pszFile, EditFileIOStatus &status) noexcept {
 	//        is about fileSize*2, buffers we allocated below can be reused by system to served
 	//        as Scintilla's style buffer when calling SciCall_SetLexer() inside Style_SetLexer().
 	//     3. Extra memory when moving gaps on editing, it may require more than 2/3 physical memory.
-	// large file TODO: https://github.com/zufuliu/notepad4/issues/125
+	// large file TODO: https://github.com/superflq/Notepad6/issues/125
 	// [ ] [> 4 GiB] use SetFilePointerEx() and ReadFile()/WriteFile() to read/write file.
 	// [-] [> 1 GiB] fix encoding conversion with MultiByteToWideChar() and WideCharToMultiByte().
 	LONGLONG maxFileSize = INT64_C(4) << 30;

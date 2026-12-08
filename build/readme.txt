@@ -1,6 +1,6 @@
-Build Notepad4 and matepath
-	https://github.com/zufuliu/notepad4/wiki/Build-Notepad4
-	https://github.com/zufuliu/notepad4/wiki/Localization
+Build Notepad6 and matepath
+	https://github.com/superflq/Notepad6/wiki/Build-Notepad6
+	https://github.com/superflq/Notepad6/wiki/Localization
 
 echo | clang -dM -E -
 echo | clang-cl -Xclang -dM -E -
@@ -37,9 +37,9 @@ https://learn.microsoft.com/en-us/cpp/sanitizers/asan
 		copy clang_rt.asan_dynamic-x86_64.dll to exe folder
 
 https://github.com/google/sanitizers/wiki/AddressSanitizerFlags#run-time-flags
-SetEnvironmentVariable(UBSAN_OPTIONS, L"log_path=" WC_NOTEPAD4 L"-UBSan.log");
+SetEnvironmentVariable(UBSAN_OPTIONS, L"log_path=" WC_NOTEPAD6 L"-UBSan.log");
 SetEnvironmentVariable(UBSAN_OPTIONS, L"log_path=" WC_MATEPATH L"-UBSan.log");
-SetEnvironmentVariable(UBSAN_OPTIONS, L"log_path=" WC_NOTEPAD4 L"-UBSan.log,print_stacktrace=1");
+SetEnvironmentVariable(UBSAN_OPTIONS, L"log_path=" WC_NOTEPAD6 L"-UBSan.log,print_stacktrace=1");
 SetEnvironmentVariable(UBSAN_OPTIONS, L"log_path=" WC_MATEPATH L"-UBSan.log,print_stacktrace=1");
 
 /wd4201 /wd4204 /wd4221

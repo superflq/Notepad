@@ -6,8 +6,8 @@ The command switch `/` and `-` is same, i.e. `-g line[,column]` is same as `/g l
 * `/g line[,column[,type]]`: no tab expansion, treat each character (when `type` is zero or omitted) or byte (when `type` is one) as single column.
 * When `column` is negative: no tab expansion, treat each character as single column.
 
-## Configure Notepad4 as External Tool for Other Application
-The most useful command line switch for configuring Notepad4 as external tool for other application is `/g line[,column]`.
+## Configure Notepad6 as External Tool for Other Application
+The most useful command line switch for configuring Notepad6 as external tool for other application is `/g line[,column]`.
 
 ### Visual Studio
 The argument is `/g $(CurLine),$(CurCol) $(ItemPath)`.

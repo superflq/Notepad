@@ -74,7 +74,7 @@ def remove_use_xp_file_dialog(doc):
 	return re.sub(r'.+_USE_XP_FILE_DIALOG.*[\n]', '', doc)
 
 def update_all_resource_file(func):
-	func('../src/Notepad4.rc')
+	func('../src/Notepad6.rc')
 	func('../matepath/src/matepath.rc')
 	for path in glob.glob('../locale/*/*.rc'):
 		func(path)

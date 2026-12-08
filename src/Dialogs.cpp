@@ -1,10 +1,10 @@
 /******************************************************************************
 *
 *
-* Notepad4
+* Notepad6
 *
 * Dialogs.cpp
-*   Notepad4 dialog boxes implementation
+*   Notepad6 dialog boxes implementation
 *
 * See Readme.txt for more information about this source code.
 * Please send me your comments to this work.
@@ -30,7 +30,7 @@
 #include "SciCall.h"
 #include "Helpers.h"
 #include "DarkMode.h"
-#include "Notepad4.h"
+#include "Notepad6.h"
 #include "Edit.h"
 #include "Styles.h"
 #include "Dlapi.h"
@@ -427,7 +427,7 @@ static INT_PTR CALLBACK RunDlgProc(HWND hwnd, UINT umsg, WPARAM wParam, LPARAM l
 					lstrcpy(arg2, wchDirectory);
 				}
 
-				if (StrCaseEqual(arg1, L"Notepad4") || StrCaseEqual(arg1, L"Notepad4.exe")) {
+				if (StrCaseEqual(arg1, L"Notepad6") || StrCaseEqual(arg1, L"Notepad6.exe")) {
 					GetModuleFileName(nullptr, arg1, COUNTOF(arg1));
 					bQuickExit = true;
 				}
@@ -2482,21 +2482,21 @@ INT_PTR InfoBox(UINT uType, LPCWSTR lpstrSetting, UINT uidMessage, ...) noexcept
 }
 
 /*
-HKEY_CLASSES_ROOT\*\shell\Notepad4
-	(Default)				REG_SZ		Edit with Notepad4
-	icon					REG_SZ		Notepad4.exe
+HKEY_CLASSES_ROOT\*\shell\Notepad6
+	(Default)				REG_SZ		Edit with Notepad6
+	icon					REG_SZ		Notepad.exe
 	command
-		(Default)			REG_SZ		"Notepad4.exe" "%1"
+		(Default)			REG_SZ		"Notepad.exe" "%1"
 
-HKEY_CLASSES_ROOT\Applications\Notepad4.exe
-	AppUserModelID			REG_SZ		Notepad4 Text Editor
-	FriendlyAppName			REG_SZ		Notepad4 Text Editor
+HKEY_CLASSES_ROOT\Applications\Notepad.exe
+	AppUserModelID			REG_SZ		Notepad6 Text Editor
+	FriendlyAppName			REG_SZ		Notepad6 Text Editor
 	shell\open\command
-		(Default)			REG_SZ		"Notepad4.exe" "%1"
+		(Default)			REG_SZ		"Notepad.exe" "%1"
 
 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\notepad.exe
-	(Default)				REG_SZ			Notepad4.exe
-	Debugger								REG_SZ		"Notepad4.exe" /z
+	(Default)				REG_SZ			Notepad.exe
+	Debugger								REG_SZ		"Notepad.exe" /z
 	UseFilter								REG_DWORD	0
 */
 extern bool fIsElevated;
@@ -2581,7 +2581,7 @@ void UpdateSystemIntegrationStatus(DWORD mask, const SystemIntegrationInfo &info
 	wsprintf(command, L"\"%s\" \"%%1\"", tchModule);
 
 	// context menu
-	// delete the old one: HKEY_CLASSES_ROOT\*\shell\Notepad4.exe
+	// delete the old one: HKEY_CLASSES_ROOT\*\shell\Notepad.exe
 	//RegDeleteTree(HKEY_CLASSES_ROOT, NP2RegSubKey_ContextMenu L".exe");
 	if (mask & SystemIntegration_ContextMenu) {
 		HKEY hSubKey;

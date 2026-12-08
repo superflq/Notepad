@@ -1,7 +1,7 @@
 /******************************************************************************
 *
 *
-* Notepad4
+* Notepad6
 *
 * Dlapi.h
 *   Definitions for Directory Listing APIs

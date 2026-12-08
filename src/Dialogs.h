@@ -1,10 +1,10 @@
 /******************************************************************************
 *
 *
-* Notepad4
+* Notepad6
 *
 * Dialogs.h
-*   Definitions for Notepad4 dialog boxes
+*   Definitions for Notepad6 dialog boxes
 *
 * See Readme.txt for more information about this source code.
 * Please send me your comments to this work.

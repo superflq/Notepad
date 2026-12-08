@@ -1,11 +1,11 @@
-Most screenshots are made by Notepad4 [v4.19.01r1786](https://github.com/zufuliu/notepad4/releases) (named Notepad2 prior [v24.07r5332](https://github.com/zufuliu/notepad4/releases/tag/v24.07r5332)) with [DejaVu Sans Mono](https://dejavu-fonts.github.io/) in Direct2D mode, have three differences compared to screenshots with previous versions:
+Most screenshots are made by Notepad6 [v4.19.01r1786](https://github.com/superflq/Notepad6/releases) (named Notepad2 prior [v24.07r5332](https://github.com/superflq/Notepad6/releases/tag/v24.07r5332)) with [DejaVu Sans Mono](https://dejavu-fonts.github.io/) in Direct2D mode, have three differences compared to screenshots with previous versions:
 * The "Toggle Folds" toolbar button is changed to a drop-down button, with menu items from *View* -> *Toggle Folds*.
-* Zoom level is displayed at right bottom corner (clickable, see [issue #69](https://github.com/zufuliu/notepad4/issues/69)).
+* Zoom level is displayed at right bottom corner (clickable, see [issue #69](https://github.com/superflq/Notepad6/issues/69)).
 * Folding marker is changed to filled, folder line is changed to use light blue color (configurable).
-* Since [v4.23.01](https://github.com/zufuliu/notepad4/releases), new toolbar image is used.
-* Since [v4.20.04](https://github.com/zufuliu/notepad4/releases), matching brace and matching brace errors changed to indicators; color for highlighting current code block is customizable.
-* Since [v4.19.04](https://github.com/zufuliu/notepad4/releases), horizontal folding line is default hidden, instead boxed ellipsis is shown at right of folded text. Since [v4.20.04](https://github.com/zufuliu/notepad4/releases) horizontal folding line is no longer shown, and boxed ellipsis is always shown, see [issue #174](https://github.com/zufuliu/notepad4/issues/174).
-* Since [v4.19.06](https://github.com/zufuliu/notepad4/releases), long line marker is default hidden.
+* Since [v4.23.01](https://github.com/superflq/Notepad6/releases), new toolbar image is used.
+* Since [v4.20.04](https://github.com/superflq/Notepad6/releases), matching brace and matching brace errors changed to indicators; color for highlighting current code block is customizable.
+* Since [v4.19.04](https://github.com/superflq/Notepad6/releases), horizontal folding line is default hidden, instead boxed ellipsis is shown at right of folded text. Since [v4.20.04](https://github.com/superflq/Notepad6/releases) horizontal folding line is no longer shown, and boxed ellipsis is always shown, see [issue #174](https://github.com/superflq/Notepad6/issues/174).
+* Since [v4.19.06](https://github.com/superflq/Notepad6/releases), long line marker is default hidden.
 
 ## Table of Contents
 1. [C/C++](#cc)
