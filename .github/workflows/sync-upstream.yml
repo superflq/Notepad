@@ -8,7 +8,8 @@ on:
   workflow_dispatch:      # 支持手动触发
 
 permissions:
-  contents: write
+  contents: write   # 推送合并结果与提交版本计数器
+  actions: write    # 用 gh workflow run 触发 CI 编译
 
 jobs:
   sync:
