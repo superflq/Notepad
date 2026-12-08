@@ -19,8 +19,7 @@ jobs:
         system:
         - { runner: windows-2025-vs2026, version: '2026' }
         - { runner: windows-2022, version: '2022' }
-        # HD 版本不包含 Win32 (32 位) 平台
-        platform: [x64, ARM64, AVX2, AVX512]
+        platform: [Win32, x64, ARM64, AVX2, AVX512]
     name: MSVC ${{ matrix.system.version }} (${{ matrix.platform }})
     runs-on: ${{ matrix.system.runner }}
     steps:
@@ -29,17 +28,29 @@ jobs:
     - name: 注入版本信息（上游 commit hash + 本仓库自增版本号）
       shell: bash
       run: |
-        # 本仓库细版本号（rXXXX）不再跟随上游，改用根目录 FORK_VERSION 计数器：
-        # 每次 Release 发布 +1，且跳过所有含数字 4 的版本号
-        rev=$(cat FORK_VERSION)
-        while [[ "$rev" == *4* ]]; do rev=$((rev+1)); done
-        padded=$(printf "%04d" "$rev")
-        echo "本仓库构建版本号: r${padded}"
+        # 版本格式 v<上游>.<本仓库>，如 v26.12.0005：
+        #  - 26.12 来自上游（src/VersionRev.h 的 VERSION_MINOR/VERSION_BUILD）
+        #  - 细版本号用根目录 FORK_VERSION 计数器，每次 Release 发布 +1，跳过含 4 的数字
+        #  - 计数器文件格式 "<上游版本> <计数>"，上游版本变化时自动从 1 重新累加
+        upver="$(sed -n 's/^#define VERSION_MINOR \([0-9]\+\)$/\1/p' src/VersionRev.h).$(sed -n 's/^#define VERSION_BUILD \([0-9]\+\)$/\1/p' src/VersionRev.h)"
+        stored_up=$(cut -d' ' -f1 FORK_VERSION)
+        n=$(cut -s -d' ' -f2 FORK_VERSION)
+        if [ -z "$n" ] || [ "$upver" != "$stored_up" ]; then
+          echo "上游版本变化: ${stored_up:-未知} -> ${upver}，计数器从 1 重新开始"
+          n=1
+        fi
+        while [[ "$n" == *4* ]]; do n=$((n+1)); done
+        padded=$(printf "%04d" "$n")
+        echo "本仓库构建版本号: v${upver}.${padded}"
         hash="${GITHUB_SHA:0:8}"
         for f in ./src/VersionRev.h ./matepath/src/VersionRev.h; do
           sed -i "s/^\(.\+\)[0-9a-f]\{8\}\(.\+\)$/\1${hash}\2/gm" "$f"
-          sed -i "s/^\(#define VERSION_REV \)[0-9]\+/\1${padded}/" "$f"
-          sed -i "s/TEXT(\"r[0-9]\+ /TEXT(\"r${padded} /" "$f"
+          sed -i "s/^\(#define VERSION_REV \)[0-9]\+/\1${n}/" "$f"
+          # 兼容上游合并进来的旧格式 VersionRev.h（缺少 VERSION_REV_TEXT 定义时补一行）
+          grep -q "define VERSION_REV_TEXT" "$f" || sed -i "/#define VERSION_REV /a\\#define VERSION_REV_TEXT ${padded}" "$f"
+          sed -i "s/^\(#define VERSION_REV_TEXT \)[0-9]\+/\1${padded}/" "$f"
+          # VERSION_REV_FULL: r6491 (...) / .6491 (...) -> .0005 (...)
+          sed -i "s/TEXT(\"[r.]\{0,1\}[0-9]\+ /TEXT(\".${padded} /" "$f"
         done
         sed -i -E "s/([0-9]{2}\.[0-9]{2}\.0\.)[0-9]+/\1${padded}/g" ./res/Notepad.exe.manifest ./matepath/res/matepath.exe.manifest 2>/dev/null || true
 
@@ -52,7 +63,7 @@ jobs:
     - uses: actions/upload-artifact@v7
       with:
           name: Notepad6_MSVC${{ matrix.system.version }}_zh-Hans_${{ matrix.platform }}
-          path: 'build\Notepad6_zh-Hans_${{ matrix.platform }}_*.zip'
+          path: 'build\Notepad6_zh-Hans_*.zip'
 
   # FindInFiles 是上游的独立仓库（ripgrep 图形前端），单独编译 net4.8 版并随 Release 发布
   findinfiles:
@@ -113,9 +124,10 @@ jobs:
       id: ver
       run: |
         # 只取 Notepad6 主程序包提取版本号（目录里还有 FindInFiles-net4.8.zip）
+        # 文件名例如 Notepad6_zh-Hans_x64_v26.12.0005.zip -> tag v26.12.0005
         f=$(ls artifacts/Notepad6_zh-Hans_*.zip | head -1)
-        ver=$(basename "$f" .zip)     # 例如 Notepad6_zh-Hans_x64_v26.12r0001
-        ver=${ver##*_v}               # -> 26.12r0001
+        ver=$(basename "$f" .zip)
+        ver=${ver##*_v}               # -> 26.12.0005
         echo "tag=v${ver}" >> "$GITHUB_OUTPUT"
         echo "版本标签: v${ver}"
 
@@ -130,7 +142,7 @@ jobs:
         else
           gh release create "$tag" artifacts/*.zip \
             --title "Notepad6 $tag" \
-            --notes "自动构建：Notepad6 简体中文版（MSVC，x64 / ARM64 / AVX2 / AVX512）+ FindInFiles-net4.8。细版本号为本仓库自增编号，自动跳过含 4 的数字。"
+            --notes "自动构建：Notepad6 简体中文版（Win32/x86、x64、ARM64、AVX2、AVX512）+ FindInFiles-net4.8。版本号 v<上游>.<本仓库>：前两段跟随上游（如 26.12），细版本号为本仓库自增编号（跳过含 4 的数字），上游版本变化时从 0001 重新开始。"
           echo "已创建 Release $tag"
         fi
 
@@ -138,14 +150,19 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        # 先同步到远端最新，避免与其他并发发布作业冲突
+        # 计数器文件格式 "<上游版本> <计数>"，本次发布版本取自 tag（如 v26.12.0005）
         git fetch origin main
         git reset --hard origin/main
-        n=$(cat FORK_VERSION)
+        tag="${{ steps.ver.outputs.tag }}"
+        tag_ver="${tag#v}"          # -> 26.12.0005
+        tag_upver=${tag_ver%.*}     # -> 26.12
+        upver=$(cat FORK_VERSION | cut -d' ' -f1)
+        if [ "$tag_upver" != "$upver" ]; then upver="$tag_upver"; fi
+        n=$(cut -s -d' ' -f2 FORK_VERSION); n=${n:-0}
         n=$((n+1))
         while [[ "$n" == *4* ]]; do n=$((n+1)); done
-        echo "$n" > FORK_VERSION
-        echo "下一次构建版本号: r$(printf '%04d' "$n")"
+        echo "$upver $n" > FORK_VERSION
+        echo "下一次构建版本号: v${upver}.$(printf '%04d' "$n")"
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git add FORK_VERSION
@@ -154,7 +171,7 @@ jobs:
         ok=0
         for i in 1 2 3; do
           if git push origin main; then ok=1; break; fi
-          git fetch origin main && git reset --hard origin/main && n=$((n+1)) && while [[ "$n" == *4* ]]; do n=$((n+1)); done && echo "$n" > FORK_VERSION && git add FORK_VERSION && git commit -m "构建版本计数器自增至 $n（跳过含 4 的数字）"
+          git fetch origin main && git reset --hard origin/main && n=$((n+1)) && while [[ "$n" == *4* ]]; do n=$((n+1)); done && echo "$upver $n" > FORK_VERSION && git add FORK_VERSION && git commit -m "构建版本计数器自增至 $n（跳过含 4 的数字）"
           sleep 10
         done
         [ "$ok" == "1" ] || echo "::warning::版本计数器推送失败，下次构建将沿用当前编号"

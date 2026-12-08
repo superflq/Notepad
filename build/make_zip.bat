@@ -105,7 +105,7 @@ IF /I "%ARCH%" == "Win32" GOTO ARCH_Win32
 IF /I "%ARCH%" == "ARM64" GOTO ARCH_ARM64
 
 :ARCH_Win32
-IF EXIST "%INPUTDIR_Win32%" CALL :SubZipFiles %INPUTDIR_Win32% Win32
+IF EXIST "%INPUTDIR_Win32%" CALL :SubZipFiles %INPUTDIR_Win32% x86
 IF /I "%ARCH%" == "Win32" GOTO END_ARCH
 
 :ARCH_x64
@@ -196,8 +196,11 @@ FOR /F "tokens=3,4" %%K IN (
   'FINDSTR /I /L /C:"define VERSION_BUILD" "..\src\VersionRev.h"') DO (SET "VerBuild=%%K")
 FOR /F "tokens=3,4" %%K IN (
   'FINDSTR /I /L /C:"define VERSION_REV " "..\src\VersionRev.h"') DO (SET "VerRev=%%K")
+rem 补零到 4 位（如 5 -> 0005），上游版本变化时计数器从 1 重新累加
+SET "VerRev=0000%VerRev%"
+SET "VerRev=%VerRev:~-4%"
 
-SET NP2_VER=v%VerMinor%.%VerBuild%r%VerRev%
+SET "NP2_VER=v%VerMinor%.%VerBuild%.%VerRev%"
 EXIT /B
 
 
