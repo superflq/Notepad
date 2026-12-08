@@ -1,6 +1,20 @@
 name: CI
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    # 仅文档/内部记录/工具脚本变更时无需编译发布；
+    # 混合提交（含源码或构建文件）仍正常触发
+    paths-ignore:
+      - '.workbuddy/**'
+      - 'doc/**'
+      - 'wiki/**'
+      - '**/*.md'
+      - '.github/**'
+      - 'tools/**'
+      - 'FORK_VERSION'
+  pull_request:
+  workflow_dispatch:
 
 # 同一时间只允许一个 CI 运行，新推送会取消旧运行，
 # 避免两次运行同时向同一 Release 上传同名资产造成损坏
