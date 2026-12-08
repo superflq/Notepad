@@ -25,7 +25,6 @@ SET "COMPILER=MSVC"
 SET "ARCH=all"
 SET NO_32BIT=0
 SET "CONFIG=Release"
-SET "WITH_LOCALE="
 SET "ZIP_SUFFIX="
 
 @rem Check for the first switch
@@ -57,14 +56,14 @@ IF /I "%~1" == "Debug"     SET "CONFIG=Debug"   & SHIFT & GOTO CheckFourthArg
 
 
 :CheckFourthArg
-@rem Check for the fourth switch
+@rem Check for the fourth switch (kept for compatibility, ignored)
 IF "%~1" == "" GOTO StartWork
-IF /I "%~1" == "Locale"   SET "WITH_LOCALE=1" & SHIFT & GOTO StartWork
+IF /I "%~1" == "Locale"   SHIFT & GOTO StartWork
 
 
 :StartWork
 IF NOT "%~1" == "" (IF NOT "%~1" == "1" (IF NOT "%~1" == "0" (SET "ZIP_SUFFIX=%1" & SHIFT)))
-IF "%ZIP_SUFFIX%" == "" (IF "%WITH_LOCALE%" == "1" (SET "ZIP_SUFFIX=zh-Hans"))
+IF "%ZIP_SUFFIX%" == "" SET "ZIP_SUFFIX=zh-Hans"
 SET "EXIT_ON_ERROR=%~1"
 
 CALL :SubGetVersion
@@ -147,13 +146,6 @@ IF NOT EXIST "%TEMP_ZIP_DIR%" MD "%TEMP_ZIP_DIR%"
 FOR %%A IN ( "..\License.txt"  "%1\Notepad.exe"  "%1\matepath.exe" "..\doc\Notepad.ini" "..\matepath\doc\matepath.ini"
 ) DO COPY /Y /B /V "%%A" "%TEMP_ZIP_DIR%\"
 COPY /Y /B /V "..\doc\Notepad DarkTheme.ini" "%TEMP_ZIP_DIR%\"
-IF "%WITH_LOCALE%" == "1" (
-  IF NOT EXIST "%1\locale\zh-Hans\Notepad6.dll" (
-    CALL :SUBMSG "ERROR" "zh-Hans locale DLLs missing - zip would be English only, aborting!"
-    EXIT /B 99
-  )
-  XCOPY /Q /S /Y "%1\locale" "%TEMP_ZIP_DIR%\locale\"
-)
 
 PUSHD "%TEMP_ZIP_DIR%"
 RENAME *.ini *.ini-default

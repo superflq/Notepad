@@ -2,9 +2,9 @@
 
 Notepad6 是一款基于 Scintilla 的轻量级 Windows 文本编辑器，支持语法高亮、代码折叠、自动补全，内置多种编程语言和文档类型的 API 列表。它基于 Florian 的 [Notepad2](https://www.flos-freeware.ch/notepad2.html) 和 XhmikosR 的 [Notepad2-mod](https://xhmikosr.github.io/notepad2-mod/)（以现代 C++ 重写）。matepath 是文件浏览器插件，基于 Florian 的 [metapath](https://www.flos-freeware.ch/archive.html)（以现代 C++ 重写）。
 
-本项目是 [zufuliu/notepad4](https://github.com/zufuliu/notepad4) 的衍生版本（上游项目），做了如下定制：
+本项目是 [superflq/Notepad6](https://github.com/superflq/Notepad6) 的衍生版本（上游项目），做了如下定制：
 
-* 产品更名：Notepad4 → **Notepad6**，可执行文件为 `Notepad.exe`，配置文件为 `Notepad.ini`
+* 产品更名：Notepad6 → **Notepad6**，可执行文件为 `Notepad.exe`，配置文件为 `Notepad.ini`
 * 构建产物只保留 **HD（高 DPI）+ 简体中文（zh-Hans）** 版本
 * 全部文档汉化
 * 上游更新时自动同步并重新编译（见 `.github/workflows/sync-upstream.yml`）
@@ -20,7 +20,7 @@ Notepad6 是一款基于 Scintilla 的轻量级 Windows 文本编辑器，支持
 | [![Build status](https://github.com/superflq/Notepad6/workflows/CI/badge.svg)](https://github.com/superflq/Notepad6/actions) |
 
 ## [截图](https://github.com/superflq/Notepad6/wiki/Screenshots)
-![v24.07 HD](https://raw.githubusercontent.com/wiki/zufuliu/notepad4/screenshots/v24.07HD.png)
+![v24.07 HD](https://raw.githubusercontent.com/wiki/superflq/Notepad6/screenshots/v24.07HD.png)
 
 ## 相比 [Notepad2](https://www.flos-freeware.ch/notepad2.html) 或 [Notepad2-mod](https://xhmikosr.github.io/notepad2-mod/) 的改动：
 
@@ -205,13 +205,12 @@ Notepad6 是一款基于 Scintilla 的轻量级 Windows 文本编辑器，支持
 * Aleksandar Lekov
 * Bruno Barbieri
 * Homam
-* [GitHub](https://github.com/zufuliu/notepad4/graphs/contributors) 上的所有贡献者，以及 Notepad2-mod 的[贡献者列表](https://github.com/XhmikosR/notepad2-mod/graphs/contributors)
+* [GitHub](https://github.com/superflq/Notepad6/graphs/contributors) 上的所有贡献者，以及 Notepad2-mod 的[贡献者列表](https://github.com/XhmikosR/notepad2-mod/graphs/contributors)
 
 ## 更多信息：
 * [Florian 的 Notepad2 网站](https://www.flos-freeware.ch/notepad2.html)
 * [XhmikosR 的 Notepad2-mod 网站](https://xhmikosr.github.io/notepad2-mod/)
 * [Scintilla 网站](https://www.scintilla.org/)
 * [构建 Notepad6 与 matepath](https://github.com/superflq/Notepad6/wiki/Build-Notepad6)
-* [本地化](https://github.com/superflq/Notepad6/wiki/Localization)
-	* [中文（简体）](https://github.com/superflq/Notepad6/tree/main/locale/zh-Hans)
+* [本地化](https://github.com/superflq/Notepad6/wiki/Localization)（简体中文已直接编译进程序本体，无需语言包）
 * [Notepad6 Wiki](https://github.com/superflq/Notepad6/wiki)

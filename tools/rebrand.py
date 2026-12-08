@@ -6,7 +6,8 @@
 Applies (idempotently) all fork-specific transformations:
   1. Rename product Notepad4 -> Notepad6, executable -> Notepad.exe,
      config files -> Notepad.ini / "Notepad DarkTheme.ini".
-  2. Keep only the zh-Hans locale build, drop all other languages.
+  2. Bake the zh-Hans translations into the main executables, so no
+     locale DLLs / locale directory are needed (UI is Chinese everywhere).
   3. Rename files that carry the old name.
 
 This script is run locally and by .github/workflows/sync-upstream.yml
@@ -80,6 +81,31 @@ PATH_RULES = {
 	],
 }
 
+# Bake the zh-Hans translations into the main executables (replaces the
+# locale DLL mechanism entirely: no locale directory, UI is Chinese on
+# every system). The zh-Hans .rc files are full mirrors of the main ones,
+# only the include/resource paths differ and the lexer style headers are
+# enabled for the DLL builds (kept commented, matching the main .rc).
+BAKE_TARGETS = {
+	'src/Notepad6.rc': (
+		'locale/zh-Hans/Notepad6.rc',
+		[
+			('#include "../../src/EditLexer.h"', '//#include "EditLexer.h"'),
+			('#include "../../src/EditLexers/EditStyle.h"', '//#include "EditLexers/EditStyle.h"'),
+			('#include "../../src/', '#include "'),
+			# rc 字符串里的转义双反斜杠字面量：..\\..\\res\\ -> ..\\res\\
+			('..\\\\..\\\\res\\\\', '..\\\\res\\\\'),
+		],
+	),
+	'matepath/src/matepath.rc': (
+		'locale/zh-Hans/matepath.rc',
+		[
+			('#include "../../matepath/src/', '#include "'),
+			('..\\\\..\\\\matepath\\\\res\\\\', '..\\\\res\\\\'),
+		],
+	),
+}
+
 # one-time file renames (idempotent: skipped when target exists)
 RENAMES = [
 	('src/Notepad4.cpp', 'src/Notepad6.cpp'),
@@ -106,7 +132,6 @@ RENAMES = [
 ]
 
 # directories and files removed by the fork
-KEPT_LOCALES = {'zh-Hans'}
 DELETE_FILES = [
 	'appveyor.yml',
 	'.gitmodules',
@@ -156,7 +181,8 @@ def rewrite_file(path):
 		return True
 
 	rules = list(PATH_RULES.get(rel, [])) + GLOBAL_RULES
-	if rel == 'tools/rebrand.py':
+	if rel == 'tools/rebrand.py' or rel == '.github/workflows/sync-upstream.yml':
+		# sync workflow must keep pointing at the upstream repository
 		return False
 	# normalize line endings so rules can use plain '\n'
 	had_crlf = '\r\n' in text
@@ -171,55 +197,25 @@ def rewrite_file(path):
 	return False
 
 
-def filter_locale_sln(path):
-	"""Keep only zh-Hans projects inside locale/Locale.sln."""
-	keep = 'zh-Hans'
-	with open(path, encoding='utf-8-sig') as fd:
-		lines = fd.read().splitlines(keepends=True)
-
-	result = []
-	kept_guids = set()
-	i = 0
-	in_projects = False
-	in_configs = False
-	while i < len(lines):
-		line = lines[i]
-		if line.startswith('Project('):
-			# project block: Project(...) line followed by EndProject
-			block_end = i
-			while not lines[block_end].startswith('EndProject'):
-				block_end += 1
-			block = lines[i:block_end + 1]
-			if keep in ''.join(block):
-				result.extend(block)
-				import re
-				m = re.search(r'= "([0-9A-Fa-f\-]+)"$', block[0].rstrip())
-				if m:
-					kept_guids.add(m.group(1).upper())
-			i = block_end + 1
+def bake_chinese_resources():
+	"""Overwrite the main .rc files with the zh-Hans mirrors (path-fixed)."""
+	for target, (source, rules) in BAKE_TARGETS.items():
+		src_path = os.path.join(REPO_DIR, *source.split('/'))
+		dst_path = os.path.join(REPO_DIR, *target.split('/'))
+		if not os.path.exists(src_path):
 			continue
-		if line.startswith('\tGlobalSection(ProjectConfigurationPlatforms)'):
-			in_configs = True
-			result.append(line)
-			i += 1
+		text, encoding = read_text(src_path)
+		if text is None:
+			print('bake skipped (unknown encoding):', source)
 			continue
-		if in_configs and line.startswith('\tEndGlobalSection'):
-			in_configs = False
-			result.append(line)
-			i += 1
-			continue
-		if in_configs:
-			import re
-			m = re.match(r'\t\t([0-9A-Fa-f\-]+)\.', line)
-			if m and m.group(1).upper() in kept_guids:
-				result.append(line)
-			i += 1
-			continue
-		result.append(line)
-		i += 1
-
-	with open(path, 'w', encoding='utf-8-sig', newline='') as fd:
-		fd.write(''.join(result))
+		had_crlf = '\r\n' in text
+		if had_crlf:
+			text = text.replace('\r\n', '\n')
+		text = apply_rules(text, rules)
+		if had_crlf:
+			text = text.replace('\n', '\r\n')
+		write_text(dst_path, text, encoding)
+		print('bake:', source, '->', target)
 
 
 def main():
@@ -246,21 +242,16 @@ def main():
 				changed += 1
 				print('rewrite:', rel)
 
-	# rebuild Locale.sln with zh-Hans projects only
-	sln = os.path.join(REPO_DIR, 'locale', 'Locale.sln')
-	if os.path.exists(sln):
-		filter_locale_sln(sln)
-		print('rewrite:', 'locale/Locale.sln (zh-Hans only)')
+	# bake the zh-Hans translations into the main .rc files
+	# (runs after the walk so the sources are already rebranded)
+	bake_chinese_resources()
 
-	# drop all locales except zh-Hans
+	# drop the locale mechanism entirely (Chinese lives in the binaries now)
 	locale_dir = os.path.join(REPO_DIR, 'locale')
 	if os.path.isdir(locale_dir):
-		for name in sorted(os.listdir(locale_dir)):
-			path = os.path.join(locale_dir, name)
-			if os.path.isdir(path) and name not in KEPT_LOCALES and name[:2].islower():
-				import shutil
-				shutil.rmtree(path)
-				print('delete:', f'locale/{name}/')
+		import shutil
+		shutil.rmtree(locale_dir)
+		print('delete: locale/')
 
 	# files removed by the fork
 	for name in DELETE_FILES:
