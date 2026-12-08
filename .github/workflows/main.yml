@@ -2,6 +2,12 @@ name: CI
 
 on: [push, pull_request, workflow_dispatch]
 
+# 同一时间只允许一个 CI 运行，新推送会取消旧运行，
+# 避免两次运行同时向同一 Release 上传同名资产造成损坏
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     shell: cmd
@@ -89,10 +95,18 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
-    - name: 下载全部编译产物
+    - name: 下载编译产物（仅 MSVC 2022；2026 与 2022 的 zip 文件名相同，避免冲突）
       uses: actions/download-artifact@v7
       with:
         path: artifacts
+        pattern: 'Notepad6_MSVC2022_zh-Hans_*'
+        merge-multiple: true
+
+    - name: 下载 FindInFiles 产物
+      uses: actions/download-artifact@v7
+      with:
+        path: artifacts
+        pattern: 'FindInFiles-net4.8'
         merge-multiple: true
 
     - name: 从产物文件名提取版本号
